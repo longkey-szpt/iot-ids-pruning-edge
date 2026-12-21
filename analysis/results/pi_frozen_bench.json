@@ -1,0 +1,162 @@
+{
+ "cnn_deployed": [
+  {
+   "model": "cnn_deployed",
+   "n_windows": 2288,
+   "accuracy": 0.978584,
+   "macro_f1": 0.976849,
+   "latency_ms": {
+    "p50": 0.5449,
+    "p95": 0.5575,
+    "p99": 0.5616,
+    "mean": 0.5468,
+    "max": 0.7838
+   },
+   "model_size_bytes": 174836,
+   "peak_rss_kb": 26944,
+   "cpu_process_s": 1.3749,
+   "wall_s": 1.254,
+   "pred_hist": [
+    279,
+    268,
+    263,
+    310,
+    1168
+   ],
+   "python": "3.13.5",
+   "numpy": "2.2.4"
+  },
+  {
+   "model": "cnn_deployed",
+   "n_windows": 2288,
+   "accuracy": 0.978584,
+   "macro_f1": 0.976849,
+   "latency_ms": {
+    "p50": 0.548,
+    "p95": 0.5607,
+    "p99": 0.5649,
+    "mean": 0.5498,
+    "max": 0.7916
+   },
+   "model_size_bytes": 174836,
+   "peak_rss_kb": 27008,
+   "cpu_process_s": 1.3824,
+   "wall_s": 1.261,
+   "pred_hist": [
+    279,
+    268,
+    263,
+    310,
+    1168
+   ],
+   "python": "3.13.5",
+   "numpy": "2.2.4"
+  },
+  {
+   "model": "cnn_deployed",
+   "n_windows": 2288,
+   "accuracy": 0.978584,
+   "macro_f1": 0.976849,
+   "latency_ms": {
+    "p50": 0.5508,
+    "p95": 0.7219,
+    "p99": 0.735,
+    "mean": 0.5633,
+    "max": 0.8233
+   },
+   "model_size_bytes": 174836,
+   "peak_rss_kb": 26992,
+   "cpu_process_s": 1.4137,
+   "wall_s": 1.292,
+   "pred_hist": [
+    279,
+    268,
+    263,
+    310,
+    1168
+   ],
+   "python": "3.13.5",
+   "numpy": "2.2.4"
+  }
+ ],
+ "mlp": [
+  {
+   "model": "mlp",
+   "n_windows": 2288,
+   "accuracy": 0.971591,
+   "macro_f1": 0.968968,
+   "latency_ms": {
+    "p50": 0.025,
+    "p95": 0.0251,
+    "p99": 0.0255,
+    "mean": 0.0251,
+    "max": 0.0845
+   },
+   "model_size_bytes": 52658,
+   "peak_rss_kb": 26448,
+   "cpu_process_s": 0.1579,
+   "wall_s": 0.059,
+   "pred_hist": [
+    279,
+    268,
+    261,
+    306,
+    1174
+   ],
+   "python": "3.13.5",
+   "numpy": "2.2.4"
+  },
+  {
+   "model": "mlp",
+   "n_windows": 2288,
+   "accuracy": 0.971591,
+   "macro_f1": 0.968968,
+   "latency_ms": {
+    "p50": 0.0249,
+    "p95": 0.025,
+    "p99": 0.0252,
+    "mean": 0.025,
+    "max": 0.0445
+   },
+   "model_size_bytes": 52658,
+   "peak_rss_kb": 26400,
+   "cpu_process_s": 0.1553,
+   "wall_s": 0.058,
+   "pred_hist": [
+    279,
+    268,
+    261,
+    306,
+    1174
+   ],
+   "python": "3.13.5",
+   "numpy": "2.2.4"
+  },
+  {
+   "model": "mlp",
+   "n_windows": 2288,
+   "accuracy": 0.971591,
+   "macro_f1": 0.968968,
+   "latency_ms": {
+    "p50": 0.0249,
+    "p95": 0.0251,
+    "p99": 0.0291,
+    "mean": 0.0263,
+    "max": 2.7144
+   },
+   "model_size_bytes": 52658,
+   "peak_rss_kb": 26448,
+   "cpu_process_s": 0.1558,
+   "wall_s": 0.062,
+   "pred_hist": [
+    279,
+    268,
+    261,
+    306,
+    1174
+   ],
+   "python": "3.13.5",
+   "numpy": "2.2.4"
+  }
+ ]
+}

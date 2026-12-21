@@ -1,0 +1,1 @@
+v8 prospective trace trace9_s517: background.sh seed 517 for 280 s + 9 attack phases (16 s each, 12 s Normal gap) from deploy fold-0 G0: Inj:58,DDoS:64,Info:76,MITM:66,Inj:72,DDoS:80,MITM:60,Info:62,DDoS:70

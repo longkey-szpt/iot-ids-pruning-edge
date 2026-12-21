@@ -1,0 +1,146 @@
+# 面向轻量级物联网入侵检测的通道剪枝：结合 SHAP 归因与设备端验证的受控评估
+
+[English version](README.md)
+
+本仓库包含复现上述论文中**全部实验与每一个报告数字**所需的代码、结果与部署产物。涵盖三个部分：
+
+1. **研究 I —— 公开基准**（Edge-IIoTset、TON-IoT）：防泄漏划分、五个种子下的九种训练配置、树集成基线、配对种子检验与 McNemar 检验、归因稳定性审计，以及特征顺序对照。
+2. **研究 II —— 自建测试床**：在 Raspberry Pi 5 上运行的 32 特征、1 秒窗口流程，公平的十模型设备端比较，冻结的剪枝 CNN 部署产物，十条前瞻性在线轨迹，以及设备端 KernelSHAP 归因研究。
+3. **图与表**：论文中的每一张表和每一幅图均由 `analysis/make_tables.py` 和 `analysis/make_figs.py` 从已提交的结果文件重新生成。
+
+论文稿件本身**不包含**在本仓库中。
+
+## 与先前方法论文的关系
+
+本项是受控评估与设备端验证研究。早前的配套研究 —— *《A Channel-Pruned Lightweight CNN with SHAP Attribution Auditing for IoT Network Intrusion Detection》* —— 采用了不同的协议（批大小 256、10 个微调轮次、三个种子、六个宏观类别、工作站 CPU 延迟代理、无板卡部署）。本仓库中的数字仅属于当前论文（批大小 4096、60 个微调轮次、五个种子、38 类类型分解、McNemar 检验、Raspberry Pi 5 实测、KernelSHAP）。请勿混用两项研究中的数字。
+
+## 仓库结构
+
+```
+.
+├── analysis/                  # 复现脚本（需在该目录内运行）
+│   ├── prep_public.py         # 原始 CSV/ARFF -> edge_v8.npz / ton_v8.npz / ton_rs_v8.npz
+│   ├── train_public.py        # 研究 I：九种配置 x 五个种子
+│   ├── train_edge15.py        # 15 类攻击类型分解（补充表 S1）
+│   ├── merge_edge.py          # 合并种子/变体结果分片
+│   ├── analyze_v8.py          # 聚合 -> summary.json
+│   ├── shap_consistency.py    # Expected Gradients 归因审计（使用 ../code）
+│   ├── shap_digest.py         # shap_consistency.json 的紧凑摘要
+│   ├── pi_models_train.py     # 研究 II：十种设备端模型 -> pi_bundle/
+│   ├── pi_bench_run.py        # 逐窗口设备基准
+│   ├── pi_frozen_bench.py     # 冻结产物的重复计时
+│   ├── check_mcnemar_pi.py    # 设备端配对 McNemar 检验
+│   ├── extra_traces.py        # 前瞻性在线轨迹生成
+│   ├── online_agg.py          # 聚合在线轨迹 -> online_summary.json
+│   ├── online_cohort8.py      # 八条轨迹的队列聚合
+│   ├── make_tables.py         # 所有论文表格（中英 + 补充）来自 results/
+│   ├── make_figs.py           # 所有论文图来自 results/
+│   ├── make_supp.py           # 补充材料叙述性表格
+│   ├── results/               # 所有结果 JSON/NPZ（每个数字的证据）
+│   ├── pi_bundle/             # 导出的设备端推理包（权重 + 标准化器）
+│   ├── online_traces/         # 10 条轨迹 + 仅正常流量运行（原始日志 + 报告）
+│   ├── shap/                  # 按检查点、按背景的归因值
+│   ├── models/                # 研究 I 种子 42 检查点（归因输入）
+│   └── data/                  # prep_report.json；下载的预构建 npz 放此处
+├── code/                      # 共享模型定义与剪枝例程
+│   ├── model.py               # LightCNN1D
+│   └── prune.py               # L1 通道剪枝
+├── testbed_b/                 # 测试床特征模式、配置与采集脚本
+│   ├── data/features/         # testbed_b.npz、划分、冻结权重、SHAP 包
+│   ├── scripts/               # 采集、特征提取、在线推理、SHAP
+│   ├── feature_schema.json    # 32 特征模式
+│   └── config.json
+├── paper_v8/                  # 用于重新生成表格/图的空输出目录
+│   ├── figs/                  # 包含 fig6_testbed.png（静态照片图）
+│   ├── tables_en/  tables_zh/  supplementary/
+├── docs/                      # （见下文）结果映射与复现说明
+├── ZENODO.md                  # 需要下载什么以及放在哪里
+└── LICENSE, CITATION.cff, requirements.txt, .gitignore
+```
+
+## 数据：提交与未提交的内容
+
+以下大型文件超过 GitHub 单文件 100 MB 限制，**未**提交。它们要么从原始数据集重建，要么从项目的 Zenodo 归档下载（见 `ZENODO.md`）：
+
+| 文件 | 大小 | 用途 | 获取方式 |
+|---|---|---|---|
+| `cleaned-Edge-IIoTset.arff` | ~388 MB | 原始基准（原始数据） | 发布方；见 `ZENODO.md` |
+| `train_test_network.csv` | ~28 MB | 原始 TON-IoT（原始数据） | 发布方；见 `ZENODO.md` |
+| `analysis/data/edge_v8.npz` | ~379 MB | 预处理后的 Edge-IIoTset | 通过 `prep_public.py` 重建，或 Zenodo |
+| `analysis/data/ton_v8.npz` | ~32 MB | 预处理后的 TON-IoT | 重建或 Zenodo |
+| `analysis/data/ton_rs_v8.npz` | ~32 MB | 按行分层的敏感性划分 | 重建或 Zenodo |
+
+所有**结果文件**（`analysis/results/*.json`、`*.npz`）、设备端推理包、在线轨迹与归因值**均已**提交。利用这些文件，无需重新训练即可重新生成论文中的每一个数字（见下文“重新生成表格与图”）。
+
+## 环境要求
+
+- Python 3.10–3.13
+- PyTorch 2.4+（CUDA 可选，但强烈推荐用于训练）、NumPy、scikit-learn、pandas、scipy、matplotlib、shap、joblib、xgboost
+- `pip install -r requirements.txt`
+
+## 复现
+
+所有命令均**在 `analysis/` 目录内**运行，以便相对路径与原实验一致。
+
+### 层级 1 —— 从已提交结果重新生成所有表格与图（快速，仅 CPU）
+
+```bash
+cd analysis
+python make_tables.py     # -> ../paper_v8/{tables_en,tables_zh,supplementary}/*.tex
+python make_figs.py       # -> ../paper_v8/figs/*.png
+```
+
+这将直接从 `analysis/results/*.json` 重建全部 18 张表格和 7 幅生成图，并复现论文中报告的每一个数字。`fig6_testbed.png` 是静态照片图，按原样收录。
+
+### 层级 2 —— 验证统计检验
+
+```bash
+cd analysis
+python check_mcnemar_pi.py    # 设备端配对 McNemar，基于导出的预测
+python online_cohort8.py      # 八条轨迹的合并 vs 逐轨迹均值
+python shap_digest.py         # 归因审计摘要
+```
+
+### 层级 3 —— 从原始数据重建结果（完整训练；推荐 GPU）
+
+这需要将大型数据文件（见 `ZENODO.md`）放置到 `../data/`（原始）和 `data/`（预处理）。
+
+```bash
+cd analysis
+python prep_public.py                       # 原始 -> data/{edge,ton,ton_rs}_v8.npz
+python train_public.py --dataset edge       # 以及：ton, ton_rs
+python train_edge15.py                      # 15 类分解
+python merge_edge.py                        # 合并种子分片
+python analyze_v8.py                        # -> results/summary.json
+python shap_consistency.py                  # -> results/shap_consistency.json
+python pi_models_train.py                   # -> pi_bundle/ 和 pi_models.json
+python pi_bench_run.py && python pi_frozen_bench.py
+python check_mcnemar_pi.py
+python online_agg.py && python online_cohort8.py
+python make_tables.py && python make_figs.py
+```
+
+注意：`../testbed_b/scripts/` 下的在线采集脚本指向原始 Raspberry Pi 主机（`/home/lk/testbed_b`），仅作为数据采集流程的参考提供；所得轨迹已提交在 `analysis/online_traces/` 下。
+
+## 结果映射（论文编号 → 文件）
+
+| 论文条目 | 源文件 |
+|---|---|
+| 表 3–4（基线，研究 I） | `analysis/results/public_edge.json`, `public_ton.json`, `public_ton_rs.json` |
+| 表 5–6（配置、种子、配对检验） | `analysis/results/summary.json`, `edge_type15.json` |
+| 表 7（归因审计） | `analysis/results/shap_consistency.json` |
+| 表 9（设备模型比较） | `analysis/results/pi_models.json`, `pi_bench.json`, `pi_frozen_bench.json` |
+| 表 10（在线结果） | `analysis/results/online_summary.json`, `online_cohort8.json` |
+| 补充 S3/S7/S9（McNemar） | `analysis/results/pi_mcnemar_device.json`, `summary.json`, `results/pi_preds/` |
+| 补充 S5（归因对比） | `analysis/results/shap_consistency.json`, `shap_top_features.json` |
+| 图 1–8 | `analysis/make_figs.py` + 上述结果文件 |
+
+## 已知限制
+
+- 设备比较测量的是完整软件堆栈的峰值 RSS，而非仅模型张量；论文中已说明。
+- `analysis/models/` 中的 `trained` 检查点是研究 I 种子 42 的模型，用作归因输入；冻结的部署产物是 `analysis/pi_bundle/cnn_deployed.npz`。
+- 公开基准与自建测试床的结果未做合并，论文中已说明。
+
+## 许可与引用
+
+代码：MIT（见 `LICENSE`）。数据：源数据集条款见 `ZENODO.md`。如使用本代码，请通过 `CITATION.cff` 引用论文。

@@ -1,0 +1,141 @@
+{
+ "class_names": [
+  "DDoS",
+  "Information_Gathering",
+  "Injection",
+  "MITM",
+  "Normal"
+ ],
+ "feature_names": [
+  "pkt_len_mean",
+  "pkt_len_std",
+  "pkt_len_min",
+  "pkt_len_max",
+  "pkt_len_total",
+  "payload_len_mean",
+  "fwd_pkt_len_mean",
+  "bwd_pkt_len_mean",
+  "iat_mean_s",
+  "iat_std_s",
+  "iat_max_s",
+  "iat_p90_s",
+  "pkt_rate_pps",
+  "byte_rate_Bps",
+  "fwd_pkt_rate_pps",
+  "bwd_pkt_rate_pps",
+  "tcp_syn_count",
+  "tcp_ack_count",
+  "tcp_fin_count",
+  "tcp_rst_count",
+  "tcp_psh_count",
+  "tcp_synack_count",
+  "window_duration_s",
+  "fwd_pkt_count",
+  "bwd_pkt_count",
+  "fwd_bwd_pkt_ratio",
+  "fwd_bwd_byte_ratio",
+  "tcp_pkt_count",
+  "udp_pkt_count",
+  "icmp_pkt_count",
+  "arp_pkt_count",
+  "unique_dst_port_count"
+ ],
+ "anchors": [
+  {
+   "name": "DDoS_median",
+   "session": "tb_ddos_r58",
+   "round": 58,
+   "row_index": 1514,
+   "true_label": "DDoS",
+   "true_id": 0,
+   "selection_rule": "median predicted-class logit among correctly classified windows"
+  },
+  {
+   "name": "DDoS_hard",
+   "session": "tb_ddos_r60",
+   "round": 60,
+   "row_index": 1588,
+   "true_label": "DDoS",
+   "true_id": 0,
+   "selection_rule": "smallest top1-top2 logit margin among correctly classified windows"
+  },
+  {
+   "name": "Information_Gathering_median",
+   "session": "tb_informationgathering_r53",
+   "round": 53,
+   "row_index": 3620,
+   "true_label": "Information_Gathering",
+   "true_id": 1,
+   "selection_rule": "median predicted-class logit among correctly classified windows"
+  },
+  {
+   "name": "Information_Gathering_hard",
+   "session": "tb_informationgathering_r70",
+   "round": 70,
+   "row_index": 4161,
+   "true_label": "Information_Gathering",
+   "true_id": 1,
+   "selection_rule": "smallest top1-top2 logit margin among correctly classified windows"
+  },
+  {
+   "name": "Injection_median",
+   "session": "tb_injection_r62",
+   "round": 62,
+   "row_index": 6162,
+   "true_label": "Injection",
+   "true_id": 2,
+   "selection_rule": "median predicted-class logit among correctly classified windows"
+  },
+  {
+   "name": "Injection_hard",
+   "session": "tb_injection_r70",
+   "round": 70,
+   "row_index": 6414,
+   "true_label": "Injection",
+   "true_id": 2,
+   "selection_rule": "smallest top1-top2 logit margin among correctly classified windows"
+  },
+  {
+   "name": "MITM_median",
+   "session": "tb_mitm_r80",
+   "round": 80,
+   "row_index": 9000,
+   "true_label": "MITM",
+   "true_id": 3,
+   "selection_rule": "median predicted-class logit among correctly classified windows"
+  },
+  {
+   "name": "MITM_hard",
+   "session": "tb_mitm_r73",
+   "round": 73,
+   "row_index": 8770,
+   "true_label": "MITM",
+   "true_id": 3,
+   "selection_rule": "smallest top1-top2 logit margin among correctly classified windows"
+  },
+  {
+   "name": "Normal_median",
+   "session": "tb_ddos_r61",
+   "round": 61,
+   "row_index": 1611,
+   "true_label": "Normal",
+   "true_id": 4,
+   "selection_rule": "median predicted-class logit among correctly classified windows"
+  },
+  {
+   "name": "Normal_hard",
+   "session": "tb_informationgathering_r60",
+   "round": 60,
+   "row_index": 3863,
+   "true_label": "Normal",
+   "true_id": 4,
+   "selection_rule": "smallest top1-top2 logit margin among correctly classified windows"
+  }
+ ],
+ "background": {
+  "n": 25,
+  "per_class": 5,
+  "seed": 20261219,
+  "split": "fold-0 train"
+ }
+}

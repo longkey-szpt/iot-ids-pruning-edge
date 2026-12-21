@@ -1,0 +1,53 @@
+{
+  "stage": "online_inference",
+  "weights": "m2_weights.npz",
+  "iface": "br-tb",
+  "bpf": "(ip or arp) and not (host 192.168.1.102) and not (tcp port 22)",
+  "snaplen": 96,
+  "window_s": 1.0,
+  "duration_requested_s": 300.0,
+  "wall_s": 300.05,
+  "n_windows": 279,
+  "n_partial_windows": 1,
+  "total_packets": 48394,
+  "latency_ms": {
+    "p50": 2.024,
+    "p95": 3.37,
+    "max": 5.422,
+    "mean": 2.114204301075269,
+    "feature_mean_ms": 1.0388709677419357,
+    "scale_mean_ms": 0.032462365591397854,
+    "infer_mean_ms": 1.04284229390681
+  },
+  "rss_peak_kb": 28736,
+  "rss_end_kb": 28736,
+  "cpu_process_s": 3.163,
+  "cpu_fraction_of_wall": 0.0105,
+  "predicted_counts": {
+    "DDoS": 49,
+    "Information_Gathering": 32,
+    "Injection": 31,
+    "MITM": 35,
+    "Normal": 132
+  },
+  "raw_predicted_counts": {
+    "DDoS": 49,
+    "Information_Gathering": 32,
+    "Injection": 31,
+    "MITM": 35,
+    "Normal": 132
+  },
+  "postproc": {
+    "smooth_k": 1,
+    "bias": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rule": "causal rolling mean of last k raw window logits + additive bias -> argmax"
+  },
+  "python": "3.13.5",
+  "numpy": "2.2.4"
+}

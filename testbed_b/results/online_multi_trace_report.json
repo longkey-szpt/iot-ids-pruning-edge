@@ -1,0 +1,373 @@
+{
+ "stage": "online_multi_trace_report_v1",
+ "plan": "ONLINE_TRACE2_PLAN.md",
+ "protocol": "frozen v6 bundle (M2 fold-0 seed 42 weights, raw postproc, 32-feature schema, 1 s windows, event-grounded primary labels; legacy phase-centre reported alongside)",
+ "per_trace_mean_sd": {
+  "accuracy_mean": 0.9771,
+  "accuracy_sd": 0.0165,
+  "n_traces": 2,
+  "legacy_accuracy_mean": 0.9408
+ },
+ "pooled": {
+  "n_traces": 2,
+  "correct": 514,
+  "n_labeled_windows": 526,
+  "accuracy": 0.9772,
+  "accuracy_wilson95": [
+   0.9606,
+   0.9869
+  ],
+  "attack_detected": 250,
+  "attack_windows": 257,
+  "attack_recall": 0.9728,
+  "normal_correct": 264,
+  "normal_windows": 269,
+  "normal_fpr": 0.0186,
+  "per_class": {
+   "DDoS": {
+    "support": 81,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0
+   },
+   "Information_Gathering": {
+    "support": 59,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0
+   },
+   "Injection": {
+    "support": 52,
+    "recall": 0.8846,
+    "precision": 0.9388,
+    "f1": 0.9109
+   },
+   "MITM": {
+    "support": 65,
+    "recall": 0.9846,
+    "precision": 0.9697,
+    "f1": 0.9771
+   },
+   "Normal": {
+    "support": 269,
+    "recall": 0.9814,
+    "precision": 0.9742,
+    "f1": 0.9778
+   }
+  },
+  "confusion_matrix": {
+   "DDoS": {
+    "DDoS": 81,
+    "Information_Gathering": 0,
+    "Injection": 0,
+    "MITM": 0,
+    "Normal": 0
+   },
+   "Information_Gathering": {
+    "DDoS": 0,
+    "Information_Gathering": 59,
+    "Injection": 0,
+    "MITM": 0,
+    "Normal": 0
+   },
+   "Injection": {
+    "DDoS": 0,
+    "Information_Gathering": 0,
+    "Injection": 46,
+    "MITM": 0,
+    "Normal": 6
+   },
+   "MITM": {
+    "DDoS": 0,
+    "Information_Gathering": 0,
+    "Injection": 0,
+    "MITM": 64,
+    "Normal": 1
+   },
+   "Normal": {
+    "DDoS": 0,
+    "Information_Gathering": 0,
+    "Injection": 3,
+    "MITM": 2,
+    "Normal": 264
+   }
+  }
+ },
+ "traces": [
+  {
+   "trace": "trace1_seed307",
+   "correct": 251,
+   "n": 260,
+   "accuracy": 0.9654,
+   "accuracy_wilson95": [
+    0.9355,
+    0.9817
+   ],
+   "boundary_windows_excluded": 18,
+   "attack_detected": 115,
+   "attack_windows": 121,
+   "attack_recall": 0.9504,
+   "normal_correct": 136,
+   "normal_windows": 139,
+   "normal_fpr": 0.0216,
+   "legacy_phasecentre_accuracy": 0.9209,
+   "legacy_phasecentre_correct": 256,
+   "legacy_phasecentre_n": 278,
+   "latency_p50_ms": 2.038,
+   "latency_p95_ms": 2.879,
+   "rss_peak_kb": 28144,
+   "cpu_process_s": 2.467,
+   "n_windows": 279,
+   "total_packets": 30986,
+   "guard_post_ok": true,
+   "per_class": {
+    "DDoS": {
+     "support": 35,
+     "recall": 1.0,
+     "precision": 1.0,
+     "f1": 1.0
+    },
+    "Information_Gathering": {
+     "support": 28,
+     "recall": 1.0,
+     "precision": 1.0,
+     "f1": 1.0
+    },
+    "Injection": {
+     "support": 25,
+     "recall": 0.8,
+     "precision": 0.9091,
+     "f1": 0.8511
+    },
+    "MITM": {
+     "support": 33,
+     "recall": 0.9697,
+     "precision": 0.9697,
+     "f1": 0.9697
+    },
+    "Normal": {
+     "support": 139,
+     "recall": 0.9784,
+     "precision": 0.9577,
+     "f1": 0.968
+    }
+   },
+   "confusion_matrix": {
+    "DDoS": {
+     "DDoS": 35,
+     "Information_Gathering": 0,
+     "Injection": 0,
+     "MITM": 0,
+     "Normal": 0
+    },
+    "Information_Gathering": {
+     "DDoS": 0,
+     "Information_Gathering": 28,
+     "Injection": 0,
+     "MITM": 0,
+     "Normal": 0
+    },
+    "Injection": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 20,
+     "MITM": 0,
+     "Normal": 5
+    },
+    "MITM": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 0,
+     "MITM": 32,
+     "Normal": 1
+    },
+    "Normal": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 2,
+     "MITM": 1,
+     "Normal": 136
+    }
+   }
+  },
+  {
+   "trace": "trace2_seed409",
+   "correct": 263,
+   "n": 266,
+   "accuracy": 0.9887,
+   "accuracy_wilson95": [
+    0.9674,
+    0.9962
+   ],
+   "boundary_windows_excluded": 13,
+   "attack_detected": 135,
+   "attack_windows": 136,
+   "attack_recall": 0.9926,
+   "normal_correct": 128,
+   "normal_windows": 130,
+   "normal_fpr": 0.0154,
+   "legacy_phasecentre_accuracy": 0.9607,
+   "legacy_phasecentre_correct": 269,
+   "legacy_phasecentre_n": 280,
+   "latency_p50_ms": 2.036,
+   "latency_p95_ms": 3.243,
+   "rss_peak_kb": 28800,
+   "cpu_process_s": 2.584,
+   "n_windows": 280,
+   "total_packets": 35031,
+   "guard_post_ok": true,
+   "per_class": {
+    "DDoS": {
+     "support": 46,
+     "recall": 1.0,
+     "precision": 1.0,
+     "f1": 1.0
+    },
+    "Information_Gathering": {
+     "support": 31,
+     "recall": 1.0,
+     "precision": 1.0,
+     "f1": 1.0
+    },
+    "Injection": {
+     "support": 27,
+     "recall": 0.963,
+     "precision": 0.963,
+     "f1": 0.963
+    },
+    "MITM": {
+     "support": 32,
+     "recall": 1.0,
+     "precision": 0.9697,
+     "f1": 0.9846
+    },
+    "Normal": {
+     "support": 130,
+     "recall": 0.9846,
+     "precision": 0.9922,
+     "f1": 0.9884
+    }
+   },
+   "confusion_matrix": {
+    "DDoS": {
+     "DDoS": 46,
+     "Information_Gathering": 0,
+     "Injection": 0,
+     "MITM": 0,
+     "Normal": 0
+    },
+    "Information_Gathering": {
+     "DDoS": 0,
+     "Information_Gathering": 31,
+     "Injection": 0,
+     "MITM": 0,
+     "Normal": 0
+    },
+    "Injection": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 26,
+     "MITM": 0,
+     "Normal": 1
+    },
+    "MITM": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 0,
+     "MITM": 32,
+     "Normal": 0
+    },
+    "Normal": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 1,
+     "MITM": 1,
+     "Normal": 128
+    }
+   }
+  }
+ ],
+ "trace2_per_phase": [
+  {
+   "label": "Information_Gathering",
+   "round": 68,
+   "t_start": 1797643944.004613,
+   "t_end": 1797643960.0522256,
+   "windows_center_in_phase": 16,
+   "correct": 16,
+   "accuracy": 1.0
+  },
+  {
+   "label": "Injection",
+   "round": 64,
+   "t_start": 1797643972.0543497,
+   "t_end": 1797643989.057232,
+   "windows_center_in_phase": 17,
+   "correct": 16,
+   "accuracy": 0.9412
+  },
+  {
+   "label": "DDoS",
+   "round": 66,
+   "t_start": 1797644001.0594535,
+   "t_end": 1797644017.1202962,
+   "windows_center_in_phase": 16,
+   "correct": 16,
+   "accuracy": 1.0
+  },
+  {
+   "label": "MITM",
+   "round": 74,
+   "t_start": 1797644029.1223469,
+   "t_end": 1797644046.4815664,
+   "windows_center_in_phase": 16,
+   "correct": 16,
+   "accuracy": 1.0
+  },
+  {
+   "label": "DDoS",
+   "round": 70,
+   "t_start": 1797644058.4837477,
+   "t_end": 1797644074.5443013,
+   "windows_center_in_phase": 15,
+   "correct": 15,
+   "accuracy": 1.0
+  },
+  {
+   "label": "Injection",
+   "round": 73,
+   "t_start": 1797644086.5463657,
+   "t_end": 1797644102.3037245,
+   "windows_center_in_phase": 15,
+   "correct": 15,
+   "accuracy": 1.0
+  },
+  {
+   "label": "Information_Gathering",
+   "round": 58,
+   "t_start": 1797644114.3059034,
+   "t_end": 1797644130.3760476,
+   "windows_center_in_phase": 15,
+   "correct": 15,
+   "accuracy": 1.0
+  },
+  {
+   "label": "MITM",
+   "round": 68,
+   "t_start": 1797644142.3780515,
+   "t_end": 1797644159.1929781,
+   "windows_center_in_phase": 16,
+   "correct": 16,
+   "accuracy": 1.0
+  },
+  {
+   "label": "DDoS",
+   "round": 61,
+   "t_start": 1797644171.195114,
+   "t_end": 1797644187.2523072,
+   "windows_center_in_phase": 15,
+   "correct": 15,
+   "accuracy": 1.0
+  }
+ ]
+}

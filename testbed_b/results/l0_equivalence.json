@@ -1,0 +1,47 @@
+{
+  "stage": "l0",
+  "timestamp": "2026-12-19T02:42:37+08:00",
+  "scope": "pcap -> vector -> scaler -> logits (whole chain, not just vector -> logits)",
+  "fixture": {
+    "path": "data/features/l0_fixture.npz",
+    "seed": 20261217,
+    "n_features": 32,
+    "n_classes": 5,
+    "note": "fixed-seed random LightCNN1D used only as an equivalence jig; NOT M2"
+  },
+  "vectors": {
+    "n": 24,
+    "source": "real captured pcaps",
+    "pcap_for_segment_a": "tb_ddos_r1.pcap",
+    "windows_in_segment_a": 31
+  },
+  "training_side": "pcap_features.py + sklearn StandardScaler + torch LightCNN1D.eval()",
+  "device_side": "same pcap_features.py + numpy scaler + edge_infer.py on Pi (numpy 2.2.4, no torch)",
+  "segment_a_pcap_to_vector": {
+    "max_abs_diff": 0.0,
+    "tolerance": 1e-06,
+    "pass": true
+  },
+  "segment_b_vector_to_scaled": {
+    "max_abs_diff_ws_vs_pi": 0.0,
+    "max_abs_diff_ws_vs_sklearn": 1.9073486328125e-06,
+    "tolerance": 1e-05,
+    "pass": true
+  },
+  "segment_c_scaled_to_logits": {
+    "max_abs_diff_torch_vs_pi": 1.043081283569336e-07,
+    "max_abs_diff_numpy_local_vs_pi": 8.940696716308594e-08,
+    "argmax_agreement": 1.0,
+    "tolerance": 0.0001,
+    "pass": true
+  },
+  "end_to_end_max_abs_diff_logits": 1.043081283569336e-07,
+  "end_to_end_argmax_agreement": 1.0,
+  "l0_pass": true,
+  "pi_stdout_tail": [
+    "pcap/tb_ddos_r1.pcap: 31 windows -> results/pi_pcap_windows.json",
+    "EDGE_INFER_DONE n=24 dim=32 classes=5",
+    "PI_L0_DONE"
+  ],
+  "pending": "M2 training and Pi online inference benchmark are out of this stage's scope."
+}

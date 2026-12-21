@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Large raw / preprocessed data (see ZENODO.md)
+data/*.arff
+data/*.csv
+analysis/data/*.npz
+!analysis/data/prep_report.json
+
+# Regenerated from scripts; do not commit (but keep the static figure)
+paper_v8/tables_en/*.tex
+paper_v8/tables_zh/*.tex
+paper_v8/supplementary/*.tex
+paper_v8/figs/*.png
+!paper_v8/figs/fig6_testbed.png
+!paper_v8/**/.gitkeep
+
+# Runtime logs and temporary artefacts
+*.log
+*.tmp
+*.part
+.v8_*

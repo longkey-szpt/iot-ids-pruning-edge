@@ -1,0 +1,272 @@
+{
+  "tag": "trace6_s511",
+  "timestamp": "2026-12-19T13:25:37+08:00",
+  "traffic": "v8 prospective trace trace6_s511: background.sh seed 511 for 280 s + 9 attack phases (16 s each, 12 s Normal gap) from deploy fold-0 G0: DDoS:60,MITM:64,Inj:68,Info:70,DDoS:74,MITM:58,Inj:61,Info:80,DDoS:55",
+  "guard_ok": true,
+  "extra": {
+    "bgseed": 511,
+    "phases": "DDoS:60,MITM:64,Inj:68,Info:70,DDoS:74,MITM:58,Inj:61,Info:80,DDoS:55"
+  },
+  "device": "Raspberry Pi 5 (1 GB)",
+  "bundle": "v6 frozen M2 fold-0 (m2_weights.npz)",
+  "device_stats": {
+    "stage": "online_inference",
+    "weights": "m2_weights.npz",
+    "iface": "br-tb",
+    "bpf": "(ip or arp) and not (host 192.168.1.102) and not (tcp port 22)",
+    "snaplen": 96,
+    "window_s": 1.0,
+    "duration_requested_s": 300.0,
+    "wall_s": 300.07,
+    "n_windows": 279,
+    "n_partial_windows": 1,
+    "total_packets": 39804,
+    "latency_ms": {
+      "p50": 2.012,
+      "p95": 3.482,
+      "max": 4.837,
+      "mean": 2.092759856630824,
+      "feature_mean_ms": 0.9919498207885306,
+      "scale_mean_ms": 0.03208243727598566,
+      "infer_mean_ms": 1.068767025089606
+    },
+    "rss_peak_kb": 28928,
+    "rss_end_kb": 28928,
+    "cpu_process_s": 2.941,
+    "cpu_fraction_of_wall": 0.0098,
+    "predicted_counts": {
+      "DDoS": 50,
+      "Information_Gathering": 33,
+      "Injection": 27,
+      "MITM": 35,
+      "Normal": 134
+    },
+    "raw_predicted_counts": {
+      "DDoS": 50,
+      "Information_Gathering": 33,
+      "Injection": 27,
+      "MITM": 35,
+      "Normal": 134
+    },
+    "postproc": {
+      "smooth_k": 1,
+      "bias": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rule": "causal rolling mean of last k raw window logits + additive bias -> argmax"
+    },
+    "python": "3.13.5",
+    "numpy": "2.2.4"
+  },
+  "alert_latency_ms": {
+    "p50": 2.012,
+    "p95": 3.478,
+    "p99": 4.578,
+    "mean": 2.093,
+    "infer_mean": 1.069,
+    "feature_mean": 0.992
+  },
+  "n_alerts": 279,
+  "n_partial": 1,
+  "metrics": {
+    "final": {
+      "n_labeled_windows": 265,
+      "correct": 261,
+      "outside_recorded": 1,
+      "boundary_windows_excluded": 13,
+      "accuracy": 0.9849,
+      "accuracy_wilson95": [
+        0.9618,
+        0.9941
+      ],
+      "macro_f1": 0.9832,
+      "attack_windows": 135,
+      "attack_detected_as_non_normal": 133,
+      "attack_detection_recall": 0.9852,
+      "attack_recall_wilson95": [
+        0.9476,
+        0.9959
+      ],
+      "normal_windows": 130,
+      "normal_correct": 128,
+      "normal_false_alarm_rate": 0.0154,
+      "normal_fpr_wilson95": [
+        0.0042,
+        0.0544
+      ],
+      "per_class": {
+        "DDoS": {
+          "support": 46,
+          "recall": 1.0,
+          "precision": 1.0,
+          "f1": 1.0
+        },
+        "Information_Gathering": {
+          "support": 30,
+          "recall": 1.0,
+          "precision": 1.0,
+          "f1": 1.0
+        },
+        "Injection": {
+          "support": 26,
+          "recall": 0.9615,
+          "precision": 0.9615,
+          "f1": 0.9615
+        },
+        "MITM": {
+          "support": 33,
+          "recall": 0.9697,
+          "precision": 0.9697,
+          "f1": 0.9697
+        },
+        "Normal": {
+          "support": 130,
+          "recall": 0.9846,
+          "precision": 0.9846,
+          "f1": 0.9846
+        }
+      },
+      "confusion_matrix": {
+        "DDoS": {
+          "DDoS": 46,
+          "Information_Gathering": 0,
+          "Injection": 0,
+          "MITM": 0,
+          "Normal": 0
+        },
+        "Information_Gathering": {
+          "DDoS": 0,
+          "Information_Gathering": 30,
+          "Injection": 0,
+          "MITM": 0,
+          "Normal": 0
+        },
+        "Injection": {
+          "DDoS": 0,
+          "Information_Gathering": 0,
+          "Injection": 25,
+          "MITM": 0,
+          "Normal": 1
+        },
+        "MITM": {
+          "DDoS": 0,
+          "Information_Gathering": 0,
+          "Injection": 0,
+          "MITM": 32,
+          "Normal": 1
+        },
+        "Normal": {
+          "DDoS": 0,
+          "Information_Gathering": 0,
+          "Injection": 1,
+          "MITM": 1,
+          "Normal": 128
+        }
+      }
+    },
+    "legacy_phasecentre": {
+      "n_labeled_windows": 279,
+      "correct": 264,
+      "outside_recorded": 0,
+      "boundary_windows_excluded": 0,
+      "accuracy": 0.9462,
+      "accuracy_wilson95": [
+        0.9132,
+        0.9672
+      ],
+      "macro_f1": 0.9415,
+      "attack_windows": 146,
+      "attack_detected_as_non_normal": 138,
+      "attack_detection_recall": 0.9452,
+      "attack_recall_wilson95": [
+        0.8956,
+        0.972
+      ],
+      "normal_windows": 133,
+      "normal_correct": 126,
+      "normal_false_alarm_rate": 0.0526,
+      "normal_fpr_wilson95": [
+        0.0257,
+        0.1047
+      ],
+      "per_class": {
+        "DDoS": {
+          "support": 48,
+          "recall": 1.0,
+          "precision": 0.96,
+          "f1": 0.9796
+        },
+        "Information_Gathering": {
+          "support": 33,
+          "recall": 1.0,
+          "precision": 1.0,
+          "f1": 1.0
+        },
+        "Injection": {
+          "support": 31,
+          "recall": 0.7742,
+          "precision": 0.8889,
+          "f1": 0.8276
+        },
+        "MITM": {
+          "support": 34,
+          "recall": 0.9706,
+          "precision": 0.9429,
+          "f1": 0.9565
+        },
+        "Normal": {
+          "support": 133,
+          "recall": 0.9474,
+          "precision": 0.9403,
+          "f1": 0.9438
+        }
+      },
+      "confusion_matrix": {
+        "DDoS": {
+          "DDoS": 48,
+          "Information_Gathering": 0,
+          "Injection": 0,
+          "MITM": 0,
+          "Normal": 0
+        },
+        "Information_Gathering": {
+          "DDoS": 0,
+          "Information_Gathering": 33,
+          "Injection": 0,
+          "MITM": 0,
+          "Normal": 0
+        },
+        "Injection": {
+          "DDoS": 0,
+          "Information_Gathering": 0,
+          "Injection": 24,
+          "MITM": 0,
+          "Normal": 7
+        },
+        "MITM": {
+          "DDoS": 0,
+          "Information_Gathering": 0,
+          "Injection": 0,
+          "MITM": 33,
+          "Normal": 1
+        },
+        "Normal": {
+          "DDoS": 2,
+          "Information_Gathering": 0,
+          "Injection": 3,
+          "MITM": 2,
+          "Normal": 126
+        }
+      }
+    },
+    "events": {
+      "inj_requests_logged": 33,
+      "inj_event_windows": 27
+    }
+  },
+  "n_inj_events": 33
+}

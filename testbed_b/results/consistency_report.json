@@ -1,0 +1,107 @@
+{
+  "stage": "verify_consistency",
+  "timestamp": "2026-12-18T00:09:04+08:00",
+  "scope": "read-only verification of testbed-B steps 1-2 evidence chain",
+  "topology": "isolated-netns-veth (fallback)",
+  "n_checks": 16,
+  "n_failed": 0,
+  "overall_ok": true,
+  "checks": [
+    {
+      "name": "design_docs",
+      "ok": true,
+      "detail": "DESIGN.md covers topology/classes/BPF/guardrails/P0-2/SHAP; RESULTS.md present"
+    },
+    {
+      "name": "class_table_includes_MITM",
+      "ok": true,
+      "detail": "classes=['DDoS', 'Information_Gathering', 'Injection', 'MITM', 'Normal']"
+    },
+    {
+      "name": "topology_label",
+      "ok": true,
+      "detail": "manifest / mitm_config / dataset_report all label isolated-netns-veth (fallback)"
+    },
+    {
+      "name": "bpf_excludes_workstation_ssh",
+      "ok": true,
+      "detail": "bpf=(ip or arp) and not (host 192.168.1.102) and not (tcp port 22); all 25 sessions' label intervals use the same BPF"
+    },
+    {
+      "name": "arp_forbidden_lists_and_source_guards",
+      "ok": true,
+      "detail": "forbidden IP/MAC cover .1 and .102; targets only 10.200.0.2/.3; mitm_arp.py has FORBIDDEN lists, broadcast assertion, ip_forward check"
+    },
+    {
+      "name": "mitm_automatic_collection",
+      "ok": true,
+      "detail": "start/stop=7/7, unicast_reply=280, restore_reply=42, all stops restored & host_state_unchanged, forbidden/broadcast frames=0"
+    },
+    {
+      "name": "mitm_frame_unicast_and_scope",
+      "ok": true,
+      "detail": "no broadcast flooding; every start annotated with isolated topology"
+    },
+    {
+      "name": "guard_baseline_checks",
+      "ok": true,
+      "detail": "153 .102 baseline checks all ok, guard_alerts=0, post_ok=True"
+    },
+    {
+      "name": "capture_material_intact",
+      "ok": true,
+      "detail": "25 pcaps / 25 label files, 11371094 B (manifest 11371094 B), backups present, missing=[]"
+    },
+    {
+      "name": "mitm_sessions_in_manifest",
+      "ok": true,
+      "detail": "MITM sessions=['tb_mitm_r1', 'tb_mitm_r2', 'tb_mitm_r3', 'tb_mitm_r4', 'tb_mitm_r5']"
+    },
+    {
+      "name": "feature_table_schema_and_split",
+      "ok": true,
+      "detail": "train/val/test=323/57/110, 490 rows x 32 dim, scaler fit on 323 train rows and matches schema, dedup/conflict/group-overlap/exact-leak all 0"
+    },
+    {
+      "name": "pcap_to_vector_recomputed",
+      "ok": true,
+      "detail": "independently re-extracted all 25 pcaps; matched 490/490 CSV rows, max abs diff=5e-07 (CSV stores 6 decimals), mismatches=0"
+    },
+    {
+      "name": "l0_whole_chain",
+      "ok": true,
+      "detail": "fixture jig: e2e=3.73e-08; real M2: e2e=1.64e-07; argmax agreement=1.000 on both; l0_m2 re-run at 2026-12-18T00:02:45+08:00"
+    },
+    {
+      "name": "repo_and_paper_untouched",
+      "ok": true,
+      "detail": "github repo clean; main.tex mtime=2026-12-16T14:28:11 < DESIGN.md mtime"
+    },
+    {
+      "name": "workstation_102_baseline_now",
+      "ok": true,
+      "detail": "ping gateway loss=0%, gateway ARP ok=True, SSH session ok=True"
+    },
+    {
+      "name": "pi_state_and_arp_restored",
+      "ok": true,
+      "detail": "ip_forward=0, netns=tb_peer (id: 1);tb_victim (id: 0);, bridge=br-tb UP 02:5a:5a:00:00:01, residual=none, STOP=no, heavy libs=[], pcaps=25, victim/peer ARP real MAC=True"
+    }
+  ],
+  "key_numbers": {
+    "sessions": 25,
+    "pcap_bytes": 11371094,
+    "feature_rows": 490,
+    "features": 32,
+    "train_val_test": [
+      323,
+      57,
+      110
+    ],
+    "mitm_windows": 101,
+    "unicast_arp_replies": 280,
+    "restore_replies": 42,
+    "guard_checks": 153,
+    "l0_m2_end_to_end_diff": 1.6391277313232422e-07
+  }
+}

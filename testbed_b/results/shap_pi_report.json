@@ -1,0 +1,1390 @@
+{
+ "stage": "shap_pi_report_v1",
+ "plan": "SHAP_PI_PLAN.md",
+ "question": "Can SHAP attributions of the deployed testbed model M2 be computed on the Raspberry Pi 5 (1 GB) using only the deployed numpy forward? Cost and agreement.",
+ "device_env": {
+  "platform": "Linux-6.18.65+rpt-rpi-2712-aarch64-with-glibc2.41",
+  "machine": "aarch64",
+  "processor": "",
+  "python": "3.13.5",
+  "numpy": "2.2.4",
+  "cpu_count": 4,
+  "device": "Raspberry Pi 5 (1 GB)",
+  "device_tree_model": "Raspberry Pi 5 Model B Rev 1.1",
+  "mem_total_kb": 1014288
+ },
+ "config": {
+  "nsamples": 2112,
+  "seed": 20261219,
+  "n_bg": 25,
+  "bg_per_class": 5,
+  "n_anchors": 10,
+  "n_features": 32,
+  "classes": [
+   "DDoS",
+   "Information_Gathering",
+   "Injection",
+   "MITM",
+   "Normal"
+  ],
+  "weights": {
+   "meta_n_conv": 3,
+   "meta_kernel_size": 3,
+   "meta_n_features": 32,
+   "meta_n_classes": 5,
+   "meta_model": "m2-v6-fold0-pruned-finetuned"
+  },
+  "method": "KernelSHAP (model-agnostic; Lundberg & Lee 2017) on the deployed numpy forward; enumerated |S| in {1,2}, remaining sampled proportional to SHAP kernel weight; weighted least squares with efficiency constraint."
+ },
+ "forward_equivalence_pi": {
+  "max_abs_diff": 0.0,
+  "n_vectors": 35,
+  "pass": true
+ },
+ "pi": {
+  "timing": {
+   "total_s": 77.46376847199281,
+   "n_anchors": 10,
+   "mean_s": 7.746376847199281,
+   "max_s": 6.510662807995686,
+   "explain_only_total_s": 64.5212862759945,
+   "explain_only_mean_s": 6.45212862759945,
+   "note": "total_s and mean_s include the 2 stability re-runs (seed+101) for anchors 0-1; explain_only_* cover the 10 anchors x 1 explanation each"
+  },
+  "rss_peak_kb": 51920,
+  "anchors": [
+   {
+    "name": "DDoS_median",
+    "session": "tb_ddos_r58",
+    "round": 58,
+    "row_index": 1514,
+    "true_label": "DDoS",
+    "true_id": 0,
+    "pred_label": "DDoS",
+    "pred_id": 0,
+    "correct": true,
+    "selection_rule": "median predicted-class logit among correctly classified windows",
+    "logits": [
+     11.097168922424316,
+     -1.830548644065857,
+     -3.0869154930114746,
+     -10.184986114501953,
+     -10.952856063842773
+    ],
+    "top1_minus_top2_margin": 12.927717566490173,
+    "f_null": -3.140832874774933,
+    "fx": 11.097168922424316,
+    "sum_phi": 14.238001797199246,
+    "efficiency_residual": 3.552713678800501e-15,
+    "wls_weighted_sse": 0.1498357359204019,
+    "phi": [
+     -0.07331845619854493,
+     0.7494148855536283,
+     0.348322429236544,
+     0.7675153965481996,
+     0.6595123089524817,
+     1.6529897887571223,
+     4.155992077775885,
+     2.771486871621462,
+     -0.10131344640798084,
+     0.8210273241813462,
+     0.35305350246915085,
+     0.10610245641693548,
+     0.06753640527998162,
+     -0.14108065191677532,
+     0.036695362508729255,
+     -0.08055439697265095,
+     0.20328158133976243,
+     0.17447908846294705,
+     -0.3310487403928243,
+     -0.054263559677976254,
+     -0.3084715632296776,
+     -0.15223148755895663,
+     0.252540947888413,
+     0.45767338788325224,
+     0.19305689616920085,
+     -0.3024045604200048,
+     -0.11213629430676937,
+     0.10374572943229267,
+     -0.33721216543603894,
+     0.20064613319147467,
+     -0.4133761307600565,
+     2.570340676808694
+    ],
+    "top_features": [
+     {
+      "feature": "fwd_pkt_len_mean",
+      "phi": 4.155992077775885
+     },
+     {
+      "feature": "bwd_pkt_len_mean",
+      "phi": 2.771486871621462
+     },
+     {
+      "feature": "unique_dst_port_count",
+      "phi": 2.570340676808694
+     },
+     {
+      "feature": "payload_len_mean",
+      "phi": 1.6529897887571223
+     },
+     {
+      "feature": "iat_std_s",
+      "phi": 0.8210273241813462
+     },
+     {
+      "feature": "pkt_len_max",
+      "phi": 0.7675153965481996
+     },
+     {
+      "feature": "pkt_len_std",
+      "phi": 0.7494148855536283
+     },
+     {
+      "feature": "pkt_len_total",
+      "phi": 0.6595123089524817
+     }
+    ],
+    "explain_s": 6.510662807995686,
+    "stability_seed": 20261320,
+    "stability_spearman": 0.9890029325513194,
+    "stability_top5_overlap": 0.8,
+    "stability_max_abs_phi_diff": 0.4055222471269069
+   },
+   {
+    "name": "DDoS_hard",
+    "session": "tb_ddos_r60",
+    "round": 60,
+    "row_index": 1588,
+    "true_label": "DDoS",
+    "true_id": 0,
+    "pred_label": "DDoS",
+    "pred_id": 0,
+    "correct": true,
+    "selection_rule": "smallest top1-top2 logit margin among correctly classified windows",
+    "logits": [
+     4.617297649383545,
+     -2.0014703273773193,
+     -2.8411691188812256,
+     -4.650986671447754,
+     -6.63884162902832
+    ],
+    "top1_minus_top2_margin": 6.618767976760864,
+    "f_null": -3.140832874774933,
+    "fx": 4.617297649383545,
+    "sum_phi": 7.75813052415848,
+    "efficiency_residual": 1.7763568394002505e-15,
+    "wls_weighted_sse": 0.1085757255693667,
+    "phi": [
+     0.0009158378771210174,
+     -0.6883232261415015,
+     -0.31979679502228336,
+     0.32147959446461993,
+     0.163128238476975,
+     0.14043572593347847,
+     0.18354583346546602,
+     -0.11050091958946595,
+     -0.23121420044327579,
+     0.659638561329694,
+     0.4861732237681662,
+     2.628369213406228,
+     1.261428995389368,
+     -0.16147341794748443,
+     -0.3452392460517766,
+     0.17446836977624156,
+     -0.15179887822971472,
+     -0.09046101698967378,
+     -0.2376800756743612,
+     -0.19241246635160472,
+     0.48455906818149524,
+     -0.16813553095179587,
+     0.6706890099106563,
+     0.4459460471678048,
+     0.6303086944023915,
+     -0.09450170554735249,
+     0.07980370614487813,
+     0.323822901837482,
+     -0.8954957552012761,
+     0.3913092419548787,
+     0.11275029619802067,
+     2.2863911986150804
+    ],
+    "top_features": [
+     {
+      "feature": "iat_p90_s",
+      "phi": 2.628369213406228
+     },
+     {
+      "feature": "unique_dst_port_count",
+      "phi": 2.2863911986150804
+     },
+     {
+      "feature": "pkt_rate_pps",
+      "phi": 1.261428995389368
+     },
+     {
+      "feature": "udp_pkt_count",
+      "phi": -0.8954957552012761
+     },
+     {
+      "feature": "pkt_len_std",
+      "phi": -0.6883232261415015
+     },
+     {
+      "feature": "window_duration_s",
+      "phi": 0.6706890099106563
+     },
+     {
+      "feature": "iat_std_s",
+      "phi": 0.659638561329694
+     },
+     {
+      "feature": "bwd_pkt_count",
+      "phi": 0.6303086944023915
+     }
+    ],
+    "explain_s": 6.452112266008044,
+    "stability_seed": 20261320,
+    "stability_spearman": 0.973973607038123,
+    "stability_top5_overlap": 1.0,
+    "stability_max_abs_phi_diff": 0.22118237331539828
+   },
+   {
+    "name": "Information_Gathering_median",
+    "session": "tb_informationgathering_r53",
+    "round": 53,
+    "row_index": 3620,
+    "true_label": "Information_Gathering",
+    "true_id": 1,
+    "pred_label": "Information_Gathering",
+    "pred_id": 1,
+    "correct": true,
+    "selection_rule": "median predicted-class logit among correctly classified windows",
+    "logits": [
+     -3.947002649307251,
+     10.910298347473145,
+     -9.77169132232666,
+     -5.174215793609619,
+     -2.5337531566619873
+    ],
+    "top1_minus_top2_margin": 13.444051504135132,
+    "f_null": -3.567176790237427,
+    "fx": 10.910298347473145,
+    "sum_phi": 14.477475137710574,
+    "efficiency_residual": 1.7763568394002505e-15,
+    "wls_weighted_sse": 0.18309459014105364,
+    "phi": [
+     -0.2004562017861919,
+     0.2319402700092573,
+     0.22463020604997483,
+     0.560205656717383,
+     0.26203061110992126,
+     0.4623402570475371,
+     1.3053423469816592,
+     0.6759491903749838,
+     -0.0865437533391732,
+     0.45779834390600477,
+     -0.03151001657029814,
+     0.39803709027906037,
+     -0.06124088476293613,
+     -0.09043257563124533,
+     0.057505365956807435,
+     -0.179881430517256,
+     -0.023680623341280346,
+     -0.14230195034518994,
+     -0.12024377141210794,
+     -0.18972670670710862,
+     0.14379921283016597,
+     -0.07868415580959046,
+     0.817227600772268,
+     0.16499325738048465,
+     0.565351595176065,
+     -0.2521596488919857,
+     0.478938725275451,
+     -0.47872866740620135,
+     -0.076389067348231,
+     -0.1730860857402378,
+     0.031084278080628983,
+     9.825366669371954
+    ],
+    "top_features": [
+     {
+      "feature": "unique_dst_port_count",
+      "phi": 9.825366669371954
+     },
+     {
+      "feature": "fwd_pkt_len_mean",
+      "phi": 1.3053423469816592
+     },
+     {
+      "feature": "window_duration_s",
+      "phi": 0.817227600772268
+     },
+     {
+      "feature": "bwd_pkt_len_mean",
+      "phi": 0.6759491903749838
+     },
+     {
+      "feature": "bwd_pkt_count",
+      "phi": 0.565351595176065
+     },
+     {
+      "feature": "pkt_len_max",
+      "phi": 0.560205656717383
+     },
+     {
+      "feature": "fwd_bwd_byte_ratio",
+      "phi": 0.478938725275451
+     },
+     {
+      "feature": "tcp_pkt_count",
+      "phi": -0.47872866740620135
+     }
+    ],
+    "explain_s": 6.436528375983471
+   },
+   {
+    "name": "Information_Gathering_hard",
+    "session": "tb_informationgathering_r70",
+    "round": 70,
+    "row_index": 4161,
+    "true_label": "Information_Gathering",
+    "true_id": 1,
+    "pred_label": "Information_Gathering",
+    "pred_id": 1,
+    "correct": true,
+    "selection_rule": "smallest top1-top2 logit margin among correctly classified windows",
+    "logits": [
+     0.533488392829895,
+     6.329906940460205,
+     -5.131131649017334,
+     -4.8021559715271,
+     -6.549150466918945
+    ],
+    "top1_minus_top2_margin": 5.79641854763031,
+    "f_null": -3.567176790237427,
+    "fx": 6.329906940460205,
+    "sum_phi": 9.897083730697632,
+    "efficiency_residual": 0.0,
+    "wls_weighted_sse": 0.25126451717021614,
+    "phi": [
+     -0.05125668973555493,
+     0.010969591763015112,
+     0.3392775277554218,
+     0.4091435391450398,
+     0.16097277757000214,
+     0.5399654154674493,
+     0.5941682462153813,
+     0.5103405280307056,
+     0.03249619866386614,
+     0.37491862384157415,
+     0.049774585334304906,
+     0.7864233758496832,
+     0.36832816683770603,
+     0.1870894736535045,
+     -0.08041622101812881,
+     -0.042580801191333346,
+     -0.04585039852232097,
+     -0.16595129905085004,
+     -0.4166441369981154,
+     0.023071576553073243,
+     1.265876539301001,
+     0.05713418014623963,
+     0.869096721162569,
+     0.21739508694296486,
+     0.017159381204615305,
+     -0.18041587174873547,
+     0.30308793806786694,
+     -0.3579306988503865,
+     0.7949605000651019,
+     -1.1151886946424396,
+     0.15227815651022147,
+     4.289390412374191
+    ],
+    "top_features": [
+     {
+      "feature": "unique_dst_port_count",
+      "phi": 4.289390412374191
+     },
+     {
+      "feature": "tcp_psh_count",
+      "phi": 1.265876539301001
+     },
+     {
+      "feature": "icmp_pkt_count",
+      "phi": -1.1151886946424396
+     },
+     {
+      "feature": "window_duration_s",
+      "phi": 0.869096721162569
+     },
+     {
+      "feature": "udp_pkt_count",
+      "phi": 0.7949605000651019
+     },
+     {
+      "feature": "iat_p90_s",
+      "phi": 0.7864233758496832
+     },
+     {
+      "feature": "fwd_pkt_len_mean",
+      "phi": 0.5941682462153813
+     },
+     {
+      "feature": "payload_len_mean",
+      "phi": 0.5399654154674493
+     }
+    ],
+    "explain_s": 6.454113072977634
+   },
+   {
+    "name": "Injection_median",
+    "session": "tb_injection_r62",
+    "round": 62,
+    "row_index": 6162,
+    "true_label": "Injection",
+    "true_id": 2,
+    "pred_label": "Injection",
+    "pred_id": 2,
+    "correct": true,
+    "selection_rule": "median predicted-class logit among correctly classified windows",
+    "logits": [
+     -10.191488265991211,
+     -9.748077392578125,
+     6.456037998199463,
+     -1.9987441301345825,
+     -3.776202917098999
+    ],
+    "top1_minus_top2_margin": 8.454782128334045,
+    "f_null": -4.056849695444107,
+    "fx": 6.456037998199463,
+    "sum_phi": 10.512887693643572,
+    "efficiency_residual": 1.7763568394002505e-15,
+    "wls_weighted_sse": 0.4993491494750236,
+    "phi": [
+     -0.2310027273894311,
+     0.12638945523061698,
+     -0.3689328740625085,
+     1.0801576189055737,
+     0.36194125776704705,
+     0.7114256127671195,
+     1.4837378910690038,
+     2.794525983807847,
+     2.4561735168663703,
+     -1.0406498815768677,
+     -0.8347940249654181,
+     1.5466819994851941,
+     1.2787310954660365,
+     0.5361334682074137,
+     -0.49380544865699416,
+     1.2664651924826038,
+     0.49189614900593115,
+     -0.8486486402881904,
+     0.8443458800453816,
+     -0.5349393861731289,
+     1.1070364507195987,
+     -0.3733116513742685,
+     -0.2816640932041194,
+     0.7271311588808349,
+     -0.039585715452250564,
+     -0.8604296937701056,
+     -0.8562522153387732,
+     0.13597910624054804,
+     -0.22014216559159527,
+     -0.30032567997510623,
+     -0.6913437174094439,
+     1.5399637719246528
+    ],
+    "top_features": [
+     {
+      "feature": "bwd_pkt_len_mean",
+      "phi": 2.794525983807847
+     },
+     {
+      "feature": "iat_mean_s",
+      "phi": 2.4561735168663703
+     },
+     {
+      "feature": "iat_p90_s",
+      "phi": 1.5466819994851941
+     },
+     {
+      "feature": "unique_dst_port_count",
+      "phi": 1.5399637719246528
+     },
+     {
+      "feature": "fwd_pkt_len_mean",
+      "phi": 1.4837378910690038
+     },
+     {
+      "feature": "pkt_rate_pps",
+      "phi": 1.2787310954660365
+     },
+     {
+      "feature": "bwd_pkt_rate_pps",
+      "phi": 1.2664651924826038
+     },
+     {
+      "feature": "tcp_psh_count",
+      "phi": 1.1070364507195987
+     }
+    ],
+    "explain_s": 6.446950935001951
+   },
+   {
+    "name": "Injection_hard",
+    "session": "tb_injection_r70",
+    "round": 70,
+    "row_index": 6414,
+    "true_label": "Injection",
+    "true_id": 2,
+    "pred_label": "Injection",
+    "pred_id": 2,
+    "correct": true,
+    "selection_rule": "smallest top1-top2 logit margin among correctly classified windows",
+    "logits": [
+     -8.34514045715332,
+     -8.299079895019531,
+     2.4434499740600586,
+     -3.189786911010742,
+     2.34202241897583
+    ],
+    "top1_minus_top2_margin": 0.10142755508422852,
+    "f_null": -4.056849695444107,
+    "fx": 2.4434499740600586,
+    "sum_phi": 6.500299669504166,
+    "efficiency_residual": 0.0,
+    "wls_weighted_sse": 0.33076461259361,
+    "phi": [
+     0.017958312392767573,
+     -0.40689869396746337,
+     0.17603151166299827,
+     -0.09340604657105041,
+     -0.1795465578955753,
+     -0.6279205571930464,
+     0.08958446053466587,
+     2.402849694592531,
+     -0.03638721602272273,
+     -3.8303195780974266,
+     -1.4886930480483453,
+     1.6894201082244116,
+     1.6994166043322474,
+     0.7386214007215998,
+     -0.31439737784202415,
+     0.4314058311046755,
+     0.2803100436949161,
+     -0.6811541497387543,
+     0.7532967052356999,
+     0.3961309471659656,
+     2.106418936349507,
+     -0.10119568439560063,
+     -0.5481764512410454,
+     0.44270774642847904,
+     0.6358497408240262,
+     0.8649115857844822,
+     1.340299373498344,
+     0.4163651360609763,
+     0.1480446592955497,
+     -1.104443927074263,
+     -0.14361900589053972,
+     1.4268351655781801
+    ],
+    "top_features": [
+     {
+      "feature": "iat_std_s",
+      "phi": -3.8303195780974266
+     },
+     {
+      "feature": "bwd_pkt_len_mean",
+      "phi": 2.402849694592531
+     },
+     {
+      "feature": "tcp_psh_count",
+      "phi": 2.106418936349507
+     },
+     {
+      "feature": "pkt_rate_pps",
+      "phi": 1.6994166043322474
+     },
+     {
+      "feature": "iat_p90_s",
+      "phi": 1.6894201082244116
+     },
+     {
+      "feature": "iat_max_s",
+      "phi": -1.4886930480483453
+     },
+     {
+      "feature": "unique_dst_port_count",
+      "phi": 1.4268351655781801
+     },
+     {
+      "feature": "fwd_bwd_byte_ratio",
+      "phi": 1.340299373498344
+     }
+    ],
+    "explain_s": 6.444531571993139
+   },
+   {
+    "name": "MITM_median",
+    "session": "tb_mitm_r80",
+    "round": 80,
+    "row_index": 9000,
+    "true_label": "MITM",
+    "true_id": 3,
+    "pred_label": "MITM",
+    "pred_id": 3,
+    "correct": true,
+    "selection_rule": "median predicted-class logit among correctly classified windows",
+    "logits": [
+     -6.577101707458496,
+     -6.344610214233398,
+     -5.771243095397949,
+     8.820201873779297,
+     -2.19653582572937
+    ],
+    "top1_minus_top2_margin": 11.016737699508667,
+    "f_null": -3.975033459663391,
+    "fx": 8.820201873779297,
+    "sum_phi": 12.795235333442687,
+    "efficiency_residual": 1.7763568394002505e-15,
+    "wls_weighted_sse": 0.22572440335827032,
+    "phi": [
+     -0.06756401779155277,
+     -0.05999075346990259,
+     -0.10980910297701359,
+     -0.9338562340442529,
+     -0.8273939399813832,
+     0.36293057680922447,
+     1.0702947290642528,
+     1.527189352579629,
+     1.2006527402435965,
+     2.2281735342501223,
+     0.327131372700099,
+     1.3710784309447437,
+     1.8138040296035034,
+     -0.5443154760076672,
+     0.3691874320606796,
+     1.161635640681359,
+     0.6213945195971894,
+     -0.03634141373559774,
+     1.094550804699917,
+     0.6247642237887745,
+     -0.4819978481258369,
+     -0.22206599526447576,
+     -1.353155541144777,
+     0.9436908840452819,
+     0.8153592893005919,
+     1.727432411423496,
+     0.5555001944302778,
+     -0.1943187343746474,
+     -0.01052709280885129,
+     0.33628376341144384,
+     -0.22828732727717824,
+     -0.2861951191883593
+    ],
+    "top_features": [
+     {
+      "feature": "iat_std_s",
+      "phi": 2.2281735342501223
+     },
+     {
+      "feature": "pkt_rate_pps",
+      "phi": 1.8138040296035034
+     },
+     {
+      "feature": "fwd_bwd_pkt_ratio",
+      "phi": 1.727432411423496
+     },
+     {
+      "feature": "bwd_pkt_len_mean",
+      "phi": 1.527189352579629
+     },
+     {
+      "feature": "iat_p90_s",
+      "phi": 1.3710784309447437
+     },
+     {
+      "feature": "window_duration_s",
+      "phi": -1.353155541144777
+     },
+     {
+      "feature": "iat_mean_s",
+      "phi": 1.2006527402435965
+     },
+     {
+      "feature": "bwd_pkt_rate_pps",
+      "phi": 1.161635640681359
+     }
+    ],
+    "explain_s": 6.448516013013432
+   },
+   {
+    "name": "MITM_hard",
+    "session": "tb_mitm_r73",
+    "round": 73,
+    "row_index": 8770,
+    "true_label": "MITM",
+    "true_id": 3,
+    "pred_label": "MITM",
+    "pred_id": 3,
+    "correct": true,
+    "selection_rule": "smallest top1-top2 logit margin among correctly classified windows",
+    "logits": [
+     -7.470885753631592,
+     -6.877206325531006,
+     1.8396910429000854,
+     2.527082681655884,
+     -2.722325086593628
+    ],
+    "top1_minus_top2_margin": 0.6873916387557983,
+    "f_null": -3.975033459663391,
+    "fx": 2.527082681655884,
+    "sum_phi": 6.5021161413192745,
+    "efficiency_residual": 8.881784197001252e-16,
+    "wls_weighted_sse": 0.7354259547791442,
+    "phi": [
+     -0.3379337168883343,
+     0.2733250897833378,
+     -0.1836884597123327,
+     -0.5291322227659132,
+     -0.1393531793617001,
+     0.7006529406255573,
+     1.2118274482475144,
+     2.1774884927826488,
+     4.477255332890565,
+     -1.952940920280584,
+     -0.18747817868314465,
+     -1.1500479743909633,
+     -0.19940656223153402,
+     1.236949732478637,
+     -0.03533428053639286,
+     0.071072090606762,
+     0.10453293426654504,
+     0.16921385484076423,
+     0.7387527253456219,
+     0.5874731777721166,
+     3.6229889838869824,
+     -0.148158396559529,
+     1.8229250912787835,
+     0.7639017021925101,
+     0.44780160128085944,
+     -1.0525384183909237,
+     -1.5453454355107046,
+     -0.6555170329785798,
+     -0.7039303008009883,
+     -1.0364749666453834,
+     -1.3852560101873137,
+     -0.66150900103561
+    ],
+    "top_features": [
+     {
+      "feature": "iat_mean_s",
+      "phi": 4.477255332890565
+     },
+     {
+      "feature": "tcp_psh_count",
+      "phi": 3.6229889838869824
+     },
+     {
+      "feature": "bwd_pkt_len_mean",
+      "phi": 2.1774884927826488
+     },
+     {
+      "feature": "iat_std_s",
+      "phi": -1.952940920280584
+     },
+     {
+      "feature": "window_duration_s",
+      "phi": 1.8229250912787835
+     },
+     {
+      "feature": "fwd_bwd_byte_ratio",
+      "phi": -1.5453454355107046
+     },
+     {
+      "feature": "arp_pkt_count",
+      "phi": -1.3852560101873137
+     },
+     {
+      "feature": "byte_rate_Bps",
+      "phi": 1.236949732478637
+     }
+    ],
+    "explain_s": 6.4502605620073155
+   },
+   {
+    "name": "Normal_median",
+    "session": "tb_ddos_r61",
+    "round": 61,
+    "row_index": 1611,
+    "true_label": "Normal",
+    "true_id": 4,
+    "pred_label": "Normal",
+    "pred_id": 4,
+    "correct": true,
+    "selection_rule": "median predicted-class logit among correctly classified windows",
+    "logits": [
+     -8.38970947265625,
+     -8.669718742370605,
+     0.6724520921707153,
+     -6.0091071128845215,
+     5.839269161224365
+    ],
+    "top1_minus_top2_margin": 5.16681706905365,
+    "f_null": -2.2698271277546884,
+    "fx": 5.839269161224365,
+    "sum_phi": 8.109096288979051,
+    "efficiency_residual": 1.7763568394002505e-15,
+    "wls_weighted_sse": 0.2506911449950543,
+    "phi": [
+     0.0352039859704415,
+     0.71942608109569,
+     0.41391693850249983,
+     0.7614000221296116,
+     0.017890765756728117,
+     -0.19171478157411181,
+     -0.33770746364144627,
+     -0.9092649069818194,
+     -2.3208154519585777,
+     4.204285379519538,
+     2.508532325363544,
+     0.48341706092626324,
+     -0.19048914902327724,
+     0.9560989218283705,
+     -0.26590979239038787,
+     -0.37805190363685637,
+     -0.4466021051659245,
+     0.6102919674258326,
+     -0.467294081787067,
+     -0.34780351466816806,
+     0.8258356140011112,
+     -0.0008530777552241393,
+     0.367071567156662,
+     -0.22023416043267424,
+     0.06959417838073585,
+     0.09957293583265091,
+     1.165675881415408,
+     0.009626073999005969,
+     0.25465638666649915,
+     1.3191121378846864,
+     -0.23890167130686846,
+     -0.39686987455382433
+    ],
+    "top_features": [
+     {
+      "feature": "iat_std_s",
+      "phi": 4.204285379519538
+     },
+     {
+      "feature": "iat_max_s",
+      "phi": 2.508532325363544
+     },
+     {
+      "feature": "iat_mean_s",
+      "phi": -2.3208154519585777
+     },
+     {
+      "feature": "icmp_pkt_count",
+      "phi": 1.3191121378846864
+     },
+     {
+      "feature": "fwd_bwd_byte_ratio",
+      "phi": 1.165675881415408
+     },
+     {
+      "feature": "byte_rate_Bps",
+      "phi": 0.9560989218283705
+     },
+     {
+      "feature": "bwd_pkt_len_mean",
+      "phi": -0.9092649069818194
+     },
+     {
+      "feature": "tcp_psh_count",
+      "phi": 0.8258356140011112
+     }
+    ],
+    "explain_s": 6.441709093021927
+   },
+   {
+    "name": "Normal_hard",
+    "session": "tb_informationgathering_r60",
+    "round": 60,
+    "row_index": 3863,
+    "true_label": "Normal",
+    "true_id": 4,
+    "pred_label": "Normal",
+    "pred_id": 4,
+    "correct": true,
+    "selection_rule": "smallest top1-top2 logit margin among correctly classified windows",
+    "logits": [
+     -9.554088592529297,
+     -10.34139633178711,
+     4.444045066833496,
+     -8.215542793273926,
+     4.488326549530029
+    ],
+    "top1_minus_top2_margin": 0.0442814826965332,
+    "f_null": -2.2698271277546884,
+    "fx": 4.488326549530029,
+    "sum_phi": 6.758153677284717,
+    "efficiency_residual": 0.0,
+    "wls_weighted_sse": 0.39316302961439764,
+    "phi": [
+     -0.2743564423476225,
+     0.656376590540183,
+     -0.32156879105529834,
+     0.44504191782879515,
+     0.7918145639365767,
+     -0.5183072434784529,
+     -0.5412041480568941,
+     -1.1559829469115894,
+     -2.5512015687538336,
+     6.69057127145589,
+     2.136614716153749,
+     0.9353678751179639,
+     -0.3961059557756472,
+     0.6075493425830744,
+     0.24223346972203366,
+     -0.2303230633180223,
+     -0.324727589836133,
+     0.7860595578453057,
+     -0.3186513427001356,
+     -0.454352148435982,
+     0.5609322277341379,
+     0.14431195271436945,
+     -0.48150414071462505,
+     -0.1323760224155569,
+     -0.03678228421750126,
+     0.26954179932562816,
+     1.1166077069650628,
+     -0.29884460969986026,
+     0.09420965260293432,
+     -0.159835712754497,
+     -0.05605556955342579,
+     -0.466899387215909
+    ],
+    "top_features": [
+     {
+      "feature": "iat_std_s",
+      "phi": 6.69057127145589
+     },
+     {
+      "feature": "iat_mean_s",
+      "phi": -2.5512015687538336
+     },
+     {
+      "feature": "iat_max_s",
+      "phi": 2.136614716153749
+     },
+     {
+      "feature": "bwd_pkt_len_mean",
+      "phi": -1.1559829469115894
+     },
+     {
+      "feature": "fwd_bwd_byte_ratio",
+      "phi": 1.1166077069650628
+     },
+     {
+      "feature": "iat_p90_s",
+      "phi": 0.9353678751179639
+     },
+     {
+      "feature": "pkt_len_total",
+      "phi": 0.7918145639365767
+     },
+     {
+      "feature": "tcp_ack_count",
+      "phi": 0.7860595578453057
+     }
+    ],
+    "explain_s": 6.435901577991899
+   }
+  ]
+ },
+ "workstation_reference": {
+  "timing": {
+   "total_s": 39.16130219999468,
+   "n_anchors": 10,
+   "mean_s": 3.916130219999468,
+   "max_s": 3.46925010002451
+  },
+  "rss_peak_kb": -1
+ },
+ "pi_vs_workstation": {
+  "max_abs_phi_diff": 2.1730867116875885e-06,
+  "mean_abs_phi_diff": 1.17540868335847e-06,
+  "same_predictions": true,
+  "max_efficiency_residual_pi": 3.552713678800501e-15
+ },
+ "per_class_top5_pi": {
+  "DDoS": {
+   "anchors": [
+    "DDoS_median",
+    "DDoS_hard"
+   ],
+   "pred_label": [
+    "DDoS",
+    "DDoS"
+   ],
+   "top5": [
+    {
+     "feature": "unique_dst_port_count",
+     "mean_abs_phi": 2.428365937711887,
+     "mean_signed_phi": 2.428365937711887,
+     "phi_each": [
+      2.570340676808694,
+      2.2863911986150804
+     ]
+    },
+    {
+     "feature": "fwd_pkt_len_mean",
+     "mean_abs_phi": 2.1697689556206754,
+     "mean_signed_phi": 2.1697689556206754,
+     "phi_each": [
+      4.155992077775885,
+      0.18354583346546602
+     ]
+    },
+    {
+     "feature": "bwd_pkt_len_mean",
+     "mean_abs_phi": 1.440993895605464,
+     "mean_signed_phi": 1.330492976015998,
+     "phi_each": [
+      2.771486871621462,
+      -0.11050091958946595
+     ]
+    },
+    {
+     "feature": "iat_p90_s",
+     "mean_abs_phi": 1.3672358349115816,
+     "mean_signed_phi": 1.3672358349115816,
+     "phi_each": [
+      0.10610245641693548,
+      2.628369213406228
+     ]
+    },
+    {
+     "feature": "payload_len_mean",
+     "mean_abs_phi": 0.8967127573453004,
+     "mean_signed_phi": 0.8967127573453004,
+     "phi_each": [
+      1.6529897887571223,
+      0.14043572593347847
+     ]
+    }
+   ]
+  },
+  "Information_Gathering": {
+   "anchors": [
+    "Information_Gathering_median",
+    "Information_Gathering_hard"
+   ],
+   "pred_label": [
+    "Information_Gathering",
+    "Information_Gathering"
+   ],
+   "top5": [
+    {
+     "feature": "unique_dst_port_count",
+     "mean_abs_phi": 7.0573785408730725,
+     "mean_signed_phi": 7.0573785408730725,
+     "phi_each": [
+      9.825366669371954,
+      4.289390412374191
+     ]
+    },
+    {
+     "feature": "fwd_pkt_len_mean",
+     "mean_abs_phi": 0.9497552965985203,
+     "mean_signed_phi": 0.9497552965985203,
+     "phi_each": [
+      1.3053423469816592,
+      0.5941682462153813
+     ]
+    },
+    {
+     "feature": "window_duration_s",
+     "mean_abs_phi": 0.8431621609674185,
+     "mean_signed_phi": 0.8431621609674185,
+     "phi_each": [
+      0.817227600772268,
+      0.869096721162569
+     ]
+    },
+    {
+     "feature": "tcp_psh_count",
+     "mean_abs_phi": 0.7048378760655835,
+     "mean_signed_phi": 0.7048378760655835,
+     "phi_each": [
+      0.14379921283016597,
+      1.265876539301001
+     ]
+    },
+    {
+     "feature": "icmp_pkt_count",
+     "mean_abs_phi": 0.6441373901913388,
+     "mean_signed_phi": -0.6441373901913388,
+     "phi_each": [
+      -0.1730860857402378,
+      -1.1151886946424396
+     ]
+    }
+   ]
+  },
+  "Injection": {
+   "anchors": [
+    "Injection_median",
+    "Injection_hard"
+   ],
+   "pred_label": [
+    "Injection",
+    "Injection"
+   ],
+   "top5": [
+    {
+     "feature": "bwd_pkt_len_mean",
+     "mean_abs_phi": 2.598687839200189,
+     "mean_signed_phi": 2.598687839200189,
+     "phi_each": [
+      2.794525983807847,
+      2.402849694592531
+     ]
+    },
+    {
+     "feature": "iat_std_s",
+     "mean_abs_phi": 2.435484729837147,
+     "mean_signed_phi": -2.435484729837147,
+     "phi_each": [
+      -1.0406498815768677,
+      -3.8303195780974266
+     ]
+    },
+    {
+     "feature": "iat_p90_s",
+     "mean_abs_phi": 1.6180510538548027,
+     "mean_signed_phi": 1.6180510538548027,
+     "phi_each": [
+      1.5466819994851941,
+      1.6894201082244116
+     ]
+    },
+    {
+     "feature": "tcp_psh_count",
+     "mean_abs_phi": 1.6067276935345527,
+     "mean_signed_phi": 1.6067276935345527,
+     "phi_each": [
+      1.1070364507195987,
+      2.106418936349507
+     ]
+    },
+    {
+     "feature": "pkt_rate_pps",
+     "mean_abs_phi": 1.489073849899142,
+     "mean_signed_phi": 1.489073849899142,
+     "phi_each": [
+      1.2787310954660365,
+      1.6994166043322474
+     ]
+    }
+   ]
+  },
+  "MITM": {
+   "anchors": [
+    "MITM_median",
+    "MITM_hard"
+   ],
+   "pred_label": [
+    "MITM",
+    "MITM"
+   ],
+   "top5": [
+    {
+     "feature": "iat_mean_s",
+     "mean_abs_phi": 2.838954036567081,
+     "mean_signed_phi": 2.838954036567081,
+     "phi_each": [
+      1.2006527402435965,
+      4.477255332890565
+     ]
+    },
+    {
+     "feature": "iat_std_s",
+     "mean_abs_phi": 2.090557227265353,
+     "mean_signed_phi": 0.13761630698476912,
+     "phi_each": [
+      2.2281735342501223,
+      -1.952940920280584
+     ]
+    },
+    {
+     "feature": "tcp_psh_count",
+     "mean_abs_phi": 2.05249341600641,
+     "mean_signed_phi": 1.5704955678805728,
+     "phi_each": [
+      -0.4819978481258369,
+      3.6229889838869824
+     ]
+    },
+    {
+     "feature": "bwd_pkt_len_mean",
+     "mean_abs_phi": 1.8523389226811389,
+     "mean_signed_phi": 1.8523389226811389,
+     "phi_each": [
+      1.527189352579629,
+      2.1774884927826488
+     ]
+    },
+    {
+     "feature": "window_duration_s",
+     "mean_abs_phi": 1.5880403162117802,
+     "mean_signed_phi": 0.23488477506700323,
+     "phi_each": [
+      -1.353155541144777,
+      1.8229250912787835
+     ]
+    }
+   ]
+  },
+  "Normal": {
+   "anchors": [
+    "Normal_median",
+    "Normal_hard"
+   ],
+   "pred_label": [
+    "Normal",
+    "Normal"
+   ],
+   "top5": [
+    {
+     "feature": "iat_std_s",
+     "mean_abs_phi": 5.447428325487714,
+     "mean_signed_phi": 5.447428325487714,
+     "phi_each": [
+      4.204285379519538,
+      6.69057127145589
+     ]
+    },
+    {
+     "feature": "iat_mean_s",
+     "mean_abs_phi": 2.4360085103562055,
+     "mean_signed_phi": -2.4360085103562055,
+     "phi_each": [
+      -2.3208154519585777,
+      -2.5512015687538336
+     ]
+    },
+    {
+     "feature": "iat_max_s",
+     "mean_abs_phi": 2.322573520758646,
+     "mean_signed_phi": 2.322573520758646,
+     "phi_each": [
+      2.508532325363544,
+      2.136614716153749
+     ]
+    },
+    {
+     "feature": "fwd_bwd_byte_ratio",
+     "mean_abs_phi": 1.1411417941902355,
+     "mean_signed_phi": 1.1411417941902355,
+     "phi_each": [
+      1.165675881415408,
+      1.1166077069650628
+     ]
+    },
+    {
+     "feature": "bwd_pkt_len_mean",
+     "mean_abs_phi": 1.0326239269467044,
+     "mean_signed_phi": -1.0326239269467044,
+     "phi_each": [
+      -0.9092649069818194,
+      -1.1559829469115894
+     ]
+    }
+   ]
+  }
+ },
+ "anchors_meta": [
+  {
+   "name": "DDoS_median",
+   "session": "tb_ddos_r58",
+   "round": 58,
+   "window_start": 1797614709.0,
+   "true_label": "DDoS",
+   "selection_rule": "median predicted-class logit among correctly classified windows"
+  },
+  {
+   "name": "DDoS_hard",
+   "session": "tb_ddos_r60",
+   "round": 60,
+   "window_start": 1797615028.0,
+   "true_label": "DDoS",
+   "selection_rule": "smallest top1-top2 logit margin among correctly classified windows"
+  },
+  {
+   "name": "Information_Gathering_median",
+   "session": "tb_informationgathering_r53",
+   "round": 53,
+   "window_start": 1797613907.0,
+   "true_label": "Information_Gathering",
+   "selection_rule": "median predicted-class logit among correctly classified windows"
+  },
+  {
+   "name": "Information_Gathering_hard",
+   "session": "tb_informationgathering_r70",
+   "round": 70,
+   "window_start": 1797616717.0,
+   "true_label": "Information_Gathering",
+   "selection_rule": "smallest top1-top2 logit margin among correctly classified windows"
+  },
+  {
+   "name": "Injection_median",
+   "session": "tb_injection_r62",
+   "round": 62,
+   "window_start": 1797615424.0,
+   "true_label": "Injection",
+   "selection_rule": "median predicted-class logit among correctly classified windows"
+  },
+  {
+   "name": "Injection_hard",
+   "session": "tb_injection_r70",
+   "round": 70,
+   "window_start": 1797616743.0,
+   "true_label": "Injection",
+   "selection_rule": "smallest top1-top2 logit margin among correctly classified windows"
+  },
+  {
+   "name": "MITM_median",
+   "session": "tb_mitm_r80",
+   "round": 80,
+   "window_start": 1797618440.0,
+   "true_label": "MITM",
+   "selection_rule": "median predicted-class logit among correctly classified windows"
+  },
+  {
+   "name": "MITM_hard",
+   "session": "tb_mitm_r73",
+   "round": 73,
+   "window_start": 1797617283.0,
+   "true_label": "MITM",
+   "selection_rule": "smallest top1-top2 logit margin among correctly classified windows"
+  },
+  {
+   "name": "Normal_median",
+   "session": "tb_ddos_r61",
+   "round": 61,
+   "window_start": 1797615187.0,
+   "true_label": "Normal",
+   "selection_rule": "median predicted-class logit among correctly classified windows"
+  },
+  {
+   "name": "Normal_hard",
+   "session": "tb_informationgathering_r60",
+   "round": 60,
+   "window_start": 1797615081.0,
+   "true_label": "Normal",
+   "selection_rule": "smallest top1-top2 logit margin among correctly classified windows"
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+{
+  "stage": "select_postproc_v6",
+  "timestamp": "2026-12-19T02:42:21+08:00",
+  "selected": "raw",
+  "smooth_k": 1,
+  "bias": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "selection_rule": "max fold-0 val accuracy; tie -> simpler (raw < causal3 < causal3+bias); test/online never used",
+  "candidates_val": {
+    "raw": {
+      "smooth_k": 1,
+      "bias": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "val_acc": 0.9786306149149586,
+      "val_macro_f1": 0.9781285336187555
+    },
+    "causal3": {
+      "smooth_k": 3,
+      "bias": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "val_acc": 0.9398168338421282,
+      "val_macro_f1": 0.9402151695626598
+    },
+    "causal3+bias_valfit": {
+      "smooth_k": 3,
+      "bias": [
+        2.05,
+        -1.7,
+        0.04999999999999999,
+        -0.2,
+        -0.2
+      ],
+      "val_acc": 0.9446140427387701,
+      "val_macro_f1": 0.945316681250549
+    }
+  },
+  "fold0_val": {
+    "n": 2293,
+    "selected_acc": 0.9786,
+    "selected_macro_f1": 0.9781,
+    "per_class_recall": {
+      "DDoS": {
+        "support": 300,
+        "recall": 1.0
+      },
+      "Information_Gathering": {
+        "support": 282,
+        "recall": 1.0
+      },
+      "Injection": {
+        "support": 278,
+        "recall": 0.9388
+      },
+      "MITM": {
+        "support": 318,
+        "recall": 0.9748
+      },
+      "Normal": {
+        "support": 1115,
+        "recall": 0.9785
+      }
+    }
+  },
+  "fold0_test_reported_once": {
+    "n": 2288,
+    "selected_acc": 0.9786,
+    "selected_macro_f1": 0.9768,
+    "raw_acc": 0.9786,
+    "raw_macro_f1": 0.9768,
+    "per_class_recall_selected": {
+      "DDoS": {
+        "support": 279,
+        "recall": 1.0
+      },
+      "Information_Gathering": {
+        "support": 268,
+        "recall": 1.0
+      },
+      "Injection": {
+        "support": 255,
+        "recall": 0.9333
+      },
+      "MITM": {
+        "support": 303,
+        "recall": 0.9967
+      },
+      "Normal": {
+        "support": 1183,
+        "recall": 0.9738
+      }
+    },
+    "per_class_recall_raw": {
+      "DDoS": {
+        "support": 279,
+        "recall": 1.0
+      },
+      "Information_Gathering": {
+        "support": 268,
+        "recall": 1.0
+      },
+      "Injection": {
+        "support": 255,
+        "recall": 0.9333
+      },
+      "MITM": {
+        "support": 303,
+        "recall": 0.9967
+      },
+      "Normal": {
+        "support": 1183,
+        "recall": 0.9738
+      }
+    }
+  }
+}

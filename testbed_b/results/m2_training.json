@@ -1,0 +1,5114 @@
+{
+  "stage": "m2_training_v6",
+  "timestamp": "2026-12-19T02:42:10+08:00",
+  "protocol_source": "../../iot-ids-channel-pruning/configs/default.json",
+  "protocol": {
+    "seeds": [
+      42,
+      123,
+      777
+    ],
+    "parent_epochs": 60,
+    "parent_lr": 0.001,
+    "fine_tune_epochs": 10,
+    "fine_tune_lr": 0.0001,
+    "batch_size": 256,
+    "early_stop_patience": 10,
+    "prune_ratio": 0.5,
+    "min_channels": 8
+  },
+  "protocol_effective": {
+    "batch_size": 64,
+    "reason": "small dataset: 256 gives ~3 steps/epoch and underfits; 64 gives ~13",
+    "fine_tune": "v3: class-balanced CE, max 60 epochs, Adam lr=1e-4, keep best-val macro-F1 state (patience 15)",
+    "fold_rounds": [
+      [
+        53,
+        55,
+        58,
+        60,
+        61,
+        62,
+        64,
+        66,
+        68,
+        70,
+        72,
+        73,
+        74,
+        76,
+        77,
+        80
+      ],
+      [
+        4,
+        6,
+        8,
+        13,
+        15,
+        22,
+        26,
+        29,
+        32,
+        35,
+        37,
+        45,
+        48,
+        54,
+        67,
+        71
+      ],
+      [
+        12,
+        14,
+        17,
+        20,
+        21,
+        27,
+        28,
+        31,
+        34,
+        39,
+        40,
+        41,
+        63,
+        65,
+        78,
+        79
+      ],
+      [
+        1,
+        2,
+        7,
+        11,
+        16,
+        18,
+        23,
+        24,
+        25,
+        30,
+        33,
+        44,
+        46,
+        47,
+        69,
+        75
+      ],
+      [
+        3,
+        5,
+        9,
+        10,
+        19,
+        36,
+        38,
+        42,
+        43,
+        49,
+        50,
+        51,
+        52,
+        56,
+        57,
+        59
+      ]
+    ],
+    "fold_rule": "fold f: test = fold_rounds[f]; val = fold_rounds[(f+1)%5]; train = remaining 3 fold groups; every session is test exactly once and val exactly once; split unit is session_id"
+  },
+  "protocol_deviation_note": "v5 differs from the paper defaults in split and fine-tune (see protocol_deviations); v2/v3/v4 numbers are archived in archive_v2/, archive_v3/, archive_v4/",
+  "device": "cuda",
+  "torch_version": "2.14.1+cu130",
+  "data": {
+    "file": "data/features/testbed_b.npz",
+    "n_features": 32,
+    "n_classes": 5,
+    "rows_total": 11443,
+    "split_unit": "session_id",
+    "folds": 5,
+    "rows_per_fold": [
+      {
+        "fold": 0,
+        "train": 6862,
+        "val": 2293,
+        "test": 2288
+      },
+      {
+        "fold": 1,
+        "train": 6864,
+        "val": 2286,
+        "test": 2293
+      },
+      {
+        "fold": 2,
+        "train": 6865,
+        "val": 2292,
+        "test": 2286
+      },
+      {
+        "fold": 3,
+        "train": 6867,
+        "val": 2284,
+        "test": 2292
+      },
+      {
+        "fold": 4,
+        "train": 6871,
+        "val": 2288,
+        "test": 2284
+      }
+    ],
+    "topology": "isolated-netns-veth (fallback)"
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "data": {
+        "n_train": 6862,
+        "n_val": 2293,
+        "n_test": 2288,
+        "train_sessions": [
+          "tb_ddos_r1",
+          "tb_ddos_r10",
+          "tb_ddos_r11",
+          "tb_ddos_r12",
+          "tb_ddos_r14",
+          "tb_ddos_r16",
+          "tb_ddos_r17",
+          "tb_ddos_r18",
+          "tb_ddos_r19",
+          "tb_ddos_r2",
+          "tb_ddos_r20",
+          "tb_ddos_r21",
+          "tb_ddos_r23",
+          "tb_ddos_r24",
+          "tb_ddos_r25",
+          "tb_ddos_r27",
+          "tb_ddos_r28",
+          "tb_ddos_r3",
+          "tb_ddos_r30",
+          "tb_ddos_r31",
+          "tb_ddos_r33",
+          "tb_ddos_r34",
+          "tb_ddos_r36",
+          "tb_ddos_r38",
+          "tb_ddos_r39",
+          "tb_ddos_r40",
+          "tb_ddos_r41",
+          "tb_ddos_r42",
+          "tb_ddos_r43",
+          "tb_ddos_r44",
+          "tb_ddos_r46",
+          "tb_ddos_r47",
+          "tb_ddos_r49",
+          "tb_ddos_r5",
+          "tb_ddos_r50",
+          "tb_ddos_r51",
+          "tb_ddos_r52",
+          "tb_ddos_r56",
+          "tb_ddos_r57",
+          "tb_ddos_r59",
+          "tb_ddos_r63",
+          "tb_ddos_r65",
+          "tb_ddos_r69",
+          "tb_ddos_r7",
+          "tb_ddos_r75",
+          "tb_ddos_r78",
+          "tb_ddos_r79",
+          "tb_ddos_r9",
+          "tb_informationgathering_r1",
+          "tb_informationgathering_r10",
+          "tb_informationgathering_r11",
+          "tb_informationgathering_r12",
+          "tb_informationgathering_r14",
+          "tb_informationgathering_r16",
+          "tb_informationgathering_r17",
+          "tb_informationgathering_r18",
+          "tb_informationgathering_r19",
+          "tb_informationgathering_r2",
+          "tb_informationgathering_r20",
+          "tb_informationgathering_r21",
+          "tb_informationgathering_r23",
+          "tb_informationgathering_r24",
+          "tb_informationgathering_r25",
+          "tb_informationgathering_r27",
+          "tb_informationgathering_r28",
+          "tb_informationgathering_r3",
+          "tb_informationgathering_r30",
+          "tb_informationgathering_r31",
+          "tb_informationgathering_r33",
+          "tb_informationgathering_r34",
+          "tb_informationgathering_r36",
+          "tb_informationgathering_r38",
+          "tb_informationgathering_r39",
+          "tb_informationgathering_r40",
+          "tb_informationgathering_r41",
+          "tb_informationgathering_r42",
+          "tb_informationgathering_r43",
+          "tb_informationgathering_r44",
+          "tb_informationgathering_r46",
+          "tb_informationgathering_r47",
+          "tb_informationgathering_r49",
+          "tb_informationgathering_r5",
+          "tb_informationgathering_r50",
+          "tb_informationgathering_r51",
+          "tb_informationgathering_r52",
+          "tb_informationgathering_r56",
+          "tb_informationgathering_r57",
+          "tb_informationgathering_r59",
+          "tb_informationgathering_r63",
+          "tb_informationgathering_r65",
+          "tb_informationgathering_r69",
+          "tb_informationgathering_r7",
+          "tb_informationgathering_r75",
+          "tb_informationgathering_r78",
+          "tb_informationgathering_r79",
+          "tb_informationgathering_r9",
+          "tb_injection_r1",
+          "tb_injection_r10",
+          "tb_injection_r11",
+          "tb_injection_r12",
+          "tb_injection_r14",
+          "tb_injection_r16",
+          "tb_injection_r17",
+          "tb_injection_r18",
+          "tb_injection_r19",
+          "tb_injection_r2",
+          "tb_injection_r20",
+          "tb_injection_r21",
+          "tb_injection_r23",
+          "tb_injection_r24",
+          "tb_injection_r25",
+          "tb_injection_r27",
+          "tb_injection_r28",
+          "tb_injection_r3",
+          "tb_injection_r30",
+          "tb_injection_r31",
+          "tb_injection_r33",
+          "tb_injection_r34",
+          "tb_injection_r36",
+          "tb_injection_r38",
+          "tb_injection_r39",
+          "tb_injection_r40",
+          "tb_injection_r41",
+          "tb_injection_r42",
+          "tb_injection_r43",
+          "tb_injection_r44",
+          "tb_injection_r46",
+          "tb_injection_r47",
+          "tb_injection_r49",
+          "tb_injection_r5",
+          "tb_injection_r50",
+          "tb_injection_r51",
+          "tb_injection_r52",
+          "tb_injection_r56",
+          "tb_injection_r57",
+          "tb_injection_r59",
+          "tb_injection_r63",
+          "tb_injection_r65",
+          "tb_injection_r69",
+          "tb_injection_r7",
+          "tb_injection_r75",
+          "tb_injection_r78",
+          "tb_injection_r79",
+          "tb_injection_r9",
+          "tb_mitm_r1",
+          "tb_mitm_r10",
+          "tb_mitm_r11",
+          "tb_mitm_r12",
+          "tb_mitm_r14",
+          "tb_mitm_r16",
+          "tb_mitm_r17",
+          "tb_mitm_r18",
+          "tb_mitm_r19",
+          "tb_mitm_r2",
+          "tb_mitm_r20",
+          "tb_mitm_r21",
+          "tb_mitm_r23",
+          "tb_mitm_r24",
+          "tb_mitm_r25",
+          "tb_mitm_r27",
+          "tb_mitm_r28",
+          "tb_mitm_r3",
+          "tb_mitm_r30",
+          "tb_mitm_r31",
+          "tb_mitm_r33",
+          "tb_mitm_r34",
+          "tb_mitm_r36",
+          "tb_mitm_r38",
+          "tb_mitm_r39",
+          "tb_mitm_r40",
+          "tb_mitm_r41",
+          "tb_mitm_r42",
+          "tb_mitm_r43",
+          "tb_mitm_r44",
+          "tb_mitm_r46",
+          "tb_mitm_r47",
+          "tb_mitm_r49",
+          "tb_mitm_r5",
+          "tb_mitm_r50",
+          "tb_mitm_r51",
+          "tb_mitm_r52",
+          "tb_mitm_r56",
+          "tb_mitm_r57",
+          "tb_mitm_r59",
+          "tb_mitm_r63",
+          "tb_mitm_r65",
+          "tb_mitm_r69",
+          "tb_mitm_r7",
+          "tb_mitm_r75",
+          "tb_mitm_r78",
+          "tb_mitm_r79",
+          "tb_mitm_r9",
+          "tb_normal_r1",
+          "tb_normal_r10",
+          "tb_normal_r11",
+          "tb_normal_r12",
+          "tb_normal_r14",
+          "tb_normal_r16",
+          "tb_normal_r17",
+          "tb_normal_r18",
+          "tb_normal_r19",
+          "tb_normal_r2",
+          "tb_normal_r20",
+          "tb_normal_r21",
+          "tb_normal_r23",
+          "tb_normal_r24",
+          "tb_normal_r25",
+          "tb_normal_r27",
+          "tb_normal_r28",
+          "tb_normal_r3",
+          "tb_normal_r30",
+          "tb_normal_r31",
+          "tb_normal_r33",
+          "tb_normal_r34",
+          "tb_normal_r36",
+          "tb_normal_r38",
+          "tb_normal_r39",
+          "tb_normal_r40",
+          "tb_normal_r41",
+          "tb_normal_r42",
+          "tb_normal_r43",
+          "tb_normal_r44",
+          "tb_normal_r46",
+          "tb_normal_r47",
+          "tb_normal_r49",
+          "tb_normal_r5",
+          "tb_normal_r50",
+          "tb_normal_r51",
+          "tb_normal_r52",
+          "tb_normal_r56",
+          "tb_normal_r57",
+          "tb_normal_r59",
+          "tb_normal_r63",
+          "tb_normal_r65",
+          "tb_normal_r69",
+          "tb_normal_r7",
+          "tb_normal_r75",
+          "tb_normal_r78",
+          "tb_normal_r79",
+          "tb_normal_r9"
+        ],
+        "val_sessions": [
+          "tb_ddos_r13",
+          "tb_ddos_r15",
+          "tb_ddos_r22",
+          "tb_ddos_r26",
+          "tb_ddos_r29",
+          "tb_ddos_r32",
+          "tb_ddos_r35",
+          "tb_ddos_r37",
+          "tb_ddos_r4",
+          "tb_ddos_r45",
+          "tb_ddos_r48",
+          "tb_ddos_r54",
+          "tb_ddos_r6",
+          "tb_ddos_r67",
+          "tb_ddos_r71",
+          "tb_ddos_r8",
+          "tb_informationgathering_r13",
+          "tb_informationgathering_r15",
+          "tb_informationgathering_r22",
+          "tb_informationgathering_r26",
+          "tb_informationgathering_r29",
+          "tb_informationgathering_r32",
+          "tb_informationgathering_r35",
+          "tb_informationgathering_r37",
+          "tb_informationgathering_r4",
+          "tb_informationgathering_r45",
+          "tb_informationgathering_r48",
+          "tb_informationgathering_r54",
+          "tb_informationgathering_r6",
+          "tb_informationgathering_r67",
+          "tb_informationgathering_r71",
+          "tb_informationgathering_r8",
+          "tb_injection_r13",
+          "tb_injection_r15",
+          "tb_injection_r22",
+          "tb_injection_r26",
+          "tb_injection_r29",
+          "tb_injection_r32",
+          "tb_injection_r35",
+          "tb_injection_r37",
+          "tb_injection_r4",
+          "tb_injection_r45",
+          "tb_injection_r48",
+          "tb_injection_r54",
+          "tb_injection_r6",
+          "tb_injection_r67",
+          "tb_injection_r71",
+          "tb_injection_r8",
+          "tb_mitm_r13",
+          "tb_mitm_r15",
+          "tb_mitm_r22",
+          "tb_mitm_r26",
+          "tb_mitm_r29",
+          "tb_mitm_r32",
+          "tb_mitm_r35",
+          "tb_mitm_r37",
+          "tb_mitm_r4",
+          "tb_mitm_r45",
+          "tb_mitm_r48",
+          "tb_mitm_r54",
+          "tb_mitm_r6",
+          "tb_mitm_r67",
+          "tb_mitm_r71",
+          "tb_mitm_r8",
+          "tb_normal_r13",
+          "tb_normal_r15",
+          "tb_normal_r22",
+          "tb_normal_r26",
+          "tb_normal_r29",
+          "tb_normal_r32",
+          "tb_normal_r35",
+          "tb_normal_r37",
+          "tb_normal_r4",
+          "tb_normal_r45",
+          "tb_normal_r48",
+          "tb_normal_r54",
+          "tb_normal_r6",
+          "tb_normal_r67",
+          "tb_normal_r71",
+          "tb_normal_r8"
+        ],
+        "test_sessions": [
+          "tb_ddos_r53",
+          "tb_ddos_r55",
+          "tb_ddos_r58",
+          "tb_ddos_r60",
+          "tb_ddos_r61",
+          "tb_ddos_r62",
+          "tb_ddos_r64",
+          "tb_ddos_r66",
+          "tb_ddos_r68",
+          "tb_ddos_r70",
+          "tb_ddos_r72",
+          "tb_ddos_r73",
+          "tb_ddos_r74",
+          "tb_ddos_r76",
+          "tb_ddos_r77",
+          "tb_ddos_r80",
+          "tb_informationgathering_r53",
+          "tb_informationgathering_r55",
+          "tb_informationgathering_r58",
+          "tb_informationgathering_r60",
+          "tb_informationgathering_r61",
+          "tb_informationgathering_r62",
+          "tb_informationgathering_r64",
+          "tb_informationgathering_r66",
+          "tb_informationgathering_r68",
+          "tb_informationgathering_r70",
+          "tb_informationgathering_r72",
+          "tb_informationgathering_r73",
+          "tb_informationgathering_r74",
+          "tb_informationgathering_r76",
+          "tb_informationgathering_r77",
+          "tb_informationgathering_r80",
+          "tb_injection_r53",
+          "tb_injection_r55",
+          "tb_injection_r58",
+          "tb_injection_r60",
+          "tb_injection_r61",
+          "tb_injection_r62",
+          "tb_injection_r64",
+          "tb_injection_r66",
+          "tb_injection_r68",
+          "tb_injection_r70",
+          "tb_injection_r72",
+          "tb_injection_r73",
+          "tb_injection_r74",
+          "tb_injection_r76",
+          "tb_injection_r77",
+          "tb_injection_r80",
+          "tb_mitm_r53",
+          "tb_mitm_r55",
+          "tb_mitm_r58",
+          "tb_mitm_r60",
+          "tb_mitm_r61",
+          "tb_mitm_r62",
+          "tb_mitm_r64",
+          "tb_mitm_r66",
+          "tb_mitm_r68",
+          "tb_mitm_r70",
+          "tb_mitm_r72",
+          "tb_mitm_r73",
+          "tb_mitm_r74",
+          "tb_mitm_r76",
+          "tb_mitm_r77",
+          "tb_mitm_r80",
+          "tb_normal_r53",
+          "tb_normal_r55",
+          "tb_normal_r58",
+          "tb_normal_r60",
+          "tb_normal_r61",
+          "tb_normal_r62",
+          "tb_normal_r64",
+          "tb_normal_r66",
+          "tb_normal_r68",
+          "tb_normal_r70",
+          "tb_normal_r72",
+          "tb_normal_r73",
+          "tb_normal_r74",
+          "tb_normal_r76",
+          "tb_normal_r77",
+          "tb_normal_r80"
+        ]
+      },
+      "seed_runs": [
+        {
+          "seed": 42,
+          "val_macro_f1": 0.9789949519508916,
+          "best_epoch": 32,
+          "epochs_run": 42,
+          "val_f1_history_tail": [
+            0.9784,
+            0.9625,
+            0.9746,
+            0.9789,
+            0.9569
+          ]
+        },
+        {
+          "seed": 123,
+          "val_macro_f1": 0.9758471373518992,
+          "best_epoch": 23,
+          "epochs_run": 33,
+          "val_f1_history_tail": [
+            0.9611,
+            0.9695,
+            0.9701,
+            0.9678,
+            0.9714
+          ]
+        },
+        {
+          "seed": 777,
+          "val_macro_f1": 0.9789604028420072,
+          "best_epoch": 46,
+          "epochs_run": 56,
+          "val_f1_history_tail": [
+            0.974,
+            0.977,
+            0.9772,
+            0.9688,
+            0.9788
+          ]
+        }
+      ],
+      "selected_seed": 42,
+      "selection_rule": "max val macro-F1 (tie -> smaller seed); test never used for selection",
+      "pruning": {
+        "parent_params": 97797,
+        "pruned_params": 41605,
+        "param_reduction_pct": 57.46,
+        "parent_flops_est": 728320,
+        "pruned_flops_est": 217344,
+        "flop_reduction_pct": 70.16,
+        "channels_after_pruning": [
+          16,
+          32,
+          64
+        ]
+      },
+      "fine_tune": {
+        "best_val_macro_f1": 0.9781,
+        "best_epoch": 38,
+        "epochs_run": 53,
+        "val_f1_history_tail": [
+          0.9767,
+          0.9778,
+          0.9774,
+          0.9752,
+          0.9752
+        ]
+      },
+      "test_metrics_once": {
+        "acc": 0.978583916083916,
+        "macro_f1": 0.9768491067208839,
+        "macro_precision": 0.9730875768059157,
+        "macro_recall": 0.9807656877268454,
+        "confusion_matrix": [
+          [
+            279,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            268,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            238,
+            1,
+            16
+          ],
+          [
+            0,
+            0,
+            1,
+            302,
+            0
+          ],
+          [
+            0,
+            0,
+            24,
+            7,
+            1152
+          ]
+        ],
+        "n_test": 2288,
+        "acc_wilson95": [
+          0.9718008379944479,
+          0.9837626420059974
+        ],
+        "per_class": {
+          "DDoS": {
+            "support": 279,
+            "correct": 279,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "recall_wilson95": [
+              0.9864183318926757,
+              1.0
+            ]
+          },
+          "Information_Gathering": {
+            "support": 268,
+            "correct": 268,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "recall_wilson95": [
+              0.9858687529217979,
+              0.9999999999999999
+            ]
+          },
+          "Injection": {
+            "support": 255,
+            "correct": 238,
+            "precision": 0.9049429657794676,
+            "recall": 0.9333333333333333,
+            "f1": 0.918918918918919,
+            "recall_wilson95": [
+              0.8958410616379935,
+              0.9579634293693462
+            ]
+          },
+          "MITM": {
+            "support": 303,
+            "correct": 302,
+            "precision": 0.9741935483870968,
+            "recall": 0.9966996699669967,
+            "f1": 0.9853181076672105,
+            "recall_wilson95": [
+              0.9815454425852111,
+              0.9994171729519951
+            ]
+          },
+          "Normal": {
+            "support": 1183,
+            "correct": 1152,
+            "precision": 0.9863013698630136,
+            "recall": 0.9737954353338969,
+            "f1": 0.9800085070182901,
+            "recall_wilson95": [
+              0.9630453004141672,
+              0.981478495640179
+            ]
+          }
+        }
+      },
+      "test_metrics": {
+        "acc": 0.978583916083916,
+        "macro_f1": 0.9768491067208839,
+        "macro_precision": 0.9730875768059157,
+        "macro_recall": 0.9807656877268454,
+        "confusion_matrix": [
+          [
+            279,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            268,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            238,
+            1,
+            16
+          ],
+          [
+            0,
+            0,
+            1,
+            302,
+            0
+          ],
+          [
+            0,
+            0,
+            24,
+            7,
+            1152
+          ]
+        ],
+        "n_test": 2288,
+        "acc_wilson95": [
+          0.9718008379944479,
+          0.9837626420059974
+        ],
+        "per_class": {
+          "DDoS": {
+            "support": 279,
+            "correct": 279,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "recall_wilson95": [
+              0.9864183318926757,
+              1.0
+            ]
+          },
+          "Information_Gathering": {
+            "support": 268,
+            "correct": 268,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "recall_wilson95": [
+              0.9858687529217979,
+              0.9999999999999999
+            ]
+          },
+          "Injection": {
+            "support": 255,
+            "correct": 238,
+            "precision": 0.9049429657794676,
+            "recall": 0.9333333333333333,
+            "f1": 0.918918918918919,
+            "recall_wilson95": [
+              0.8958410616379935,
+              0.9579634293693462
+            ]
+          },
+          "MITM": {
+            "support": 303,
+            "correct": 302,
+            "precision": 0.9741935483870968,
+            "recall": 0.9966996699669967,
+            "f1": 0.9853181076672105,
+            "recall_wilson95": [
+              0.9815454425852111,
+              0.9994171729519951
+            ]
+          },
+          "Normal": {
+            "support": 1183,
+            "correct": 1152,
+            "precision": 0.9863013698630136,
+            "recall": 0.9737954353338969,
+            "f1": 0.9800085070182901,
+            "recall_wilson95": [
+              0.9630453004141672,
+              0.981478495640179
+            ]
+          }
+        }
+      },
+      "baselines": {
+        "knn1": {
+          "acc": 0.9659090909090909,
+          "macro_f1": 0.9618053611053681,
+          "macro_precision": 0.9696996531519838,
+          "macro_recall": 0.9547184952887958,
+          "confusion_matrix": [
+            [
+              277,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              268,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              211,
+              0,
+              44
+            ],
+            [
+              0,
+              0,
+              0,
+              295,
+              8
+            ],
+            [
+              0,
+              0,
+              22,
+              2,
+              1159
+            ]
+          ],
+          "n_test": 2288,
+          "acc_wilson95": [
+            0.9576580081025553,
+            0.9725983112403441
+          ],
+          "per_class": {
+            "DDoS": {
+              "support": 279,
+              "correct": 277,
+              "precision": 1.0,
+              "recall": 0.992831541218638,
+              "f1": 0.9964028776978416,
+              "recall_wilson95": [
+                0.9742441898213665,
+                0.9980319437646041
+              ]
+            },
+            "Information_Gathering": {
+              "support": 268,
+              "correct": 268,
+              "precision": 0.9925925925925926,
+              "recall": 1.0,
+              "f1": 0.996282527881041,
+              "recall_wilson95": [
+                0.9858687529217979,
+                0.9999999999999999
+              ]
+            },
+            "Injection": {
+              "support": 255,
+              "correct": 211,
+              "precision": 0.9055793991416309,
+              "recall": 0.8274509803921568,
+              "f1": 0.8647540983606556,
+              "recall_wilson95": [
+                0.7763036124448544,
+                0.8688789667326375
+              ]
+            },
+            "MITM": {
+              "support": 303,
+              "correct": 295,
+              "precision": 0.9932659932659933,
+              "recall": 0.9735973597359736,
+              "f1": 0.9833333333333335,
+              "recall_wilson95": [
+                0.9487745320010984,
+                0.9865619153715864
+              ]
+            },
+            "Normal": {
+              "support": 1183,
+              "correct": 1159,
+              "precision": 0.9570602807597027,
+              "recall": 0.9797125950972105,
+              "f1": 0.9682539682539684,
+              "recall_wilson95": [
+                0.9699902616974486,
+                0.9863295496510643
+              ]
+            }
+          }
+        },
+        "logreg": {
+          "acc": 0.916083916083916,
+          "macro_f1": 0.9136846017249349,
+          "macro_precision": 0.9020869460328947,
+          "macro_recall": 0.9305127565115917,
+          "confusion_matrix": [
+            [
+              279,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              268,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              202,
+              9,
+              44
+            ],
+            [
+              0,
+              0,
+              8,
+              294,
+              1
+            ],
+            [
+              0,
+              0,
+              120,
+              10,
+              1053
+            ]
+          ],
+          "n_test": 2288,
+          "acc_wilson95": [
+            0.9040137834075428,
+            0.9267592147298307
+          ],
+          "per_class": {
+            "DDoS": {
+              "support": 279,
+              "correct": 279,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "recall_wilson95": [
+                0.9864183318926757,
+                1.0
+              ]
+            },
+            "Information_Gathering": {
+              "support": 268,
+              "correct": 268,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "recall_wilson95": [
+                0.9858687529217979,
+                0.9999999999999999
+              ]
+            },
+            "Injection": {
+              "support": 255,
+              "correct": 202,
+              "precision": 0.6121212121212121,
+              "recall": 0.792156862745098,
+              "f1": 0.6905982905982905,
+              "recall_wilson95": [
+                0.7381995804784153,
+                0.8374423614224608
+              ]
+            },
+            "MITM": {
+              "support": 303,
+              "correct": 294,
+              "precision": 0.939297124600639,
+              "recall": 0.9702970297029703,
+              "f1": 0.9545454545454546,
+              "recall_wilson95": [
+                0.9445224527435931,
+                0.9842959706055885
+              ]
+            },
+            "Normal": {
+              "support": 1183,
+              "correct": 1053,
+              "precision": 0.9590163934426229,
+              "recall": 0.8901098901098901,
+              "f1": 0.9232792634809294,
+              "recall_wilson95": [
+                0.871009322079987,
+                0.9066851148140018
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "data": {
+        "n_train": 6864,
+        "n_val": 2286,
+        "n_test": 2293,
+        "train_sessions": [
+          "tb_ddos_r1",
+          "tb_ddos_r10",
+          "tb_ddos_r11",
+          "tb_ddos_r16",
+          "tb_ddos_r18",
+          "tb_ddos_r19",
+          "tb_ddos_r2",
+          "tb_ddos_r23",
+          "tb_ddos_r24",
+          "tb_ddos_r25",
+          "tb_ddos_r3",
+          "tb_ddos_r30",
+          "tb_ddos_r33",
+          "tb_ddos_r36",
+          "tb_ddos_r38",
+          "tb_ddos_r42",
+          "tb_ddos_r43",
+          "tb_ddos_r44",
+          "tb_ddos_r46",
+          "tb_ddos_r47",
+          "tb_ddos_r49",
+          "tb_ddos_r5",
+          "tb_ddos_r50",
+          "tb_ddos_r51",
+          "tb_ddos_r52",
+          "tb_ddos_r53",
+          "tb_ddos_r55",
+          "tb_ddos_r56",
+          "tb_ddos_r57",
+          "tb_ddos_r58",
+          "tb_ddos_r59",
+          "tb_ddos_r60",
+          "tb_ddos_r61",
+          "tb_ddos_r62",
+          "tb_ddos_r64",
+          "tb_ddos_r66",
+          "tb_ddos_r68",
+          "tb_ddos_r69",
+          "tb_ddos_r7",
+          "tb_ddos_r70",
+          "tb_ddos_r72",
+          "tb_ddos_r73",
+          "tb_ddos_r74",
+          "tb_ddos_r75",
+          "tb_ddos_r76",
+          "tb_ddos_r77",
+          "tb_ddos_r80",
+          "tb_ddos_r9",
+          "tb_informationgathering_r1",
+          "tb_informationgathering_r10",
+          "tb_informationgathering_r11",
+          "tb_informationgathering_r16",
+          "tb_informationgathering_r18",
+          "tb_informationgathering_r19",
+          "tb_informationgathering_r2",
+          "tb_informationgathering_r23",
+          "tb_informationgathering_r24",
+          "tb_informationgathering_r25",
+          "tb_informationgathering_r3",
+          "tb_informationgathering_r30",
+          "tb_informationgathering_r33",
+          "tb_informationgathering_r36",
+          "tb_informationgathering_r38",
+          "tb_informationgathering_r42",
+          "tb_informationgathering_r43",
+          "tb_informationgathering_r44",
+          "tb_informationgathering_r46",
+          "tb_informationgathering_r47",
+          "tb_informationgathering_r49",
+          "tb_informationgathering_r5",
+          "tb_informationgathering_r50",
+          "tb_informationgathering_r51",
+          "tb_informationgathering_r52",
+          "tb_informationgathering_r53",
+          "tb_informationgathering_r55",
+          "tb_informationgathering_r56",
+          "tb_informationgathering_r57",
+          "tb_informationgathering_r58",
+          "tb_informationgathering_r59",
+          "tb_informationgathering_r60",
+          "tb_informationgathering_r61",
+          "tb_informationgathering_r62",
+          "tb_informationgathering_r64",
+          "tb_informationgathering_r66",
+          "tb_informationgathering_r68",
+          "tb_informationgathering_r69",
+          "tb_informationgathering_r7",
+          "tb_informationgathering_r70",
+          "tb_informationgathering_r72",
+          "tb_informationgathering_r73",
+          "tb_informationgathering_r74",
+          "tb_informationgathering_r75",
+          "tb_informationgathering_r76",
+          "tb_informationgathering_r77",
+          "tb_informationgathering_r80",
+          "tb_informationgathering_r9",
+          "tb_injection_r1",
+          "tb_injection_r10",
+          "tb_injection_r11",
+          "tb_injection_r16",
+          "tb_injection_r18",
+          "tb_injection_r19",
+          "tb_injection_r2",
+          "tb_injection_r23",
+          "tb_injection_r24",
+          "tb_injection_r25",
+          "tb_injection_r3",
+          "tb_injection_r30",
+          "tb_injection_r33",
+          "tb_injection_r36",
+          "tb_injection_r38",
+          "tb_injection_r42",
+          "tb_injection_r43",
+          "tb_injection_r44",
+          "tb_injection_r46",
+          "tb_injection_r47",
+          "tb_injection_r49",
+          "tb_injection_r5",
+          "tb_injection_r50",
+          "tb_injection_r51",
+          "tb_injection_r52",
+          "tb_injection_r53",
+          "tb_injection_r55",
+          "tb_injection_r56",
+          "tb_injection_r57",
+          "tb_injection_r58",
+          "tb_injection_r59",
+          "tb_injection_r60",
+          "tb_injection_r61",
+          "tb_injection_r62",
+          "tb_injection_r64",
+          "tb_injection_r66",
+          "tb_injection_r68",
+          "tb_injection_r69",
+          "tb_injection_r7",
+          "tb_injection_r70",
+          "tb_injection_r72",
+          "tb_injection_r73",
+          "tb_injection_r74",
+          "tb_injection_r75",
+          "tb_injection_r76",
+          "tb_injection_r77",
+          "tb_injection_r80",
+          "tb_injection_r9",
+          "tb_mitm_r1",
+          "tb_mitm_r10",
+          "tb_mitm_r11",
+          "tb_mitm_r16",
+          "tb_mitm_r18",
+          "tb_mitm_r19",
+          "tb_mitm_r2",
+          "tb_mitm_r23",
+          "tb_mitm_r24",
+          "tb_mitm_r25",
+          "tb_mitm_r3",
+          "tb_mitm_r30",
+          "tb_mitm_r33",
+          "tb_mitm_r36",
+          "tb_mitm_r38",
+          "tb_mitm_r42",
+          "tb_mitm_r43",
+          "tb_mitm_r44",
+          "tb_mitm_r46",
+          "tb_mitm_r47",
+          "tb_mitm_r49",
+          "tb_mitm_r5",
+          "tb_mitm_r50",
+          "tb_mitm_r51",
+          "tb_mitm_r52",
+          "tb_mitm_r53",
+          "tb_mitm_r55",
+          "tb_mitm_r56",
+          "tb_mitm_r57",
+          "tb_mitm_r58",
+          "tb_mitm_r59",
+          "tb_mitm_r60",
+          "tb_mitm_r61",
+          "tb_mitm_r62",
+          "tb_mitm_r64",
+          "tb_mitm_r66",
+          "tb_mitm_r68",
+          "tb_mitm_r69",
+          "tb_mitm_r7",
+          "tb_mitm_r70",
+          "tb_mitm_r72",
+          "tb_mitm_r73",
+          "tb_mitm_r74",
+          "tb_mitm_r75",
+          "tb_mitm_r76",
+          "tb_mitm_r77",
+          "tb_mitm_r80",
+          "tb_mitm_r9",
+          "tb_normal_r1",
+          "tb_normal_r10",
+          "tb_normal_r11",
+          "tb_normal_r16",
+          "tb_normal_r18",
+          "tb_normal_r19",
+          "tb_normal_r2",
+          "tb_normal_r23",
+          "tb_normal_r24",
+          "tb_normal_r25",
+          "tb_normal_r3",
+          "tb_normal_r30",
+          "tb_normal_r33",
+          "tb_normal_r36",
+          "tb_normal_r38",
+          "tb_normal_r42",
+          "tb_normal_r43",
+          "tb_normal_r44",
+          "tb_normal_r46",
+          "tb_normal_r47",
+          "tb_normal_r49",
+          "tb_normal_r5",
+          "tb_normal_r50",
+          "tb_normal_r51",
+          "tb_normal_r52",
+          "tb_normal_r53",
+          "tb_normal_r55",
+          "tb_normal_r56",
+          "tb_normal_r57",
+          "tb_normal_r58",
+          "tb_normal_r59",
+          "tb_normal_r60",
+          "tb_normal_r61",
+          "tb_normal_r62",
+          "tb_normal_r64",
+          "tb_normal_r66",
+          "tb_normal_r68",
+          "tb_normal_r69",
+          "tb_normal_r7",
+          "tb_normal_r70",
+          "tb_normal_r72",
+          "tb_normal_r73",
+          "tb_normal_r74",
+          "tb_normal_r75",
+          "tb_normal_r76",
+          "tb_normal_r77",
+          "tb_normal_r80",
+          "tb_normal_r9"
+        ],
+        "val_sessions": [
+          "tb_ddos_r12",
+          "tb_ddos_r14",
+          "tb_ddos_r17",
+          "tb_ddos_r20",
+          "tb_ddos_r21",
+          "tb_ddos_r27",
+          "tb_ddos_r28",
+          "tb_ddos_r31",
+          "tb_ddos_r34",
+          "tb_ddos_r39",
+          "tb_ddos_r40",
+          "tb_ddos_r41",
+          "tb_ddos_r63",
+          "tb_ddos_r65",
+          "tb_ddos_r78",
+          "tb_ddos_r79",
+          "tb_informationgathering_r12",
+          "tb_informationgathering_r14",
+          "tb_informationgathering_r17",
+          "tb_informationgathering_r20",
+          "tb_informationgathering_r21",
+          "tb_informationgathering_r27",
+          "tb_informationgathering_r28",
+          "tb_informationgathering_r31",
+          "tb_informationgathering_r34",
+          "tb_informationgathering_r39",
+          "tb_informationgathering_r40",
+          "tb_informationgathering_r41",
+          "tb_informationgathering_r63",
+          "tb_informationgathering_r65",
+          "tb_informationgathering_r78",
+          "tb_informationgathering_r79",
+          "tb_injection_r12",
+          "tb_injection_r14",
+          "tb_injection_r17",
+          "tb_injection_r20",
+          "tb_injection_r21",
+          "tb_injection_r27",
+          "tb_injection_r28",
+          "tb_injection_r31",
+          "tb_injection_r34",
+          "tb_injection_r39",
+          "tb_injection_r40",
+          "tb_injection_r41",
+          "tb_injection_r63",
+          "tb_injection_r65",
+          "tb_injection_r78",
+          "tb_injection_r79",
+          "tb_mitm_r12",
+          "tb_mitm_r14",
+          "tb_mitm_r17",
+          "tb_mitm_r20",
+          "tb_mitm_r21",
+          "tb_mitm_r27",
+          "tb_mitm_r28",
+          "tb_mitm_r31",
+          "tb_mitm_r34",
+          "tb_mitm_r39",
+          "tb_mitm_r40",
+          "tb_mitm_r41",
+          "tb_mitm_r63",
+          "tb_mitm_r65",
+          "tb_mitm_r78",
+          "tb_mitm_r79",
+          "tb_normal_r12",
+          "tb_normal_r14",
+          "tb_normal_r17",
+          "tb_normal_r20",
+          "tb_normal_r21",
+          "tb_normal_r27",
+          "tb_normal_r28",
+          "tb_normal_r31",
+          "tb_normal_r34",
+          "tb_normal_r39",
+          "tb_normal_r40",
+          "tb_normal_r41",
+          "tb_normal_r63",
+          "tb_normal_r65",
+          "tb_normal_r78",
+          "tb_normal_r79"
+        ],
+        "test_sessions": [
+          "tb_ddos_r13",
+          "tb_ddos_r15",
+          "tb_ddos_r22",
+          "tb_ddos_r26",
+          "tb_ddos_r29",
+          "tb_ddos_r32",
+          "tb_ddos_r35",
+          "tb_ddos_r37",
+          "tb_ddos_r4",
+          "tb_ddos_r45",
+          "tb_ddos_r48",
+          "tb_ddos_r54",
+          "tb_ddos_r6",
+          "tb_ddos_r67",
+          "tb_ddos_r71",
+          "tb_ddos_r8",
+          "tb_informationgathering_r13",
+          "tb_informationgathering_r15",
+          "tb_informationgathering_r22",
+          "tb_informationgathering_r26",
+          "tb_informationgathering_r29",
+          "tb_informationgathering_r32",
+          "tb_informationgathering_r35",
+          "tb_informationgathering_r37",
+          "tb_informationgathering_r4",
+          "tb_informationgathering_r45",
+          "tb_informationgathering_r48",
+          "tb_informationgathering_r54",
+          "tb_informationgathering_r6",
+          "tb_informationgathering_r67",
+          "tb_informationgathering_r71",
+          "tb_informationgathering_r8",
+          "tb_injection_r13",
+          "tb_injection_r15",
+          "tb_injection_r22",
+          "tb_injection_r26",
+          "tb_injection_r29",
+          "tb_injection_r32",
+          "tb_injection_r35",
+          "tb_injection_r37",
+          "tb_injection_r4",
+          "tb_injection_r45",
+          "tb_injection_r48",
+          "tb_injection_r54",
+          "tb_injection_r6",
+          "tb_injection_r67",
+          "tb_injection_r71",
+          "tb_injection_r8",
+          "tb_mitm_r13",
+          "tb_mitm_r15",
+          "tb_mitm_r22",
+          "tb_mitm_r26",
+          "tb_mitm_r29",
+          "tb_mitm_r32",
+          "tb_mitm_r35",
+          "tb_mitm_r37",
+          "tb_mitm_r4",
+          "tb_mitm_r45",
+          "tb_mitm_r48",
+          "tb_mitm_r54",
+          "tb_mitm_r6",
+          "tb_mitm_r67",
+          "tb_mitm_r71",
+          "tb_mitm_r8",
+          "tb_normal_r13",
+          "tb_normal_r15",
+          "tb_normal_r22",
+          "tb_normal_r26",
+          "tb_normal_r29",
+          "tb_normal_r32",
+          "tb_normal_r35",
+          "tb_normal_r37",
+          "tb_normal_r4",
+          "tb_normal_r45",
+          "tb_normal_r48",
+          "tb_normal_r54",
+          "tb_normal_r6",
+          "tb_normal_r67",
+          "tb_normal_r71",
+          "tb_normal_r8"
+        ]
+      },
+      "seed_runs": [
+        {
+          "seed": 42,
+          "val_macro_f1": 0.9706717375649585,
+          "best_epoch": 15,
+          "epochs_run": 25,
+          "val_f1_history_tail": [
+            0.9573,
+            0.9444,
+            0.9684,
+            0.9617,
+            0.9626
+          ]
+        },
+        {
+          "seed": 123,
+          "val_macro_f1": 0.9741784008067512,
+          "best_epoch": 16,
+          "epochs_run": 26,
+          "val_f1_history_tail": [
+            0.9606,
+            0.962,
+            0.9713,
+            0.956,
+            0.9662
+          ]
+        },
+        {
+          "seed": 777,
+          "val_macro_f1": 0.9713210084638655,
+          "best_epoch": 13,
+          "epochs_run": 23,
+          "val_f1_history_tail": [
+            0.9647,
+            0.9658,
+            0.9696,
+            0.9584,
+            0.9436
+          ]
+        }
+      ],
+      "selected_seed": 123,
+      "selection_rule": "max val macro-F1 (tie -> smaller seed); test never used for selection",
+      "pruning": {
+        "parent_params": 97797,
+        "pruned_params": 41605,
+        "param_reduction_pct": 57.46,
+        "parent_flops_est": 728320,
+        "pruned_flops_est": 217344,
+        "flop_reduction_pct": 70.16,
+        "channels_after_pruning": [
+          16,
+          32,
+          64
+        ]
+      },
+      "fine_tune": {
+        "best_val_macro_f1": 0.9719,
+        "best_epoch": 26,
+        "epochs_run": 41,
+        "val_f1_history_tail": [
+          0.9712,
+          0.9707,
+          0.9697,
+          0.9656,
+          0.9694
+        ]
+      },
+      "test_metrics_once": {
+        "acc": 0.9742695159180114,
+        "macro_f1": 0.972617009759183,
+        "macro_precision": 0.9725392842278462,
+        "macro_recall": 0.9727717330323913,
+        "confusion_matrix": [
+          [
+            300,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            282,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            258,
+            1,
+            19
+          ],
+          [
+            0,
+            0,
+            6,
+            305,
+            7
+          ],
+          [
+            0,
+            0,
+            20,
+            6,
+            1089
+          ]
+        ],
+        "n_test": 2293,
+        "acc_wilson95": [
+          0.9669528029720005,
+          0.9799998008514899
+        ],
+        "per_class": {
+          "DDoS": {
+            "support": 300,
+            "correct": 300,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "recall_wilson95": [
+              0.9873570287754538,
+              0.9999999999999998
+            ]
+          },
+          "Information_Gathering": {
+            "support": 282,
+            "correct": 282,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "recall_wilson95": [
+              0.9865608759606008,
+              1.0
+            ]
+          },
+          "Injection": {
+            "support": 278,
+            "correct": 258,
+            "precision": 0.9084507042253521,
+            "recall": 0.9280575539568345,
+            "f1": 0.9181494661921709,
+            "recall_wilson95": [
+              0.8914976183362205,
+              0.9529487629586414
+            ]
+          },
+          "MITM": {
+            "support": 318,
+            "correct": 305,
+            "precision": 0.9775641025641025,
+            "recall": 0.9591194968553459,
+            "f1": 0.9682539682539683,
+            "recall_wilson95": [
+              0.931322977382783,
+              0.9759560321952853
+            ]
+          },
+          "Normal": {
+            "support": 1115,
+            "correct": 1089,
+            "precision": 0.9766816143497757,
+            "recall": 0.9766816143497757,
+            "f1": 0.9766816143497757,
+            "recall_wilson95": [
+              0.9660519856488856,
+              0.9840379414087392
+            ]
+          }
+        }
+      },
+      "test_metrics": {
+        "acc": 0.9742695159180114,
+        "macro_f1": 0.972617009759183,
+        "macro_precision": 0.9725392842278462,
+        "macro_recall": 0.9727717330323913,
+        "confusion_matrix": [
+          [
+            300,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            282,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            258,
+            1,
+            19
+          ],
+          [
+            0,
+            0,
+            6,
+            305,
+            7
+          ],
+          [
+            0,
+            0,
+            20,
+            6,
+            1089
+          ]
+        ],
+        "n_test": 2293,
+        "acc_wilson95": [
+          0.9669528029720005,
+          0.9799998008514899
+        ],
+        "per_class": {
+          "DDoS": {
+            "support": 300,
+            "correct": 300,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "recall_wilson95": [
+              0.9873570287754538,
+              0.9999999999999998
+            ]
+          },
+          "Information_Gathering": {
+            "support": 282,
+            "correct": 282,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "recall_wilson95": [
+              0.9865608759606008,
+              1.0
+            ]
+          },
+          "Injection": {
+            "support": 278,
+            "correct": 258,
+            "precision": 0.9084507042253521,
+            "recall": 0.9280575539568345,
+            "f1": 0.9181494661921709,
+            "recall_wilson95": [
+              0.8914976183362205,
+              0.9529487629586414
+            ]
+          },
+          "MITM": {
+            "support": 318,
+            "correct": 305,
+            "precision": 0.9775641025641025,
+            "recall": 0.9591194968553459,
+            "f1": 0.9682539682539683,
+            "recall_wilson95": [
+              0.931322977382783,
+              0.9759560321952853
+            ]
+          },
+          "Normal": {
+            "support": 1115,
+            "correct": 1089,
+            "precision": 0.9766816143497757,
+            "recall": 0.9766816143497757,
+            "f1": 0.9766816143497757,
+            "recall_wilson95": [
+              0.9660519856488856,
+              0.9840379414087392
+            ]
+          }
+        }
+      },
+      "baselines": {
+        "knn1": {
+          "acc": 0.9585695595290014,
+          "macro_f1": 0.9564402098458078,
+          "macro_precision": 0.9630624421595065,
+          "macro_recall": 0.9503116848597439,
+          "confusion_matrix": [
+            [
+              298,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              282,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              236,
+              1,
+              41
+            ],
+            [
+              0,
+              0,
+              2,
+              298,
+              18
+            ],
+            [
+              0,
+              0,
+              28,
+              3,
+              1084
+            ]
+          ],
+          "n_test": 2293,
+          "acc_wilson95": [
+            0.9496166601662518,
+            0.9659885471168747
+          ],
+          "per_class": {
+            "DDoS": {
+              "support": 300,
+              "correct": 298,
+              "precision": 1.0,
+              "recall": 0.9933333333333333,
+              "f1": 0.9966555183946488,
+              "recall_wilson95": [
+                0.9760224167496929,
+                0.998169851642088
+              ]
+            },
+            "Information_Gathering": {
+              "support": 282,
+              "correct": 282,
+              "precision": 0.9929577464788732,
+              "recall": 1.0,
+              "f1": 0.9964664310954063,
+              "recall_wilson95": [
+                0.9865608759606008,
+                1.0
+              ]
+            },
+            "Injection": {
+              "support": 278,
+              "correct": 236,
+              "precision": 0.8872180451127819,
+              "recall": 0.8489208633093526,
+              "f1": 0.8676470588235295,
+              "recall_wilson95": [
+                0.8020853888288029,
+                0.8862448547476813
+              ]
+            },
+            "MITM": {
+              "support": 318,
+              "correct": 298,
+              "precision": 0.9867549668874173,
+              "recall": 0.9371069182389937,
+              "f1": 0.9612903225806452,
+              "recall_wilson95": [
+                0.9048583734620795,
+                0.9589209575745746
+              ]
+            },
+            "Normal": {
+              "support": 1115,
+              "correct": 1084,
+              "precision": 0.9483814523184602,
+              "recall": 0.9721973094170404,
+              "f1": 0.9601417183348095,
+              "recall_wilson95": [
+                0.9608070771467576,
+                0.9803450330994128
+              ]
+            }
+          }
+        },
+        "logreg": {
+          "acc": 0.910161360662887,
+          "macro_f1": 0.9145139547631171,
+          "macro_precision": 0.9054249159363771,
+          "macro_recall": 0.9318255185174138,
+          "confusion_matrix": [
+            [
+              300,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              282,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              236,
+              1,
+              41
+            ],
+            [
+              0,
+              0,
+              15,
+              299,
+              4
+            ],
+            [
+              0,
+              0,
+              132,
+              13,
+              970
+            ]
+          ],
+          "n_test": 2293,
+          "acc_wilson95": [
+            0.8977609875993368,
+            0.9211897470176679
+          ],
+          "per_class": {
+            "DDoS": {
+              "support": 300,
+              "correct": 300,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "recall_wilson95": [
+                0.9873570287754538,
+                0.9999999999999998
+              ]
+            },
+            "Information_Gathering": {
+              "support": 282,
+              "correct": 282,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "recall_wilson95": [
+                0.9865608759606008,
+                1.0
+              ]
+            },
+            "Injection": {
+              "support": 278,
+              "correct": 236,
+              "precision": 0.6161879895561357,
+              "recall": 0.8489208633093526,
+              "f1": 0.7140695915279879,
+              "recall_wilson95": [
+                0.8020853888288029,
+                0.8862448547476813
+              ]
+            },
+            "MITM": {
+              "support": 318,
+              "correct": 299,
+              "precision": 0.9552715654952076,
+              "recall": 0.940251572327044,
+              "f1": 0.94770206022187,
+              "recall_wilson95": [
+                0.9085742028845158,
+                0.9614193679437688
+              ]
+            },
+            "Normal": {
+              "support": 1115,
+              "correct": 970,
+              "precision": 0.9556650246305419,
+              "recall": 0.8699551569506726,
+              "f1": 0.9107981220657276,
+              "recall_wilson95": [
+                0.8489353157214374,
+                0.8884345712235677
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "data": {
+        "n_train": 6865,
+        "n_val": 2292,
+        "n_test": 2286,
+        "train_sessions": [
+          "tb_ddos_r10",
+          "tb_ddos_r13",
+          "tb_ddos_r15",
+          "tb_ddos_r19",
+          "tb_ddos_r22",
+          "tb_ddos_r26",
+          "tb_ddos_r29",
+          "tb_ddos_r3",
+          "tb_ddos_r32",
+          "tb_ddos_r35",
+          "tb_ddos_r36",
+          "tb_ddos_r37",
+          "tb_ddos_r38",
+          "tb_ddos_r4",
+          "tb_ddos_r42",
+          "tb_ddos_r43",
+          "tb_ddos_r45",
+          "tb_ddos_r48",
+          "tb_ddos_r49",
+          "tb_ddos_r5",
+          "tb_ddos_r50",
+          "tb_ddos_r51",
+          "tb_ddos_r52",
+          "tb_ddos_r53",
+          "tb_ddos_r54",
+          "tb_ddos_r55",
+          "tb_ddos_r56",
+          "tb_ddos_r57",
+          "tb_ddos_r58",
+          "tb_ddos_r59",
+          "tb_ddos_r6",
+          "tb_ddos_r60",
+          "tb_ddos_r61",
+          "tb_ddos_r62",
+          "tb_ddos_r64",
+          "tb_ddos_r66",
+          "tb_ddos_r67",
+          "tb_ddos_r68",
+          "tb_ddos_r70",
+          "tb_ddos_r71",
+          "tb_ddos_r72",
+          "tb_ddos_r73",
+          "tb_ddos_r74",
+          "tb_ddos_r76",
+          "tb_ddos_r77",
+          "tb_ddos_r8",
+          "tb_ddos_r80",
+          "tb_ddos_r9",
+          "tb_informationgathering_r10",
+          "tb_informationgathering_r13",
+          "tb_informationgathering_r15",
+          "tb_informationgathering_r19",
+          "tb_informationgathering_r22",
+          "tb_informationgathering_r26",
+          "tb_informationgathering_r29",
+          "tb_informationgathering_r3",
+          "tb_informationgathering_r32",
+          "tb_informationgathering_r35",
+          "tb_informationgathering_r36",
+          "tb_informationgathering_r37",
+          "tb_informationgathering_r38",
+          "tb_informationgathering_r4",
+          "tb_informationgathering_r42",
+          "tb_informationgathering_r43",
+          "tb_informationgathering_r45",
+          "tb_informationgathering_r48",
+          "tb_informationgathering_r49",
+          "tb_informationgathering_r5",
+          "tb_informationgathering_r50",
+          "tb_informationgathering_r51",
+          "tb_informationgathering_r52",
+          "tb_informationgathering_r53",
+          "tb_informationgathering_r54",
+          "tb_informationgathering_r55",
+          "tb_informationgathering_r56",
+          "tb_informationgathering_r57",
+          "tb_informationgathering_r58",
+          "tb_informationgathering_r59",
+          "tb_informationgathering_r6",
+          "tb_informationgathering_r60",
+          "tb_informationgathering_r61",
+          "tb_informationgathering_r62",
+          "tb_informationgathering_r64",
+          "tb_informationgathering_r66",
+          "tb_informationgathering_r67",
+          "tb_informationgathering_r68",
+          "tb_informationgathering_r70",
+          "tb_informationgathering_r71",
+          "tb_informationgathering_r72",
+          "tb_informationgathering_r73",
+          "tb_informationgathering_r74",
+          "tb_informationgathering_r76",
+          "tb_informationgathering_r77",
+          "tb_informationgathering_r8",
+          "tb_informationgathering_r80",
+          "tb_informationgathering_r9",
+          "tb_injection_r10",
+          "tb_injection_r13",
+          "tb_injection_r15",
+          "tb_injection_r19",
+          "tb_injection_r22",
+          "tb_injection_r26",
+          "tb_injection_r29",
+          "tb_injection_r3",
+          "tb_injection_r32",
+          "tb_injection_r35",
+          "tb_injection_r36",
+          "tb_injection_r37",
+          "tb_injection_r38",
+          "tb_injection_r4",
+          "tb_injection_r42",
+          "tb_injection_r43",
+          "tb_injection_r45",
+          "tb_injection_r48",
+          "tb_injection_r49",
+          "tb_injection_r5",
+          "tb_injection_r50",
+          "tb_injection_r51",
+          "tb_injection_r52",
+          "tb_injection_r53",
+          "tb_injection_r54",
+          "tb_injection_r55",
+          "tb_injection_r56",
+          "tb_injection_r57",
+          "tb_injection_r58",
+          "tb_injection_r59",
+          "tb_injection_r6",
+          "tb_injection_r60",
+          "tb_injection_r61",
+          "tb_injection_r62",
+          "tb_injection_r64",
+          "tb_injection_r66",
+          "tb_injection_r67",
+          "tb_injection_r68",
+          "tb_injection_r70",
+          "tb_injection_r71",
+          "tb_injection_r72",
+          "tb_injection_r73",
+          "tb_injection_r74",
+          "tb_injection_r76",
+          "tb_injection_r77",
+          "tb_injection_r8",
+          "tb_injection_r80",
+          "tb_injection_r9",
+          "tb_mitm_r10",
+          "tb_mitm_r13",
+          "tb_mitm_r15",
+          "tb_mitm_r19",
+          "tb_mitm_r22",
+          "tb_mitm_r26",
+          "tb_mitm_r29",
+          "tb_mitm_r3",
+          "tb_mitm_r32",
+          "tb_mitm_r35",
+          "tb_mitm_r36",
+          "tb_mitm_r37",
+          "tb_mitm_r38",
+          "tb_mitm_r4",
+          "tb_mitm_r42",
+          "tb_mitm_r43",
+          "tb_mitm_r45",
+          "tb_mitm_r48",
+          "tb_mitm_r49",
+          "tb_mitm_r5",
+          "tb_mitm_r50",
+          "tb_mitm_r51",
+          "tb_mitm_r52",
+          "tb_mitm_r53",
+          "tb_mitm_r54",
+          "tb_mitm_r55",
+          "tb_mitm_r56",
+          "tb_mitm_r57",
+          "tb_mitm_r58",
+          "tb_mitm_r59",
+          "tb_mitm_r6",
+          "tb_mitm_r60",
+          "tb_mitm_r61",
+          "tb_mitm_r62",
+          "tb_mitm_r64",
+          "tb_mitm_r66",
+          "tb_mitm_r67",
+          "tb_mitm_r68",
+          "tb_mitm_r70",
+          "tb_mitm_r71",
+          "tb_mitm_r72",
+          "tb_mitm_r73",
+          "tb_mitm_r74",
+          "tb_mitm_r76",
+          "tb_mitm_r77",
+          "tb_mitm_r8",
+          "tb_mitm_r80",
+          "tb_mitm_r9",
+          "tb_normal_r10",
+          "tb_normal_r13",
+          "tb_normal_r15",
+          "tb_normal_r19",
+          "tb_normal_r22",
+          "tb_normal_r26",
+          "tb_normal_r29",
+          "tb_normal_r3",
+          "tb_normal_r32",
+          "tb_normal_r35",
+          "tb_normal_r36",
+          "tb_normal_r37",
+          "tb_normal_r38",
+          "tb_normal_r4",
+          "tb_normal_r42",
+          "tb_normal_r43",
+          "tb_normal_r45",
+          "tb_normal_r48",
+          "tb_normal_r49",
+          "tb_normal_r5",
+          "tb_normal_r50",
+          "tb_normal_r51",
+          "tb_normal_r52",
+          "tb_normal_r53",
+          "tb_normal_r54",
+          "tb_normal_r55",
+          "tb_normal_r56",
+          "tb_normal_r57",
+          "tb_normal_r58",
+          "tb_normal_r59",
+          "tb_normal_r6",
+          "tb_normal_r60",
+          "tb_normal_r61",
+          "tb_normal_r62",
+          "tb_normal_r64",
+          "tb_normal_r66",
+          "tb_normal_r67",
+          "tb_normal_r68",
+          "tb_normal_r70",
+          "tb_normal_r71",
+          "tb_normal_r72",
+          "tb_normal_r73",
+          "tb_normal_r74",
+          "tb_normal_r76",
+          "tb_normal_r77",
+          "tb_normal_r8",
+          "tb_normal_r80",
+          "tb_normal_r9"
+        ],
+        "val_sessions": [
+          "tb_ddos_r1",
+          "tb_ddos_r11",
+          "tb_ddos_r16",
+          "tb_ddos_r18",
+          "tb_ddos_r2",
+          "tb_ddos_r23",
+          "tb_ddos_r24",
+          "tb_ddos_r25",
+          "tb_ddos_r30",
+          "tb_ddos_r33",
+          "tb_ddos_r44",
+          "tb_ddos_r46",
+          "tb_ddos_r47",
+          "tb_ddos_r69",
+          "tb_ddos_r7",
+          "tb_ddos_r75",
+          "tb_informationgathering_r1",
+          "tb_informationgathering_r11",
+          "tb_informationgathering_r16",
+          "tb_informationgathering_r18",
+          "tb_informationgathering_r2",
+          "tb_informationgathering_r23",
+          "tb_informationgathering_r24",
+          "tb_informationgathering_r25",
+          "tb_informationgathering_r30",
+          "tb_informationgathering_r33",
+          "tb_informationgathering_r44",
+          "tb_informationgathering_r46",
+          "tb_informationgathering_r47",
+          "tb_informationgathering_r69",
+          "tb_informationgathering_r7",
+          "tb_informationgathering_r75",
+          "tb_injection_r1",
+          "tb_injection_r11",
+          "tb_injection_r16",
+          "tb_injection_r18",
+          "tb_injection_r2",
+          "tb_injection_r23",
+          "tb_injection_r24",
+          "tb_injection_r25",
+          "tb_injection_r30",
+          "tb_injection_r33",
+          "tb_injection_r44",
+          "tb_injection_r46",
+          "tb_injection_r47",
+          "tb_injection_r69",
+          "tb_injection_r7",
+          "tb_injection_r75",
+          "tb_mitm_r1",
+          "tb_mitm_r11",
+          "tb_mitm_r16",
+          "tb_mitm_r18",
+          "tb_mitm_r2",
+          "tb_mitm_r23",
+          "tb_mitm_r24",
+          "tb_mitm_r25",
+          "tb_mitm_r30",
+          "tb_mitm_r33",
+          "tb_mitm_r44",
+          "tb_mitm_r46",
+          "tb_mitm_r47",
+          "tb_mitm_r69",
+          "tb_mitm_r7",
+          "tb_mitm_r75",
+          "tb_normal_r1",
+          "tb_normal_r11",
+          "tb_normal_r16",
+          "tb_normal_r18",
+          "tb_normal_r2",
+          "tb_normal_r23",
+          "tb_normal_r24",
+          "tb_normal_r25",
+          "tb_normal_r30",
+          "tb_normal_r33",
+          "tb_normal_r44",
+          "tb_normal_r46",
+          "tb_normal_r47",
+          "tb_normal_r69",
+          "tb_normal_r7",
+          "tb_normal_r75"
+        ],
+        "test_sessions": [
+          "tb_ddos_r12",
+          "tb_ddos_r14",
+          "tb_ddos_r17",
+          "tb_ddos_r20",
+          "tb_ddos_r21",
+          "tb_ddos_r27",
+          "tb_ddos_r28",
+          "tb_ddos_r31",
+          "tb_ddos_r34",
+          "tb_ddos_r39",
+          "tb_ddos_r40",
+          "tb_ddos_r41",
+          "tb_ddos_r63",
+          "tb_ddos_r65",
+          "tb_ddos_r78",
+          "tb_ddos_r79",
+          "tb_informationgathering_r12",
+          "tb_informationgathering_r14",
+          "tb_informationgathering_r17",
+          "tb_informationgathering_r20",
+          "tb_informationgathering_r21",
+          "tb_informationgathering_r27",
+          "tb_informationgathering_r28",
+          "tb_informationgathering_r31",
+          "tb_informationgathering_r34",
+          "tb_informationgathering_r39",
+          "tb_informationgathering_r40",
+          "tb_informationgathering_r41",
+          "tb_informationgathering_r63",
+          "tb_informationgathering_r65",
+          "tb_informationgathering_r78",
+          "tb_informationgathering_r79",
+          "tb_injection_r12",
+          "tb_injection_r14",
+          "tb_injection_r17",
+          "tb_injection_r20",
+          "tb_injection_r21",
+          "tb_injection_r27",
+          "tb_injection_r28",
+          "tb_injection_r31",
+          "tb_injection_r34",
+          "tb_injection_r39",
+          "tb_injection_r40",
+          "tb_injection_r41",
+          "tb_injection_r63",
+          "tb_injection_r65",
+          "tb_injection_r78",
+          "tb_injection_r79",
+          "tb_mitm_r12",
+          "tb_mitm_r14",
+          "tb_mitm_r17",
+          "tb_mitm_r20",
+          "tb_mitm_r21",
+          "tb_mitm_r27",
+          "tb_mitm_r28",
+          "tb_mitm_r31",
+          "tb_mitm_r34",
+          "tb_mitm_r39",
+          "tb_mitm_r40",
+          "tb_mitm_r41",
+          "tb_mitm_r63",
+          "tb_mitm_r65",
+          "tb_mitm_r78",
+          "tb_mitm_r79",
+          "tb_normal_r12",
+          "tb_normal_r14",
+          "tb_normal_r17",
+          "tb_normal_r20",
+          "tb_normal_r21",
+          "tb_normal_r27",
+          "tb_normal_r28",
+          "tb_normal_r31",
+          "tb_normal_r34",
+          "tb_normal_r39",
+          "tb_normal_r40",
+          "tb_normal_r41",
+          "tb_normal_r63",
+          "tb_normal_r65",
+          "tb_normal_r78",
+          "tb_normal_r79"
+        ]
+      },
+      "seed_runs": [
+        {
+          "seed": 42,
+          "val_macro_f1": 0.9712687228973522,
+          "best_epoch": 15,
+          "epochs_run": 25,
+          "val_f1_history_tail": [
+            0.9458,
+            0.9616,
+            0.9663,
+            0.9701,
+            0.9569
+          ]
+        },
+        {
+          "seed": 123,
+          "val_macro_f1": 0.9720093019542573,
+          "best_epoch": 29,
+          "epochs_run": 39,
+          "val_f1_history_tail": [
+            0.9677,
+            0.9706,
+            0.9636,
+            0.9688,
+            0.9678
+          ]
+        },
+        {
+          "seed": 777,
+          "val_macro_f1": 0.9741538569203658,
+          "best_epoch": 33,
+          "epochs_run": 43,
+          "val_f1_history_tail": [
+            0.9647,
+            0.9629,
+            0.9674,
+            0.9652,
+            0.9685
+          ]
+        }
+      ],
+      "selected_seed": 777,
+      "selection_rule": "max val macro-F1 (tie -> smaller seed); test never used for selection",
+      "pruning": {
+        "parent_params": 97797,
+        "pruned_params": 41605,
+        "param_reduction_pct": 57.46,
+        "parent_flops_est": 728320,
+        "pruned_flops_est": 217344,
+        "flop_reduction_pct": 70.16,
+        "channels_after_pruning": [
+          16,
+          32,
+          64
+        ]
+      },
+      "fine_tune": {
+        "best_val_macro_f1": 0.9739,
+        "best_epoch": 12,
+        "epochs_run": 27,
+        "val_f1_history_tail": [
+          0.9714,
+          0.9703,
+          0.9724,
+          0.9737,
+          0.9702
+        ]
+      },
+      "test_metrics_once": {
+        "acc": 0.9728783902012248,
+        "macro_f1": 0.9704063416662907,
+        "macro_precision": 0.9640828710211838,
+        "macro_recall": 0.9774567643925482,
+        "confusion_matrix": [
+          [
+            265,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            246,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            240,
+            2,
+            13
+          ],
+          [
+            0,
+            0,
+            4,
+            287,
+            2
+          ],
+          [
+            0,
+            0,
+            34,
+            7,
+            1186
+          ]
+        ],
+        "n_test": 2286,
+        "acc_wilson95": [
+          0.9653847289198377,
+          0.9787854413213216
+        ],
+        "per_class": {
+          "DDoS": {
+            "support": 265,
+            "correct": 265,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "recall_wilson95": [
+              0.9857110624323155,
+              1.0
+            ]
+          },
+          "Information_Gathering": {
+            "support": 246,
+            "correct": 246,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "recall_wilson95": [
+              0.9846244140631157,
+              1.0
+            ]
+          },
+          "Injection": {
+            "support": 255,
+            "correct": 240,
+            "precision": 0.8633093525179856,
+            "recall": 0.9411764705882353,
+            "f1": 0.9005628517823641,
+            "recall_wilson95": [
+              0.9052263453774707,
+              0.964031620580228
+            ]
+          },
+          "MITM": {
+            "support": 293,
+            "correct": 287,
+            "precision": 0.9695945945945946,
+            "recall": 0.9795221843003413,
+            "f1": 0.9745331069609507,
+            "recall_wilson95": [
+              0.9560514129076558,
+              0.9905818542793812
+            ]
+          },
+          "Normal": {
+            "support": 1227,
+            "correct": 1186,
+            "precision": 0.9875104079933389,
+            "recall": 0.9665851670741646,
+            "f1": 0.9769357495881384,
+            "recall_wilson95": [
+              0.9549838286446978,
+              0.9752740788985358
+            ]
+          }
+        }
+      },
+      "test_metrics": {
+        "acc": 0.9728783902012248,
+        "macro_f1": 0.9704063416662907,
+        "macro_precision": 0.9640828710211838,
+        "macro_recall": 0.9774567643925482,
+        "confusion_matrix": [
+          [
+            265,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            246,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            240,
+            2,
+            13
+          ],
+          [
+            0,
+            0,
+            4,
+            287,
+            2
+          ],
+          [
+            0,
+            0,
+            34,
+            7,
+            1186
+          ]
+        ],
+        "n_test": 2286,
+        "acc_wilson95": [
+          0.9653847289198377,
+          0.9787854413213216
+        ],
+        "per_class": {
+          "DDoS": {
+            "support": 265,
+            "correct": 265,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "recall_wilson95": [
+              0.9857110624323155,
+              1.0
+            ]
+          },
+          "Information_Gathering": {
+            "support": 246,
+            "correct": 246,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "recall_wilson95": [
+              0.9846244140631157,
+              1.0
+            ]
+          },
+          "Injection": {
+            "support": 255,
+            "correct": 240,
+            "precision": 0.8633093525179856,
+            "recall": 0.9411764705882353,
+            "f1": 0.9005628517823641,
+            "recall_wilson95": [
+              0.9052263453774707,
+              0.964031620580228
+            ]
+          },
+          "MITM": {
+            "support": 293,
+            "correct": 287,
+            "precision": 0.9695945945945946,
+            "recall": 0.9795221843003413,
+            "f1": 0.9745331069609507,
+            "recall_wilson95": [
+              0.9560514129076558,
+              0.9905818542793812
+            ]
+          },
+          "Normal": {
+            "support": 1227,
+            "correct": 1186,
+            "precision": 0.9875104079933389,
+            "recall": 0.9665851670741646,
+            "f1": 0.9769357495881384,
+            "recall_wilson95": [
+              0.9549838286446978,
+              0.9752740788985358
+            ]
+          }
+        }
+      },
+      "baselines": {
+        "knn1": {
+          "acc": 0.9641294838145232,
+          "macro_f1": 0.959413676694172,
+          "macro_precision": 0.9594586605192896,
+          "macro_recall": 0.9594202873218107,
+          "confusion_matrix": [
+            [
+              265,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              244,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              225,
+              1,
+              29
+            ],
+            [
+              0,
+              0,
+              7,
+              279,
+              7
+            ],
+            [
+              0,
+              0,
+              27,
+              9,
+              1191
+            ]
+          ],
+          "n_test": 2286,
+          "acc_wilson95": [
+            0.9556941990381119,
+            0.9710075129192149
+          ],
+          "per_class": {
+            "DDoS": {
+              "support": 265,
+              "correct": 265,
+              "precision": 0.9925093632958801,
+              "recall": 1.0,
+              "f1": 0.9962406015037594,
+              "recall_wilson95": [
+                0.9857110624323155,
+                1.0
+              ]
+            },
+            "Information_Gathering": {
+              "support": 246,
+              "correct": 244,
+              "precision": 1.0,
+              "recall": 0.991869918699187,
+              "f1": 0.9959183673469388,
+              "recall_wilson95": [
+                0.970846661325367,
+                0.9977675996635518
+              ]
+            },
+            "Injection": {
+              "support": 255,
+              "correct": 225,
+              "precision": 0.8687258687258688,
+              "recall": 0.8823529411764706,
+              "f1": 0.8754863813229572,
+              "recall_wilson95": [
+                0.8370200965755029,
+                0.9163368072545025
+              ]
+            },
+            "MITM": {
+              "support": 293,
+              "correct": 279,
+              "precision": 0.9653979238754326,
+              "recall": 0.9522184300341296,
+              "f1": 0.9587628865979381,
+              "recall_wilson95": [
+                0.921405261319064,
+                0.9713271792665759
+              ]
+            },
+            "Normal": {
+              "support": 1227,
+              "correct": 1191,
+              "precision": 0.9706601466992665,
+              "recall": 0.9706601466992665,
+              "f1": 0.9706601466992665,
+              "recall_wilson95": [
+                0.959649681897088,
+                0.9787327488561303
+              ]
+            }
+          }
+        },
+        "logreg": {
+          "acc": 0.9068241469816273,
+          "macro_f1": 0.9079085157784901,
+          "macro_precision": 0.8958610751525752,
+          "macro_recall": 0.9302511336068093,
+          "confusion_matrix": [
+            [
+              265,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              246,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              212,
+              6,
+              37
+            ],
+            [
+              0,
+              0,
+              15,
+              277,
+              1
+            ],
+            [
+              0,
+              0,
+              142,
+              12,
+              1073
+            ]
+          ],
+          "n_test": 2286,
+          "acc_wilson95": [
+            0.8942163086897638,
+            0.9180670015084585
+          ],
+          "per_class": {
+            "DDoS": {
+              "support": 265,
+              "correct": 265,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "recall_wilson95": [
+                0.9857110624323155,
+                1.0
+              ]
+            },
+            "Information_Gathering": {
+              "support": 246,
+              "correct": 246,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "recall_wilson95": [
+                0.9846244140631157,
+                1.0
+              ]
+            },
+            "Injection": {
+              "support": 255,
+              "correct": 212,
+              "precision": 0.5745257452574526,
+              "recall": 0.8313725490196079,
+              "f1": 0.6794871794871794,
+              "recall_wilson95": [
+                0.7805768352230801,
+                0.8723324814295915
+              ]
+            },
+            "MITM": {
+              "support": 293,
+              "correct": 277,
+              "precision": 0.9389830508474576,
+              "recall": 0.9453924914675768,
+              "f1": 0.9421768707482993,
+              "recall_wilson95": [
+                0.913146282465211,
+                0.9661109514700796
+              ]
+            },
+            "Normal": {
+              "support": 1227,
+              "correct": 1073,
+              "precision": 0.9657965796579658,
+              "recall": 0.8744906275468622,
+              "f1": 0.9178785286569718,
+              "recall_wilson95": [
+                0.854776837483175,
+                0.8918668455144072
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "data": {
+        "n_train": 6867,
+        "n_val": 2284,
+        "n_test": 2292,
+        "train_sessions": [
+          "tb_ddos_r12",
+          "tb_ddos_r13",
+          "tb_ddos_r14",
+          "tb_ddos_r15",
+          "tb_ddos_r17",
+          "tb_ddos_r20",
+          "tb_ddos_r21",
+          "tb_ddos_r22",
+          "tb_ddos_r26",
+          "tb_ddos_r27",
+          "tb_ddos_r28",
+          "tb_ddos_r29",
+          "tb_ddos_r31",
+          "tb_ddos_r32",
+          "tb_ddos_r34",
+          "tb_ddos_r35",
+          "tb_ddos_r37",
+          "tb_ddos_r39",
+          "tb_ddos_r4",
+          "tb_ddos_r40",
+          "tb_ddos_r41",
+          "tb_ddos_r45",
+          "tb_ddos_r48",
+          "tb_ddos_r53",
+          "tb_ddos_r54",
+          "tb_ddos_r55",
+          "tb_ddos_r58",
+          "tb_ddos_r6",
+          "tb_ddos_r60",
+          "tb_ddos_r61",
+          "tb_ddos_r62",
+          "tb_ddos_r63",
+          "tb_ddos_r64",
+          "tb_ddos_r65",
+          "tb_ddos_r66",
+          "tb_ddos_r67",
+          "tb_ddos_r68",
+          "tb_ddos_r70",
+          "tb_ddos_r71",
+          "tb_ddos_r72",
+          "tb_ddos_r73",
+          "tb_ddos_r74",
+          "tb_ddos_r76",
+          "tb_ddos_r77",
+          "tb_ddos_r78",
+          "tb_ddos_r79",
+          "tb_ddos_r8",
+          "tb_ddos_r80",
+          "tb_informationgathering_r12",
+          "tb_informationgathering_r13",
+          "tb_informationgathering_r14",
+          "tb_informationgathering_r15",
+          "tb_informationgathering_r17",
+          "tb_informationgathering_r20",
+          "tb_informationgathering_r21",
+          "tb_informationgathering_r22",
+          "tb_informationgathering_r26",
+          "tb_informationgathering_r27",
+          "tb_informationgathering_r28",
+          "tb_informationgathering_r29",
+          "tb_informationgathering_r31",
+          "tb_informationgathering_r32",
+          "tb_informationgathering_r34",
+          "tb_informationgathering_r35",
+          "tb_informationgathering_r37",
+          "tb_informationgathering_r39",
+          "tb_informationgathering_r4",
+          "tb_informationgathering_r40",
+          "tb_informationgathering_r41",
+          "tb_informationgathering_r45",
+          "tb_informationgathering_r48",
+          "tb_informationgathering_r53",
+          "tb_informationgathering_r54",
+          "tb_informationgathering_r55",
+          "tb_informationgathering_r58",
+          "tb_informationgathering_r6",
+          "tb_informationgathering_r60",
+          "tb_informationgathering_r61",
+          "tb_informationgathering_r62",
+          "tb_informationgathering_r63",
+          "tb_informationgathering_r64",
+          "tb_informationgathering_r65",
+          "tb_informationgathering_r66",
+          "tb_informationgathering_r67",
+          "tb_informationgathering_r68",
+          "tb_informationgathering_r70",
+          "tb_informationgathering_r71",
+          "tb_informationgathering_r72",
+          "tb_informationgathering_r73",
+          "tb_informationgathering_r74",
+          "tb_informationgathering_r76",
+          "tb_informationgathering_r77",
+          "tb_informationgathering_r78",
+          "tb_informationgathering_r79",
+          "tb_informationgathering_r8",
+          "tb_informationgathering_r80",
+          "tb_injection_r12",
+          "tb_injection_r13",
+          "tb_injection_r14",
+          "tb_injection_r15",
+          "tb_injection_r17",
+          "tb_injection_r20",
+          "tb_injection_r21",
+          "tb_injection_r22",
+          "tb_injection_r26",
+          "tb_injection_r27",
+          "tb_injection_r28",
+          "tb_injection_r29",
+          "tb_injection_r31",
+          "tb_injection_r32",
+          "tb_injection_r34",
+          "tb_injection_r35",
+          "tb_injection_r37",
+          "tb_injection_r39",
+          "tb_injection_r4",
+          "tb_injection_r40",
+          "tb_injection_r41",
+          "tb_injection_r45",
+          "tb_injection_r48",
+          "tb_injection_r53",
+          "tb_injection_r54",
+          "tb_injection_r55",
+          "tb_injection_r58",
+          "tb_injection_r6",
+          "tb_injection_r60",
+          "tb_injection_r61",
+          "tb_injection_r62",
+          "tb_injection_r63",
+          "tb_injection_r64",
+          "tb_injection_r65",
+          "tb_injection_r66",
+          "tb_injection_r67",
+          "tb_injection_r68",
+          "tb_injection_r70",
+          "tb_injection_r71",
+          "tb_injection_r72",
+          "tb_injection_r73",
+          "tb_injection_r74",
+          "tb_injection_r76",
+          "tb_injection_r77",
+          "tb_injection_r78",
+          "tb_injection_r79",
+          "tb_injection_r8",
+          "tb_injection_r80",
+          "tb_mitm_r12",
+          "tb_mitm_r13",
+          "tb_mitm_r14",
+          "tb_mitm_r15",
+          "tb_mitm_r17",
+          "tb_mitm_r20",
+          "tb_mitm_r21",
+          "tb_mitm_r22",
+          "tb_mitm_r26",
+          "tb_mitm_r27",
+          "tb_mitm_r28",
+          "tb_mitm_r29",
+          "tb_mitm_r31",
+          "tb_mitm_r32",
+          "tb_mitm_r34",
+          "tb_mitm_r35",
+          "tb_mitm_r37",
+          "tb_mitm_r39",
+          "tb_mitm_r4",
+          "tb_mitm_r40",
+          "tb_mitm_r41",
+          "tb_mitm_r45",
+          "tb_mitm_r48",
+          "tb_mitm_r53",
+          "tb_mitm_r54",
+          "tb_mitm_r55",
+          "tb_mitm_r58",
+          "tb_mitm_r6",
+          "tb_mitm_r60",
+          "tb_mitm_r61",
+          "tb_mitm_r62",
+          "tb_mitm_r63",
+          "tb_mitm_r64",
+          "tb_mitm_r65",
+          "tb_mitm_r66",
+          "tb_mitm_r67",
+          "tb_mitm_r68",
+          "tb_mitm_r70",
+          "tb_mitm_r71",
+          "tb_mitm_r72",
+          "tb_mitm_r73",
+          "tb_mitm_r74",
+          "tb_mitm_r76",
+          "tb_mitm_r77",
+          "tb_mitm_r78",
+          "tb_mitm_r79",
+          "tb_mitm_r8",
+          "tb_mitm_r80",
+          "tb_normal_r12",
+          "tb_normal_r13",
+          "tb_normal_r14",
+          "tb_normal_r15",
+          "tb_normal_r17",
+          "tb_normal_r20",
+          "tb_normal_r21",
+          "tb_normal_r22",
+          "tb_normal_r26",
+          "tb_normal_r27",
+          "tb_normal_r28",
+          "tb_normal_r29",
+          "tb_normal_r31",
+          "tb_normal_r32",
+          "tb_normal_r34",
+          "tb_normal_r35",
+          "tb_normal_r37",
+          "tb_normal_r39",
+          "tb_normal_r4",
+          "tb_normal_r40",
+          "tb_normal_r41",
+          "tb_normal_r45",
+          "tb_normal_r48",
+          "tb_normal_r53",
+          "tb_normal_r54",
+          "tb_normal_r55",
+          "tb_normal_r58",
+          "tb_normal_r6",
+          "tb_normal_r60",
+          "tb_normal_r61",
+          "tb_normal_r62",
+          "tb_normal_r63",
+          "tb_normal_r64",
+          "tb_normal_r65",
+          "tb_normal_r66",
+          "tb_normal_r67",
+          "tb_normal_r68",
+          "tb_normal_r70",
+          "tb_normal_r71",
+          "tb_normal_r72",
+          "tb_normal_r73",
+          "tb_normal_r74",
+          "tb_normal_r76",
+          "tb_normal_r77",
+          "tb_normal_r78",
+          "tb_normal_r79",
+          "tb_normal_r8",
+          "tb_normal_r80"
+        ],
+        "val_sessions": [
+          "tb_ddos_r10",
+          "tb_ddos_r19",
+          "tb_ddos_r3",
+          "tb_ddos_r36",
+          "tb_ddos_r38",
+          "tb_ddos_r42",
+          "tb_ddos_r43",
+          "tb_ddos_r49",
+          "tb_ddos_r5",
+          "tb_ddos_r50",
+          "tb_ddos_r51",
+          "tb_ddos_r52",
+          "tb_ddos_r56",
+          "tb_ddos_r57",
+          "tb_ddos_r59",
+          "tb_ddos_r9",
+          "tb_informationgathering_r10",
+          "tb_informationgathering_r19",
+          "tb_informationgathering_r3",
+          "tb_informationgathering_r36",
+          "tb_informationgathering_r38",
+          "tb_informationgathering_r42",
+          "tb_informationgathering_r43",
+          "tb_informationgathering_r49",
+          "tb_informationgathering_r5",
+          "tb_informationgathering_r50",
+          "tb_informationgathering_r51",
+          "tb_informationgathering_r52",
+          "tb_informationgathering_r56",
+          "tb_informationgathering_r57",
+          "tb_informationgathering_r59",
+          "tb_informationgathering_r9",
+          "tb_injection_r10",
+          "tb_injection_r19",
+          "tb_injection_r3",
+          "tb_injection_r36",
+          "tb_injection_r38",
+          "tb_injection_r42",
+          "tb_injection_r43",
+          "tb_injection_r49",
+          "tb_injection_r5",
+          "tb_injection_r50",
+          "tb_injection_r51",
+          "tb_injection_r52",
+          "tb_injection_r56",
+          "tb_injection_r57",
+          "tb_injection_r59",
+          "tb_injection_r9",
+          "tb_mitm_r10",
+          "tb_mitm_r19",
+          "tb_mitm_r3",
+          "tb_mitm_r36",
+          "tb_mitm_r38",
+          "tb_mitm_r42",
+          "tb_mitm_r43",
+          "tb_mitm_r49",
+          "tb_mitm_r5",
+          "tb_mitm_r50",
+          "tb_mitm_r51",
+          "tb_mitm_r52",
+          "tb_mitm_r56",
+          "tb_mitm_r57",
+          "tb_mitm_r59",
+          "tb_mitm_r9",
+          "tb_normal_r10",
+          "tb_normal_r19",
+          "tb_normal_r3",
+          "tb_normal_r36",
+          "tb_normal_r38",
+          "tb_normal_r42",
+          "tb_normal_r43",
+          "tb_normal_r49",
+          "tb_normal_r5",
+          "tb_normal_r50",
+          "tb_normal_r51",
+          "tb_normal_r52",
+          "tb_normal_r56",
+          "tb_normal_r57",
+          "tb_normal_r59",
+          "tb_normal_r9"
+        ],
+        "test_sessions": [
+          "tb_ddos_r1",
+          "tb_ddos_r11",
+          "tb_ddos_r16",
+          "tb_ddos_r18",
+          "tb_ddos_r2",
+          "tb_ddos_r23",
+          "tb_ddos_r24",
+          "tb_ddos_r25",
+          "tb_ddos_r30",
+          "tb_ddos_r33",
+          "tb_ddos_r44",
+          "tb_ddos_r46",
+          "tb_ddos_r47",
+          "tb_ddos_r69",
+          "tb_ddos_r7",
+          "tb_ddos_r75",
+          "tb_informationgathering_r1",
+          "tb_informationgathering_r11",
+          "tb_informationgathering_r16",
+          "tb_informationgathering_r18",
+          "tb_informationgathering_r2",
+          "tb_informationgathering_r23",
+          "tb_informationgathering_r24",
+          "tb_informationgathering_r25",
+          "tb_informationgathering_r30",
+          "tb_informationgathering_r33",
+          "tb_informationgathering_r44",
+          "tb_informationgathering_r46",
+          "tb_informationgathering_r47",
+          "tb_informationgathering_r69",
+          "tb_informationgathering_r7",
+          "tb_informationgathering_r75",
+          "tb_injection_r1",
+          "tb_injection_r11",
+          "tb_injection_r16",
+          "tb_injection_r18",
+          "tb_injection_r2",
+          "tb_injection_r23",
+          "tb_injection_r24",
+          "tb_injection_r25",
+          "tb_injection_r30",
+          "tb_injection_r33",
+          "tb_injection_r44",
+          "tb_injection_r46",
+          "tb_injection_r47",
+          "tb_injection_r69",
+          "tb_injection_r7",
+          "tb_injection_r75",
+          "tb_mitm_r1",
+          "tb_mitm_r11",
+          "tb_mitm_r16",
+          "tb_mitm_r18",
+          "tb_mitm_r2",
+          "tb_mitm_r23",
+          "tb_mitm_r24",
+          "tb_mitm_r25",
+          "tb_mitm_r30",
+          "tb_mitm_r33",
+          "tb_mitm_r44",
+          "tb_mitm_r46",
+          "tb_mitm_r47",
+          "tb_mitm_r69",
+          "tb_mitm_r7",
+          "tb_mitm_r75",
+          "tb_normal_r1",
+          "tb_normal_r11",
+          "tb_normal_r16",
+          "tb_normal_r18",
+          "tb_normal_r2",
+          "tb_normal_r23",
+          "tb_normal_r24",
+          "tb_normal_r25",
+          "tb_normal_r30",
+          "tb_normal_r33",
+          "tb_normal_r44",
+          "tb_normal_r46",
+          "tb_normal_r47",
+          "tb_normal_r69",
+          "tb_normal_r7",
+          "tb_normal_r75"
+        ]
+      },
+      "seed_runs": [
+        {
+          "seed": 42,
+          "val_macro_f1": 0.9825713493335128,
+          "best_epoch": 35,
+          "epochs_run": 45,
+          "val_f1_history_tail": [
+            0.9654,
+            0.9738,
+            0.9807,
+            0.959,
+            0.9745
+          ]
+        },
+        {
+          "seed": 123,
+          "val_macro_f1": 0.9853546182734952,
+          "best_epoch": 36,
+          "epochs_run": 46,
+          "val_f1_history_tail": [
+            0.9819,
+            0.9736,
+            0.9688,
+            0.9797,
+            0.964
+          ]
+        },
+        {
+          "seed": 777,
+          "val_macro_f1": 0.981835653709112,
+          "best_epoch": 16,
+          "epochs_run": 26,
+          "val_f1_history_tail": [
+            0.9764,
+            0.9746,
+            0.976,
+            0.9726,
+            0.9747
+          ]
+        }
+      ],
+      "selected_seed": 123,
+      "selection_rule": "max val macro-F1 (tie -> smaller seed); test never used for selection",
+      "pruning": {
+        "parent_params": 97797,
+        "pruned_params": 41605,
+        "param_reduction_pct": 57.46,
+        "parent_flops_est": 728320,
+        "pruned_flops_est": 217344,
+        "flop_reduction_pct": 70.16,
+        "channels_after_pruning": [
+          16,
+          32,
+          64
+        ]
+      },
+      "fine_tune": {
+        "best_val_macro_f1": 0.9782,
+        "best_epoch": 21,
+        "epochs_run": 36,
+        "val_f1_history_tail": [
+          0.9771,
+          0.9718,
+          0.9768,
+          0.9755,
+          0.9768
+        ]
+      },
+      "test_metrics_once": {
+        "acc": 0.9685863874345549,
+        "macro_f1": 0.9683697430549287,
+        "macro_precision": 0.9613473580449163,
+        "macro_recall": 0.9763115760810923,
+        "confusion_matrix": [
+          [
+            296,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            275,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            272,
+            2,
+            10
+          ],
+          [
+            0,
+            0,
+            4,
+            307,
+            6
+          ],
+          [
+            2,
+            0,
+            36,
+            12,
+            1070
+          ]
+        ],
+        "n_test": 2292,
+        "acc_wilson95": [
+          0.9606242031615354,
+          0.9749804709971778
+        ],
+        "per_class": {
+          "DDoS": {
+            "support": 296,
+            "correct": 296,
+            "precision": 0.9932885906040269,
+            "recall": 1.0,
+            "f1": 0.9966329966329966,
+            "recall_wilson95": [
+              0.9871883666928419,
+              1.0
+            ]
+          },
+          "Information_Gathering": {
+            "support": 275,
+            "correct": 275,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "recall_wilson95": [
+              0.9862235019249258,
+              0.9999999999999999
+            ]
+          },
+          "Injection": {
+            "support": 284,
+            "correct": 272,
+            "precision": 0.8717948717948718,
+            "recall": 0.9577464788732394,
+            "f1": 0.9127516778523489,
+            "recall_wilson95": [
+              0.9276084188917171,
+              0.9756666029388334
+            ]
+          },
+          "MITM": {
+            "support": 317,
+            "correct": 307,
+            "precision": 0.956386292834891,
+            "recall": 0.9684542586750788,
+            "f1": 0.9623824451410657,
+            "recall_wilson95": [
+              0.9429144454686321,
+              0.9827763960194743
+            ]
+          },
+          "Normal": {
+            "support": 1120,
+            "correct": 1070,
+            "precision": 0.9852670349907919,
+            "recall": 0.9553571428571429,
+            "f1": 0.9700815956482322,
+            "recall_wilson95": [
+              0.9416266630495621,
+              0.9659746645169965
+            ]
+          }
+        }
+      },
+      "test_metrics": {
+        "acc": 0.9685863874345549,
+        "macro_f1": 0.9683697430549287,
+        "macro_precision": 0.9613473580449163,
+        "macro_recall": 0.9763115760810923,
+        "confusion_matrix": [
+          [
+            296,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            275,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            272,
+            2,
+            10
+          ],
+          [
+            0,
+            0,
+            4,
+            307,
+            6
+          ],
+          [
+            2,
+            0,
+            36,
+            12,
+            1070
+          ]
+        ],
+        "n_test": 2292,
+        "acc_wilson95": [
+          0.9606242031615354,
+          0.9749804709971778
+        ],
+        "per_class": {
+          "DDoS": {
+            "support": 296,
+            "correct": 296,
+            "precision": 0.9932885906040269,
+            "recall": 1.0,
+            "f1": 0.9966329966329966,
+            "recall_wilson95": [
+              0.9871883666928419,
+              1.0
+            ]
+          },
+          "Information_Gathering": {
+            "support": 275,
+            "correct": 275,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "recall_wilson95": [
+              0.9862235019249258,
+              0.9999999999999999
+            ]
+          },
+          "Injection": {
+            "support": 284,
+            "correct": 272,
+            "precision": 0.8717948717948718,
+            "recall": 0.9577464788732394,
+            "f1": 0.9127516778523489,
+            "recall_wilson95": [
+              0.9276084188917171,
+              0.9756666029388334
+            ]
+          },
+          "MITM": {
+            "support": 317,
+            "correct": 307,
+            "precision": 0.956386292834891,
+            "recall": 0.9684542586750788,
+            "f1": 0.9623824451410657,
+            "recall_wilson95": [
+              0.9429144454686321,
+              0.9827763960194743
+            ]
+          },
+          "Normal": {
+            "support": 1120,
+            "correct": 1070,
+            "precision": 0.9852670349907919,
+            "recall": 0.9553571428571429,
+            "f1": 0.9700815956482322,
+            "recall_wilson95": [
+              0.9416266630495621,
+              0.9659746645169965
+            ]
+          }
+        }
+      },
+      "baselines": {
+        "knn1": {
+          "acc": 0.9655322862129145,
+          "macro_f1": 0.9653425299271673,
+          "macro_precision": 0.9668631284015957,
+          "macro_recall": 0.9638922920676929,
+          "confusion_matrix": [
+            [
+              295,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              275,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              256,
+              0,
+              28
+            ],
+            [
+              0,
+              0,
+              1,
+              302,
+              14
+            ],
+            [
+              2,
+              0,
+              26,
+              7,
+              1085
+            ]
+          ],
+          "n_test": 2292,
+          "acc_wilson95": [
+            0.95725060318477,
+            0.972256088926354
+          ],
+          "per_class": {
+            "DDoS": {
+              "support": 296,
+              "correct": 295,
+              "precision": 0.9932659932659933,
+              "recall": 0.9966216216216216,
+              "f1": 0.9949409780775715,
+              "recall_wilson95": [
+                0.9811147909065915,
+                0.9994033841194067
+              ]
+            },
+            "Information_Gathering": {
+              "support": 275,
+              "correct": 275,
+              "precision": 0.9963768115942029,
+              "recall": 1.0,
+              "f1": 0.9981851179673321,
+              "recall_wilson95": [
+                0.9862235019249258,
+                0.9999999999999999
+              ]
+            },
+            "Injection": {
+              "support": 284,
+              "correct": 256,
+              "precision": 0.9045936395759717,
+              "recall": 0.9014084507042254,
+              "f1": 0.9029982363315697,
+              "recall_wilson95": [
+                0.8611980686887881,
+                0.9309046427626178
+              ]
+            },
+            "MITM": {
+              "support": 317,
+              "correct": 302,
+              "precision": 0.9773462783171522,
+              "recall": 0.9526813880126183,
+              "f1": 0.9648562300319489,
+              "recall_wilson95": [
+                0.9234052217783382,
+                0.9711175779088219
+              ]
+            },
+            "Normal": {
+              "support": 1120,
+              "correct": 1085,
+              "precision": 0.9627329192546584,
+              "recall": 0.96875,
+              "f1": 0.9657320872274143,
+              "recall_wilson95": [
+                0.9568498596098058,
+                0.9774456246498868
+              ]
+            }
+          }
+        },
+        "logreg": {
+          "acc": 0.9070680628272252,
+          "macro_f1": 0.9118883986653084,
+          "macro_precision": 0.8998839379167721,
+          "macro_recall": 0.9320503621095659,
+          "confusion_matrix": [
+            [
+              296,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              275,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              240,
+              8,
+              36
+            ],
+            [
+              0,
+              0,
+              12,
+              302,
+              3
+            ],
+            [
+              2,
+              0,
+              136,
+              16,
+              966
+            ]
+          ],
+          "n_test": 2292,
+          "acc_wilson95": [
+            0.8944911743806253,
+            0.9182827185337875
+          ],
+          "per_class": {
+            "DDoS": {
+              "support": 296,
+              "correct": 296,
+              "precision": 0.9932885906040269,
+              "recall": 1.0,
+              "f1": 0.9966329966329966,
+              "recall_wilson95": [
+                0.9871883666928419,
+                1.0
+              ]
+            },
+            "Information_Gathering": {
+              "support": 275,
+              "correct": 275,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "recall_wilson95": [
+                0.9862235019249258,
+                0.9999999999999999
+              ]
+            },
+            "Injection": {
+              "support": 284,
+              "correct": 240,
+              "precision": 0.6185567010309279,
+              "recall": 0.8450704225352113,
+              "f1": 0.7142857142857142,
+              "recall_wilson95": [
+                0.7984114430958931,
+                0.8825189579763681
+              ]
+            },
+            "MITM": {
+              "support": 317,
+              "correct": 302,
+              "precision": 0.9263803680981595,
+              "recall": 0.9526813880126183,
+              "f1": 0.9393468118195957,
+              "recall_wilson95": [
+                0.9234052217783382,
+                0.9711175779088219
+              ]
+            },
+            "Normal": {
+              "support": 1120,
+              "correct": 966,
+              "precision": 0.9611940298507463,
+              "recall": 0.8625,
+              "f1": 0.9091764705882354,
+              "recall_wilson95": [
+                0.8410889955617927,
+                0.8814328455990365
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "data": {
+        "n_train": 6871,
+        "n_val": 2288,
+        "n_test": 2284,
+        "train_sessions": [
+          "tb_ddos_r1",
+          "tb_ddos_r11",
+          "tb_ddos_r12",
+          "tb_ddos_r13",
+          "tb_ddos_r14",
+          "tb_ddos_r15",
+          "tb_ddos_r16",
+          "tb_ddos_r17",
+          "tb_ddos_r18",
+          "tb_ddos_r2",
+          "tb_ddos_r20",
+          "tb_ddos_r21",
+          "tb_ddos_r22",
+          "tb_ddos_r23",
+          "tb_ddos_r24",
+          "tb_ddos_r25",
+          "tb_ddos_r26",
+          "tb_ddos_r27",
+          "tb_ddos_r28",
+          "tb_ddos_r29",
+          "tb_ddos_r30",
+          "tb_ddos_r31",
+          "tb_ddos_r32",
+          "tb_ddos_r33",
+          "tb_ddos_r34",
+          "tb_ddos_r35",
+          "tb_ddos_r37",
+          "tb_ddos_r39",
+          "tb_ddos_r4",
+          "tb_ddos_r40",
+          "tb_ddos_r41",
+          "tb_ddos_r44",
+          "tb_ddos_r45",
+          "tb_ddos_r46",
+          "tb_ddos_r47",
+          "tb_ddos_r48",
+          "tb_ddos_r54",
+          "tb_ddos_r6",
+          "tb_ddos_r63",
+          "tb_ddos_r65",
+          "tb_ddos_r67",
+          "tb_ddos_r69",
+          "tb_ddos_r7",
+          "tb_ddos_r71",
+          "tb_ddos_r75",
+          "tb_ddos_r78",
+          "tb_ddos_r79",
+          "tb_ddos_r8",
+          "tb_informationgathering_r1",
+          "tb_informationgathering_r11",
+          "tb_informationgathering_r12",
+          "tb_informationgathering_r13",
+          "tb_informationgathering_r14",
+          "tb_informationgathering_r15",
+          "tb_informationgathering_r16",
+          "tb_informationgathering_r17",
+          "tb_informationgathering_r18",
+          "tb_informationgathering_r2",
+          "tb_informationgathering_r20",
+          "tb_informationgathering_r21",
+          "tb_informationgathering_r22",
+          "tb_informationgathering_r23",
+          "tb_informationgathering_r24",
+          "tb_informationgathering_r25",
+          "tb_informationgathering_r26",
+          "tb_informationgathering_r27",
+          "tb_informationgathering_r28",
+          "tb_informationgathering_r29",
+          "tb_informationgathering_r30",
+          "tb_informationgathering_r31",
+          "tb_informationgathering_r32",
+          "tb_informationgathering_r33",
+          "tb_informationgathering_r34",
+          "tb_informationgathering_r35",
+          "tb_informationgathering_r37",
+          "tb_informationgathering_r39",
+          "tb_informationgathering_r4",
+          "tb_informationgathering_r40",
+          "tb_informationgathering_r41",
+          "tb_informationgathering_r44",
+          "tb_informationgathering_r45",
+          "tb_informationgathering_r46",
+          "tb_informationgathering_r47",
+          "tb_informationgathering_r48",
+          "tb_informationgathering_r54",
+          "tb_informationgathering_r6",
+          "tb_informationgathering_r63",
+          "tb_informationgathering_r65",
+          "tb_informationgathering_r67",
+          "tb_informationgathering_r69",
+          "tb_informationgathering_r7",
+          "tb_informationgathering_r71",
+          "tb_informationgathering_r75",
+          "tb_informationgathering_r78",
+          "tb_informationgathering_r79",
+          "tb_informationgathering_r8",
+          "tb_injection_r1",
+          "tb_injection_r11",
+          "tb_injection_r12",
+          "tb_injection_r13",
+          "tb_injection_r14",
+          "tb_injection_r15",
+          "tb_injection_r16",
+          "tb_injection_r17",
+          "tb_injection_r18",
+          "tb_injection_r2",
+          "tb_injection_r20",
+          "tb_injection_r21",
+          "tb_injection_r22",
+          "tb_injection_r23",
+          "tb_injection_r24",
+          "tb_injection_r25",
+          "tb_injection_r26",
+          "tb_injection_r27",
+          "tb_injection_r28",
+          "tb_injection_r29",
+          "tb_injection_r30",
+          "tb_injection_r31",
+          "tb_injection_r32",
+          "tb_injection_r33",
+          "tb_injection_r34",
+          "tb_injection_r35",
+          "tb_injection_r37",
+          "tb_injection_r39",
+          "tb_injection_r4",
+          "tb_injection_r40",
+          "tb_injection_r41",
+          "tb_injection_r44",
+          "tb_injection_r45",
+          "tb_injection_r46",
+          "tb_injection_r47",
+          "tb_injection_r48",
+          "tb_injection_r54",
+          "tb_injection_r6",
+          "tb_injection_r63",
+          "tb_injection_r65",
+          "tb_injection_r67",
+          "tb_injection_r69",
+          "tb_injection_r7",
+          "tb_injection_r71",
+          "tb_injection_r75",
+          "tb_injection_r78",
+          "tb_injection_r79",
+          "tb_injection_r8",
+          "tb_mitm_r1",
+          "tb_mitm_r11",
+          "tb_mitm_r12",
+          "tb_mitm_r13",
+          "tb_mitm_r14",
+          "tb_mitm_r15",
+          "tb_mitm_r16",
+          "tb_mitm_r17",
+          "tb_mitm_r18",
+          "tb_mitm_r2",
+          "tb_mitm_r20",
+          "tb_mitm_r21",
+          "tb_mitm_r22",
+          "tb_mitm_r23",
+          "tb_mitm_r24",
+          "tb_mitm_r25",
+          "tb_mitm_r26",
+          "tb_mitm_r27",
+          "tb_mitm_r28",
+          "tb_mitm_r29",
+          "tb_mitm_r30",
+          "tb_mitm_r31",
+          "tb_mitm_r32",
+          "tb_mitm_r33",
+          "tb_mitm_r34",
+          "tb_mitm_r35",
+          "tb_mitm_r37",
+          "tb_mitm_r39",
+          "tb_mitm_r4",
+          "tb_mitm_r40",
+          "tb_mitm_r41",
+          "tb_mitm_r44",
+          "tb_mitm_r45",
+          "tb_mitm_r46",
+          "tb_mitm_r47",
+          "tb_mitm_r48",
+          "tb_mitm_r54",
+          "tb_mitm_r6",
+          "tb_mitm_r63",
+          "tb_mitm_r65",
+          "tb_mitm_r67",
+          "tb_mitm_r69",
+          "tb_mitm_r7",
+          "tb_mitm_r71",
+          "tb_mitm_r75",
+          "tb_mitm_r78",
+          "tb_mitm_r79",
+          "tb_mitm_r8",
+          "tb_normal_r1",
+          "tb_normal_r11",
+          "tb_normal_r12",
+          "tb_normal_r13",
+          "tb_normal_r14",
+          "tb_normal_r15",
+          "tb_normal_r16",
+          "tb_normal_r17",
+          "tb_normal_r18",
+          "tb_normal_r2",
+          "tb_normal_r20",
+          "tb_normal_r21",
+          "tb_normal_r22",
+          "tb_normal_r23",
+          "tb_normal_r24",
+          "tb_normal_r25",
+          "tb_normal_r26",
+          "tb_normal_r27",
+          "tb_normal_r28",
+          "tb_normal_r29",
+          "tb_normal_r30",
+          "tb_normal_r31",
+          "tb_normal_r32",
+          "tb_normal_r33",
+          "tb_normal_r34",
+          "tb_normal_r35",
+          "tb_normal_r37",
+          "tb_normal_r39",
+          "tb_normal_r4",
+          "tb_normal_r40",
+          "tb_normal_r41",
+          "tb_normal_r44",
+          "tb_normal_r45",
+          "tb_normal_r46",
+          "tb_normal_r47",
+          "tb_normal_r48",
+          "tb_normal_r54",
+          "tb_normal_r6",
+          "tb_normal_r63",
+          "tb_normal_r65",
+          "tb_normal_r67",
+          "tb_normal_r69",
+          "tb_normal_r7",
+          "tb_normal_r71",
+          "tb_normal_r75",
+          "tb_normal_r78",
+          "tb_normal_r79",
+          "tb_normal_r8"
+        ],
+        "val_sessions": [
+          "tb_ddos_r53",
+          "tb_ddos_r55",
+          "tb_ddos_r58",
+          "tb_ddos_r60",
+          "tb_ddos_r61",
+          "tb_ddos_r62",
+          "tb_ddos_r64",
+          "tb_ddos_r66",
+          "tb_ddos_r68",
+          "tb_ddos_r70",
+          "tb_ddos_r72",
+          "tb_ddos_r73",
+          "tb_ddos_r74",
+          "tb_ddos_r76",
+          "tb_ddos_r77",
+          "tb_ddos_r80",
+          "tb_informationgathering_r53",
+          "tb_informationgathering_r55",
+          "tb_informationgathering_r58",
+          "tb_informationgathering_r60",
+          "tb_informationgathering_r61",
+          "tb_informationgathering_r62",
+          "tb_informationgathering_r64",
+          "tb_informationgathering_r66",
+          "tb_informationgathering_r68",
+          "tb_informationgathering_r70",
+          "tb_informationgathering_r72",
+          "tb_informationgathering_r73",
+          "tb_informationgathering_r74",
+          "tb_informationgathering_r76",
+          "tb_informationgathering_r77",
+          "tb_informationgathering_r80",
+          "tb_injection_r53",
+          "tb_injection_r55",
+          "tb_injection_r58",
+          "tb_injection_r60",
+          "tb_injection_r61",
+          "tb_injection_r62",
+          "tb_injection_r64",
+          "tb_injection_r66",
+          "tb_injection_r68",
+          "tb_injection_r70",
+          "tb_injection_r72",
+          "tb_injection_r73",
+          "tb_injection_r74",
+          "tb_injection_r76",
+          "tb_injection_r77",
+          "tb_injection_r80",
+          "tb_mitm_r53",
+          "tb_mitm_r55",
+          "tb_mitm_r58",
+          "tb_mitm_r60",
+          "tb_mitm_r61",
+          "tb_mitm_r62",
+          "tb_mitm_r64",
+          "tb_mitm_r66",
+          "tb_mitm_r68",
+          "tb_mitm_r70",
+          "tb_mitm_r72",
+          "tb_mitm_r73",
+          "tb_mitm_r74",
+          "tb_mitm_r76",
+          "tb_mitm_r77",
+          "tb_mitm_r80",
+          "tb_normal_r53",
+          "tb_normal_r55",
+          "tb_normal_r58",
+          "tb_normal_r60",
+          "tb_normal_r61",
+          "tb_normal_r62",
+          "tb_normal_r64",
+          "tb_normal_r66",
+          "tb_normal_r68",
+          "tb_normal_r70",
+          "tb_normal_r72",
+          "tb_normal_r73",
+          "tb_normal_r74",
+          "tb_normal_r76",
+          "tb_normal_r77",
+          "tb_normal_r80"
+        ],
+        "test_sessions": [
+          "tb_ddos_r10",
+          "tb_ddos_r19",
+          "tb_ddos_r3",
+          "tb_ddos_r36",
+          "tb_ddos_r38",
+          "tb_ddos_r42",
+          "tb_ddos_r43",
+          "tb_ddos_r49",
+          "tb_ddos_r5",
+          "tb_ddos_r50",
+          "tb_ddos_r51",
+          "tb_ddos_r52",
+          "tb_ddos_r56",
+          "tb_ddos_r57",
+          "tb_ddos_r59",
+          "tb_ddos_r9",
+          "tb_informationgathering_r10",
+          "tb_informationgathering_r19",
+          "tb_informationgathering_r3",
+          "tb_informationgathering_r36",
+          "tb_informationgathering_r38",
+          "tb_informationgathering_r42",
+          "tb_informationgathering_r43",
+          "tb_informationgathering_r49",
+          "tb_informationgathering_r5",
+          "tb_informationgathering_r50",
+          "tb_informationgathering_r51",
+          "tb_informationgathering_r52",
+          "tb_informationgathering_r56",
+          "tb_informationgathering_r57",
+          "tb_informationgathering_r59",
+          "tb_informationgathering_r9",
+          "tb_injection_r10",
+          "tb_injection_r19",
+          "tb_injection_r3",
+          "tb_injection_r36",
+          "tb_injection_r38",
+          "tb_injection_r42",
+          "tb_injection_r43",
+          "tb_injection_r49",
+          "tb_injection_r5",
+          "tb_injection_r50",
+          "tb_injection_r51",
+          "tb_injection_r52",
+          "tb_injection_r56",
+          "tb_injection_r57",
+          "tb_injection_r59",
+          "tb_injection_r9",
+          "tb_mitm_r10",
+          "tb_mitm_r19",
+          "tb_mitm_r3",
+          "tb_mitm_r36",
+          "tb_mitm_r38",
+          "tb_mitm_r42",
+          "tb_mitm_r43",
+          "tb_mitm_r49",
+          "tb_mitm_r5",
+          "tb_mitm_r50",
+          "tb_mitm_r51",
+          "tb_mitm_r52",
+          "tb_mitm_r56",
+          "tb_mitm_r57",
+          "tb_mitm_r59",
+          "tb_mitm_r9",
+          "tb_normal_r10",
+          "tb_normal_r19",
+          "tb_normal_r3",
+          "tb_normal_r36",
+          "tb_normal_r38",
+          "tb_normal_r42",
+          "tb_normal_r43",
+          "tb_normal_r49",
+          "tb_normal_r5",
+          "tb_normal_r50",
+          "tb_normal_r51",
+          "tb_normal_r52",
+          "tb_normal_r56",
+          "tb_normal_r57",
+          "tb_normal_r59",
+          "tb_normal_r9"
+        ]
+      },
+      "seed_runs": [
+        {
+          "seed": 42,
+          "val_macro_f1": 0.9705993085008224,
+          "best_epoch": 17,
+          "epochs_run": 27,
+          "val_f1_history_tail": [
+            0.9666,
+            0.9624,
+            0.9613,
+            0.9486,
+            0.9592
+          ]
+        },
+        {
+          "seed": 123,
+          "val_macro_f1": 0.9705538274558183,
+          "best_epoch": 15,
+          "epochs_run": 25,
+          "val_f1_history_tail": [
+            0.9658,
+            0.9635,
+            0.9576,
+            0.9691,
+            0.9634
+          ]
+        },
+        {
+          "seed": 777,
+          "val_macro_f1": 0.974804017714372,
+          "best_epoch": 33,
+          "epochs_run": 43,
+          "val_f1_history_tail": [
+            0.9644,
+            0.9717,
+            0.967,
+            0.9577,
+            0.9644
+          ]
+        }
+      ],
+      "selected_seed": 777,
+      "selection_rule": "max val macro-F1 (tie -> smaller seed); test never used for selection",
+      "pruning": {
+        "parent_params": 97797,
+        "pruned_params": 41605,
+        "param_reduction_pct": 57.46,
+        "parent_flops_est": 728320,
+        "pruned_flops_est": 217344,
+        "flop_reduction_pct": 70.16,
+        "channels_after_pruning": [
+          16,
+          32,
+          64
+        ]
+      },
+      "fine_tune": {
+        "best_val_macro_f1": 0.9731,
+        "best_epoch": 21,
+        "epochs_run": 36,
+        "val_f1_history_tail": [
+          0.9717,
+          0.9699,
+          0.9682,
+          0.9685,
+          0.9687
+        ]
+      },
+      "test_metrics_once": {
+        "acc": 0.9802977232924693,
+        "macro_f1": 0.9798715451937132,
+        "macro_precision": 0.9770495437777347,
+        "macro_recall": 0.9828873331880439,
+        "confusion_matrix": [
+          [
+            272,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            244,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            252,
+            0,
+            12
+          ],
+          [
+            0,
+            0,
+            0,
+            290,
+            5
+          ],
+          [
+            0,
+            0,
+            24,
+            4,
+            1181
+          ]
+        ],
+        "n_test": 2284,
+        "acc_wilson95": [
+          0.9737397280794334,
+          0.9852428061084616
+        ],
+        "per_class": {
+          "DDoS": {
+            "support": 272,
+            "correct": 272,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "recall_wilson95": [
+              0.9860736713142486,
+              1.0
+            ]
+          },
+          "Information_Gathering": {
+            "support": 244,
+            "correct": 244,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "recall_wilson95": [
+              0.9845003380831723,
+              1.0
+            ]
+          },
+          "Injection": {
+            "support": 264,
+            "correct": 252,
+            "precision": 0.9130434782608695,
+            "recall": 0.9545454545454546,
+            "f1": 0.9333333333333332,
+            "recall_wilson95": [
+              0.9222427211894078,
+              0.9738097460302675
+            ]
+          },
+          "MITM": {
+            "support": 295,
+            "correct": 290,
+            "precision": 0.9863945578231292,
+            "recall": 0.9830508474576272,
+            "f1": 0.9847198641765705,
+            "recall_wilson95": [
+              0.960943777149214,
+              0.9927391593639592
+            ]
+          },
+          "Normal": {
+            "support": 1209,
+            "correct": 1181,
+            "precision": 0.9858096828046744,
+            "recall": 0.9768403639371381,
+            "f1": 0.9813045284586621,
+            "recall_wilson95": [
+              0.9667314417762323,
+              0.9839286726307399
+            ]
+          }
+        }
+      },
+      "test_metrics": {
+        "acc": 0.9802977232924693,
+        "macro_f1": 0.9798715451937132,
+        "macro_precision": 0.9770495437777347,
+        "macro_recall": 0.9828873331880439,
+        "confusion_matrix": [
+          [
+            272,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            244,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            252,
+            0,
+            12
+          ],
+          [
+            0,
+            0,
+            0,
+            290,
+            5
+          ],
+          [
+            0,
+            0,
+            24,
+            4,
+            1181
+          ]
+        ],
+        "n_test": 2284,
+        "acc_wilson95": [
+          0.9737397280794334,
+          0.9852428061084616
+        ],
+        "per_class": {
+          "DDoS": {
+            "support": 272,
+            "correct": 272,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "recall_wilson95": [
+              0.9860736713142486,
+              1.0
+            ]
+          },
+          "Information_Gathering": {
+            "support": 244,
+            "correct": 244,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "recall_wilson95": [
+              0.9845003380831723,
+              1.0
+            ]
+          },
+          "Injection": {
+            "support": 264,
+            "correct": 252,
+            "precision": 0.9130434782608695,
+            "recall": 0.9545454545454546,
+            "f1": 0.9333333333333332,
+            "recall_wilson95": [
+              0.9222427211894078,
+              0.9738097460302675
+            ]
+          },
+          "MITM": {
+            "support": 295,
+            "correct": 290,
+            "precision": 0.9863945578231292,
+            "recall": 0.9830508474576272,
+            "f1": 0.9847198641765705,
+            "recall_wilson95": [
+              0.960943777149214,
+              0.9927391593639592
+            ]
+          },
+          "Normal": {
+            "support": 1209,
+            "correct": 1181,
+            "precision": 0.9858096828046744,
+            "recall": 0.9768403639371381,
+            "f1": 0.9813045284586621,
+            "recall_wilson95": [
+              0.9667314417762323,
+              0.9839286726307399
+            ]
+          }
+        }
+      },
+      "baselines": {
+        "knn1": {
+          "acc": 0.9654115586690017,
+          "macro_f1": 0.9630873738407025,
+          "macro_precision": 0.966740601275589,
+          "macro_recall": 0.9595828789568472,
+          "confusion_matrix": [
+            [
+              271,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              243,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              232,
+              0,
+              32
+            ],
+            [
+              0,
+              0,
+              1,
+              281,
+              13
+            ],
+            [
+              0,
+              0,
+              27,
+              4,
+              1178
+            ]
+          ],
+          "n_test": 2284,
+          "acc_wilson95": [
+            0.9571015842744321,
+            0.972158610658779
+          ],
+          "per_class": {
+            "DDoS": {
+              "support": 272,
+              "correct": 271,
+              "precision": 0.9963235294117647,
+              "recall": 0.9963235294117647,
+              "f1": 0.9963235294117647,
+              "recall_wilson95": [
+                0.9794724120165181,
+                0.9993507175968905
+              ]
+            },
+            "Information_Gathering": {
+              "support": 244,
+              "correct": 243,
+              "precision": 0.9959016393442623,
+              "recall": 0.9959016393442623,
+              "f1": 0.9959016393442623,
+              "recall_wilson95": [
+                0.9771544911855791,
+                0.9992761719952722
+              ]
+            },
+            "Injection": {
+              "support": 264,
+              "correct": 232,
+              "precision": 0.8923076923076924,
+              "recall": 0.8787878787878788,
+              "f1": 0.8854961832061069,
+              "recall_wilson95": [
+                0.8338931790146391,
+                0.9128172103350902
+              ]
+            },
+            "MITM": {
+              "support": 295,
+              "correct": 281,
+              "precision": 0.9859649122807017,
+              "recall": 0.9525423728813559,
+              "f1": 0.9689655172413794,
+              "recall_wilson95": [
+                0.9219273238355192,
+                0.9715230061610323
+              ]
+            },
+            "Normal": {
+              "support": 1209,
+              "correct": 1178,
+              "precision": 0.9632052330335241,
+              "recall": 0.9743589743589743,
+              "f1": 0.96875,
+              "recall_wilson95": [
+                0.9638349791345171,
+                0.9818780748332165
+              ]
+            }
+          }
+        },
+        "logreg": {
+          "acc": 0.9146234676007006,
+          "macro_f1": 0.9160972595662061,
+          "macro_precision": 0.9050008162435235,
+          "macro_recall": 0.9337604139982488,
+          "confusion_matrix": [
+            [
+              272,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              244,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              217,
+              5,
+              42
+            ],
+            [
+              0,
+              0,
+              10,
+              283,
+              2
+            ],
+            [
+              0,
+              0,
+              126,
+              10,
+              1073
+            ]
+          ],
+          "n_test": 2284,
+          "acc_wilson95": [
+            0.9024556101255514,
+            0.9253989567622669
+          ],
+          "per_class": {
+            "DDoS": {
+              "support": 272,
+              "correct": 272,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "recall_wilson95": [
+                0.9860736713142486,
+                1.0
+              ]
+            },
+            "Information_Gathering": {
+              "support": 244,
+              "correct": 244,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "recall_wilson95": [
+                0.9845003380831723,
+                1.0
+              ]
+            },
+            "Injection": {
+              "support": 264,
+              "correct": 217,
+              "precision": 0.6147308781869688,
+              "recall": 0.821969696969697,
+              "f1": 0.7034035656401945,
+              "recall_wilson95": [
+                0.7713072663645871,
+                0.8633965645826828
+              ]
+            },
+            "MITM": {
+              "support": 295,
+              "correct": 283,
+              "precision": 0.9496644295302014,
+              "recall": 0.9593220338983051,
+              "f1": 0.954468802698145,
+              "recall_wilson95": [
+                0.9302555047808947,
+                0.9765798488860171
+              ]
+            },
+            "Normal": {
+              "support": 1209,
+              "correct": 1073,
+              "precision": 0.9606087735004476,
+              "recall": 0.8875103391232424,
+              "f1": 0.9226139294926914,
+              "recall_wilson95": [
+                0.8684583146711919,
+                0.9041076239231991
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "pooled": {
+    "m2": {
+      "acc": 0.9749191645547496,
+      "macro_f1": 0.9735860030016641,
+      "macro_precision": 0.9694609458163663,
+      "macro_recall": 0.9780226159516989,
+      "n": 11443,
+      "acc_wilson95": [
+        0.9718907781762129,
+        0.9776287935851813
+      ],
+      "per_class": {
+        "DDoS": {
+          "support": 1412,
+          "correct": 1412,
+          "precision": 0.9985855728429985,
+          "recall": 1.0,
+          "f1": 0.9992922859164897,
+          "recall_wilson95": [
+            0.997286801571771,
+            1.0
+          ]
+        },
+        "Information_Gathering": {
+          "support": 1315,
+          "correct": 1315,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "recall_wilson95": [
+            0.9970872474511613,
+            0.9999999999999999
+          ]
+        },
+        "Injection": {
+          "support": 1336,
+          "correct": 1260,
+          "precision": 0.89171974522293,
+          "recall": 0.9431137724550899,
+          "f1": 0.916696980720262,
+          "recall_wilson95": [
+            0.9293759852083192,
+            0.9543106571218389
+          ]
+        },
+        "MITM": {
+          "support": 1526,
+          "correct": 1491,
+          "precision": 0.9726027397260274,
+          "recall": 0.9770642201834863,
+          "f1": 0.9748283752860412,
+          "recall_wilson95": [
+            0.9682698418443443,
+            0.9834627652209551
+          ]
+        },
+        "Normal": {
+          "support": 5854,
+          "correct": 5678,
+          "precision": 0.9843966712898752,
+          "recall": 0.969935087119918,
+          "f1": 0.9771123730855275,
+          "recall_wilson95": [
+            0.9652430561949623,
+            0.9740107694126137
+          ]
+        }
+      },
+      "confusion_matrix": [
+        [
+          1412,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1315,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1260,
+          6,
+          70
+        ],
+        [
+          0,
+          0,
+          15,
+          1491,
+          20
+        ],
+        [
+          2,
+          0,
+          138,
+          36,
+          5678
+        ]
+      ]
+    },
+    "knn1": {
+      "acc": 0.963908066066591,
+      "macro_f1": 0.9613430727494746,
+      "macro_precision": 0.9651707099936747,
+      "macro_recall": 0.9576773351888258,
+      "n": 11443,
+      "acc_wilson95": [
+        0.9603319702143315,
+        0.9671727950254078
+      ],
+      "per_class": {
+        "DDoS": {
+          "support": 1412,
+          "correct": 1406,
+          "precision": 0.9964564138908576,
+          "recall": 0.9957507082152974,
+          "f1": 0.9961034360609281,
+          "recall_wilson95": [
+            0.9907601760081559,
+            0.9980511003377923
+          ]
+        },
+        "Information_Gathering": {
+          "support": 1315,
+          "correct": 1312,
+          "precision": 0.9954476479514416,
+          "recall": 0.9977186311787072,
+          "f1": 0.9965818458032661,
+          "recall_wilson95": [
+            0.9933139678874329,
+            0.9992238320468408
+          ]
+        },
+        "Injection": {
+          "support": 1336,
+          "correct": 1160,
+          "precision": 0.8916218293620292,
+          "recall": 0.8682634730538922,
+          "f1": 0.8797876374668183,
+          "recall_wilson95": [
+            0.8490676295658584,
+            0.8853476204788
+          ]
+        },
+        "MITM": {
+          "support": 1526,
+          "correct": 1455,
+          "precision": 0.9817813765182186,
+          "recall": 0.953473132372215,
+          "f1": 0.9674202127659575,
+          "recall_wilson95": [
+            0.9417188681507404,
+            0.962950038565176
+          ]
+        },
+        "Normal": {
+          "support": 5854,
+          "correct": 5697,
+          "precision": 0.960546282245827,
+          "recall": 0.9731807311240178,
+          "f1": 0.966822231650403,
+          "recall_wilson95": [
+            0.9687216744944547,
+            0.9770191822605381
+          ]
+        }
+      },
+      "confusion_matrix": [
+        [
+          1406,
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          1312,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1160,
+          2,
+          174
+        ],
+        [
+          0,
+          0,
+          11,
+          1455,
+          60
+        ],
+        [
+          2,
+          0,
+          130,
+          25,
+          5697
+        ]
+      ]
+    },
+    "logreg": {
+      "acc": 0.9109499257187801,
+      "macro_f1": 0.9129370705179353,
+      "macro_precision": 0.9016210391632299,
+      "macro_recall": 0.9318487889387184,
+      "n": 11443,
+      "acc_wilson95": [
+        0.9055926058040814,
+        0.9160314233076966
+      ],
+      "per_class": {
+        "DDoS": {
+          "support": 1412,
+          "correct": 1412,
+          "precision": 0.9985855728429985,
+          "recall": 1.0,
+          "f1": 0.9992922859164897,
+          "recall_wilson95": [
+            0.997286801571771,
+            1.0
+          ]
+        },
+        "Information_Gathering": {
+          "support": 1315,
+          "correct": 1315,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "recall_wilson95": [
+            0.9970872474511613,
+            0.9999999999999999
+          ]
+        },
+        "Injection": {
+          "support": 1336,
+          "correct": 1107,
+          "precision": 0.6072408118486012,
+          "recall": 0.8285928143712575,
+          "f1": 0.7008547008547009,
+          "recall_wilson95": [
+            0.8074494082859164,
+            0.8478520038474274
+          ]
+        },
+        "MITM": {
+          "support": 1526,
+          "correct": 1455,
+          "precision": 0.941747572815534,
+          "recall": 0.953473132372215,
+          "f1": 0.9475740801042006,
+          "recall_wilson95": [
+            0.9417188681507404,
+            0.962950038565176
+          ]
+        },
+        "Normal": {
+          "support": 5854,
+          "correct": 5135,
+          "precision": 0.9605312383090161,
+          "recall": 0.8771779979501195,
+          "f1": 0.9169642857142857,
+          "recall_wilson95": [
+            0.8685215582616571,
+            0.8853397456065825
+          ]
+        }
+      },
+      "confusion_matrix": [
+        [
+          1412,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1315,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1107,
+          29,
+          200
+        ],
+        [
+          0,
+          0,
+          60,
+          1455,
+          11
+        ],
+        [
+          2,
+          0,
+          656,
+          61,
+          5135
+        ]
+      ]
+    }
+  },
+  "fold_mean_std": {
+    "m2": {
+      "acc_mean": 0.9749231865860353,
+      "acc_std": 0.004665031788456327,
+      "macro_f1_mean": 0.9736227492789998,
+      "macro_f1_std": 0.004701268366874086,
+      "per_class_recall": {
+        "DDoS": {
+          "recall_mean": 1.0,
+          "recall_std": 0.0
+        },
+        "Information_Gathering": {
+          "recall_mean": 1.0,
+          "recall_std": 0.0
+        },
+        "Injection": {
+          "recall_mean": 0.9429718582594194,
+          "recall_std": 0.012949889939157449
+        },
+        "MITM": {
+          "recall_mean": 0.9773692914510781,
+          "recall_std": 0.014344958801162561
+        },
+        "Normal": {
+          "recall_mean": 0.9698519447104236,
+          "recall_std": 0.009107752547405078
+        }
+      }
+    },
+    "knn1": {
+      "acc_mean": 0.9639103958269064,
+      "acc_std": 0.0030598746805057266,
+      "macro_f1_mean": 0.9612178302826434,
+      "macro_f1_std": 0.0034254255191848403,
+      "per_class_recall": {
+        "DDoS": {
+          "recall_mean": 0.9958220051170714,
+          "recall_std": 0.0028932212147233824
+        },
+        "Information_Gathering": {
+          "recall_mean": 0.9975543116086898,
+          "recall_std": 0.003639636777392165
+        },
+        "Injection": {
+          "recall_mean": 0.8677842228740168,
+          "recall_std": 0.029353506931842997
+        },
+        "MITM": {
+          "recall_mean": 0.9536292937806141,
+          "recall_std": 0.012997913394400186
+        },
+        "Normal": {
+          "recall_mean": 0.9731358051144984,
+          "recall_std": 0.004212934094629022
+        }
+      }
+    },
+    "logreg": {
+      "acc_mean": 0.9109521908312711,
+      "acc_std": 0.004259268890255949,
+      "macro_f1_mean": 0.9128185460996114,
+      "macro_f1_std": 0.003136399085031504,
+      "per_class_recall": {
+        "DDoS": {
+          "recall_mean": 1.0,
+          "recall_std": 0.0
+        },
+        "Information_Gathering": {
+          "recall_mean": 1.0,
+          "recall_std": 0.0
+        },
+        "Injection": {
+          "recall_mean": 0.8278980789157935,
+          "recall_std": 0.02270186686928476
+        },
+        "MITM": {
+          "recall_mean": 0.9535889030817029,
+          "recall_std": 0.011810159003592452
+        },
+        "Normal": {
+          "recall_mean": 0.8769132027461334,
+          "recall_std": 0.011709777346952215
+        }
+      }
+    }
+  },
+  "deploy": {
+    "fold": 0,
+    "selected_seed": 42,
+    "channels_after_pruning": [
+      16,
+      32,
+      64
+    ]
+  },
+  "protocol_deviations": [
+    "GPU-resident shuffled mini-batches instead of DataLoader(drop_last=True).",
+    "batch_size 256 -> 64 effective: with ~850 train windows per fold, 256 yields ~3 steps/epoch (and 180 total over 60 epochs); 64 yields ~13 steps/epoch. All other optimiser/loss/epoch/patience settings unchanged.",
+    "A trailing batch with a single sample is skipped (BatchNorm1d needs >1 sample in train mode).",
+    "5-fold session-level split: every session is test exactly once and val exactly once; seed is chosen by val macro-F1 inside each fold.",
+    "v3 split: explicit attack-parameter-stratified fold_rounds=[[1,2],[3,4],[5,6],[7,8],[9,10]] (val = next fold group, train = remaining 3). Replaces v2 (r-1)%5, which aligned fold f with DDoS port (r-1)%5 and held out each port from one fold's train (fold-0 train lacked open port 8080). Every v3 fold train covers all 5 DDoS ports, 4 Injection intervals, 4 Info ranges/rates, 4 MITM rates.",
+    "v3 fine-tune: class-balanced CE (v2 used paper-default plain CE, which biased the pruned model toward majority Normal), max 60 epochs at Adam lr 1e-4, keep best-val-macro-F1 state with patience 15 (v2 used fixed 10 epochs without val selection). Test is never used for selection; parent seeds and pruning protocol (ratio 0.5, min_channels 8) unchanged.",
+    "v4 data: 30 rounds x 5 classes = 150 sessions; v4 pooled 0.9534/0.9529, deploy test 0.9675/0.9645, but Pi online 94.29% (<95%); v4 archived in archive_v4/.",
+    "v5 data: 50 rounds x 5 classes = 250 sessions (adds r31..50); 5 balanced 10-round groups fold_rounds=[[32,35,37,38,40,42,45,46,48,49],[2,17,21,24,25,27,28,30,31,50],[1,3,5,7,26,34,36,39,44,47],[9,10,12,16,18,20,23,29,41,43],[4,6,8,11,13,14,15,19,22,33]]; fold-0 test = all-new rounds r31..50; fold-0 train = 30 rounds/150 sessions covering all 6 DDoS rates incl. 30/50 pps and all 5 ports, all Injection/Info/MITM values. Feature schema 5.0 keeps the same 32 features."
+  ],
+  "scope_statement": "M2 is a NEW model on a NEW self-built feature space (v6 schema, 5 classes). Its F1 is NOT comparable with M1 (Edge-IIoTset / TON-IoT) and must not be described as a method improvement. Conclusions are limited to an edge-side prototype measurement + self-built testbed verification.",
+  "outputs": [
+    "checkpoints/m2_f4_parent.pt, m2_f4_pruned.pt for f=0..4",
+    "checkpoints/m2_parent.pt, m2_pruned.pt (= deploy fold 0)",
+    "data/features/m2_weights.npz (= deploy fold 0)",
+    "data/features/m2_f{f}_weights.npz",
+    "results/m2_training.json"
+  ]
+}

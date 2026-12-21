@@ -1,0 +1,1 @@
+v8 prospective trace trace4_s507: background.sh seed 507 for 280 s + 9 attack phases (16 s each, 12 s Normal gap) from deploy fold-0 G0: DDoS:55,Info:64,MITM:77,Inj:61,DDoS:73,Info:80,MITM:68,Inj:74,DDoS:53

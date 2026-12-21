@@ -1,0 +1,1219 @@
+{
+ "traces": [
+  {
+   "tag": "trace1_seed307",
+   "source": "v7 original (same deployed weights, same harness)",
+   "windows": 279,
+   "labeled": 260,
+   "correct": 251,
+   "accuracy": 0.9654,
+   "acc_wilson95": [
+    0.9355,
+    0.9817
+   ],
+   "attack_windows": 121,
+   "attack_detected": 115,
+   "attack_recall": 0.9504,
+   "normal_windows": 139,
+   "normal_correct": 136,
+   "normal_fpr": 0.0216,
+   "boundary_excluded": 18,
+   "p50_ms": 2.038,
+   "p95_ms": 2.879,
+   "rss_peak_kb": 28144,
+   "cpu_process_s": 2.467,
+   "per_class": {
+    "DDoS": {
+     "support": 35,
+     "recall": 1.0,
+     "precision": 1.0,
+     "f1": 1.0
+    },
+    "Information_Gathering": {
+     "support": 28,
+     "recall": 1.0,
+     "precision": 1.0,
+     "f1": 1.0
+    },
+    "Injection": {
+     "support": 25,
+     "recall": 0.8,
+     "precision": 0.9091,
+     "f1": 0.8511
+    },
+    "MITM": {
+     "support": 33,
+     "recall": 0.9697,
+     "precision": 0.9697,
+     "f1": 0.9697
+    },
+    "Normal": {
+     "support": 139,
+     "recall": 0.9784,
+     "precision": 0.9577,
+     "f1": 0.968
+    }
+   },
+   "confusion_matrix": {
+    "DDoS": {
+     "DDoS": 35,
+     "Information_Gathering": 0,
+     "Injection": 0,
+     "MITM": 0,
+     "Normal": 0
+    },
+    "Information_Gathering": {
+     "DDoS": 0,
+     "Information_Gathering": 28,
+     "Injection": 0,
+     "MITM": 0,
+     "Normal": 0
+    },
+    "Injection": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 20,
+     "MITM": 0,
+     "Normal": 5
+    },
+    "MITM": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 0,
+     "MITM": 32,
+     "Normal": 1
+    },
+    "Normal": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 2,
+     "MITM": 1,
+     "Normal": 136
+    }
+   },
+   "fa_per_hour": 77.6978417266187
+  },
+  {
+   "tag": "trace2_seed409",
+   "source": "v7 original (same deployed weights, same harness)",
+   "windows": 280,
+   "labeled": 266,
+   "correct": 263,
+   "accuracy": 0.9887,
+   "acc_wilson95": [
+    0.9674,
+    0.9962
+   ],
+   "attack_windows": 136,
+   "attack_detected": 135,
+   "attack_recall": 0.9926,
+   "normal_windows": 130,
+   "normal_correct": 128,
+   "normal_fpr": 0.0154,
+   "boundary_excluded": 13,
+   "p50_ms": 2.036,
+   "p95_ms": 3.243,
+   "rss_peak_kb": 28800,
+   "cpu_process_s": 2.584,
+   "per_class": {
+    "DDoS": {
+     "support": 46,
+     "recall": 1.0,
+     "precision": 1.0,
+     "f1": 1.0
+    },
+    "Information_Gathering": {
+     "support": 31,
+     "recall": 1.0,
+     "precision": 1.0,
+     "f1": 1.0
+    },
+    "Injection": {
+     "support": 27,
+     "recall": 0.963,
+     "precision": 0.963,
+     "f1": 0.963
+    },
+    "MITM": {
+     "support": 32,
+     "recall": 1.0,
+     "precision": 0.9697,
+     "f1": 0.9846
+    },
+    "Normal": {
+     "support": 130,
+     "recall": 0.9846,
+     "precision": 0.9922,
+     "f1": 0.9884
+    }
+   },
+   "confusion_matrix": {
+    "DDoS": {
+     "DDoS": 46,
+     "Information_Gathering": 0,
+     "Injection": 0,
+     "MITM": 0,
+     "Normal": 0
+    },
+    "Information_Gathering": {
+     "DDoS": 0,
+     "Information_Gathering": 31,
+     "Injection": 0,
+     "MITM": 0,
+     "Normal": 0
+    },
+    "Injection": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 26,
+     "MITM": 0,
+     "Normal": 1
+    },
+    "MITM": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 0,
+     "MITM": 32,
+     "Normal": 0
+    },
+    "Normal": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 1,
+     "MITM": 1,
+     "Normal": 128
+    }
+   },
+   "fa_per_hour": 55.38461538461539
+  },
+  {
+   "tag": "trace10_s519",
+   "source": "v8 prospective",
+   "windows": 279,
+   "labeled": 265,
+   "correct": 257,
+   "accuracy": 0.9698,
+   "acc_wilson95": [
+    0.9416,
+    0.9846
+   ],
+   "outside_recorded": 1,
+   "boundary_excluded": 13,
+   "attack_windows": 127,
+   "attack_detected": 126,
+   "attack_recall": 0.9921,
+   "normal_windows": 138,
+   "normal_correct": 131,
+   "normal_fpr": 0.0507,
+   "fpr_wilson95": [
+    0.0248,
+    0.101
+   ],
+   "macro_f1": 0.9638,
+   "p50_ms": 2.035,
+   "p95_ms": 3.401,
+   "p99_ms": 5.002,
+   "mean_ms": 2.123,
+   "rss_peak_kb": 28832,
+   "cpu_process_s": 2.524,
+   "cpu_fraction_of_wall": 0.0084,
+   "per_class": {
+    "DDoS": {
+     "support": 42,
+     "recall": 1.0,
+     "precision": 1.0,
+     "f1": 1.0
+    },
+    "Information_Gathering": {
+     "support": 31,
+     "recall": 1.0,
+     "precision": 1.0,
+     "f1": 1.0
+    },
+    "Injection": {
+     "support": 21,
+     "recall": 1.0,
+     "precision": 0.8077,
+     "f1": 0.8936
+    },
+    "MITM": {
+     "support": 33,
+     "recall": 0.9697,
+     "precision": 0.9412,
+     "f1": 0.9552
+    },
+    "Normal": {
+     "support": 138,
+     "recall": 0.9493,
+     "precision": 0.9924,
+     "f1": 0.9704
+    }
+   },
+   "confusion_matrix": {
+    "DDoS": {
+     "DDoS": 42,
+     "Information_Gathering": 0,
+     "Injection": 0,
+     "MITM": 0,
+     "Normal": 0
+    },
+    "Information_Gathering": {
+     "DDoS": 0,
+     "Information_Gathering": 31,
+     "Injection": 0,
+     "MITM": 0,
+     "Normal": 0
+    },
+    "Injection": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 21,
+     "MITM": 0,
+     "Normal": 0
+    },
+    "MITM": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 0,
+     "MITM": 32,
+     "Normal": 1
+    },
+    "Normal": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 5,
+     "MITM": 2,
+     "Normal": 131
+    }
+   },
+   "fa_per_hour": 182.60869565217394,
+   "legacy": 0.9029
+  },
+  {
+   "tag": "trace3_s503",
+   "source": "v8 prospective",
+   "windows": 280,
+   "labeled": 263,
+   "correct": 254,
+   "accuracy": 0.9658,
+   "acc_wilson95": [
+    0.9363,
+    0.9819
+   ],
+   "outside_recorded": 1,
+   "boundary_excluded": 16,
+   "attack_windows": 132,
+   "attack_detected": 130,
+   "attack_recall": 0.9848,
+   "normal_windows": 131,
+   "normal_correct": 124,
+   "normal_fpr": 0.0534,
+   "fpr_wilson95": [
+    0.0261,
+    0.1062
+   ],
+   "macro_f1": 0.9623,
+   "p50_ms": 2.018,
+   "p95_ms": 2.901,
+   "p99_ms": 3.358,
+   "mean_ms": 2.104,
+   "rss_peak_kb": 28432,
+   "cpu_process_s": 2.651,
+   "cpu_fraction_of_wall": 0.0088,
+   "per_class": {
+    "DDoS": {
+     "support": 45,
+     "recall": 1.0,
+     "precision": 1.0,
+     "f1": 1.0
+    },
+    "Information_Gathering": {
+     "support": 28,
+     "recall": 1.0,
+     "precision": 1.0,
+     "f1": 1.0
+    },
+    "Injection": {
+     "support": 27,
+     "recall": 0.9259,
+     "precision": 0.8065,
+     "f1": 0.8621
+    },
+    "MITM": {
+     "support": 32,
+     "recall": 1.0,
+     "precision": 0.9697,
+     "f1": 0.9846
+    },
+    "Normal": {
+     "support": 131,
+     "recall": 0.9466,
+     "precision": 0.9841,
+     "f1": 0.965
+    }
+   },
+   "confusion_matrix": {
+    "DDoS": {
+     "DDoS": 45,
+     "Information_Gathering": 0,
+     "Injection": 0,
+     "MITM": 0,
+     "Normal": 0
+    },
+    "Information_Gathering": {
+     "DDoS": 0,
+     "Information_Gathering": 28,
+     "Injection": 0,
+     "MITM": 0,
+     "Normal": 0
+    },
+    "Injection": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 25,
+     "MITM": 0,
+     "Normal": 2
+    },
+    "MITM": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 0,
+     "MITM": 32,
+     "Normal": 0
+    },
+    "Normal": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 6,
+     "MITM": 1,
+     "Normal": 124
+    }
+   },
+   "fa_per_hour": 192.36641221374046,
+   "legacy": 0.9357
+  },
+  {
+   "tag": "trace4_s507",
+   "source": "v8 prospective",
+   "windows": 279,
+   "labeled": 267,
+   "correct": 260,
+   "accuracy": 0.9738,
+   "acc_wilson95": [
+    0.9469,
+    0.9872
+   ],
+   "outside_recorded": 1,
+   "boundary_excluded": 11,
+   "attack_windows": 141,
+   "attack_detected": 137,
+   "attack_recall": 0.9716,
+   "normal_windows": 126,
+   "normal_correct": 123,
+   "normal_fpr": 0.0238,
+   "fpr_wilson95": [
+    0.0081,
+    0.0677
+   ],
+   "macro_f1": 0.9714,
+   "p50_ms": 2.024,
+   "p95_ms": 3.343,
+   "p99_ms": 4.979,
+   "mean_ms": 2.114,
+   "rss_peak_kb": 28736,
+   "cpu_process_s": 3.163,
+   "cpu_fraction_of_wall": 0.0105,
+   "per_class": {
+    "DDoS": {
+     "support": 47,
+     "recall": 1.0,
+     "precision": 1.0,
+     "f1": 1.0
+    },
+    "Information_Gathering": {
+     "support": 31,
+     "recall": 1.0,
+     "precision": 1.0,
+     "f1": 1.0
+    },
+    "Injection": {
+     "support": 30,
+     "recall": 0.9,
+     "precision": 0.9,
+     "f1": 0.9
+    },
+    "MITM": {
+     "support": 33,
+     "recall": 0.9697,
+     "precision": 1.0,
+     "f1": 0.9846
+    },
+    "Normal": {
+     "support": 126,
+     "recall": 0.9762,
+     "precision": 0.9685,
+     "f1": 0.9723
+    }
+   },
+   "confusion_matrix": {
+    "DDoS": {
+     "DDoS": 47,
+     "Information_Gathering": 0,
+     "Injection": 0,
+     "MITM": 0,
+     "Normal": 0
+    },
+    "Information_Gathering": {
+     "DDoS": 0,
+     "Information_Gathering": 31,
+     "Injection": 0,
+     "MITM": 0,
+     "Normal": 0
+    },
+    "Injection": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 27,
+     "MITM": 0,
+     "Normal": 3
+    },
+    "MITM": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 0,
+     "MITM": 32,
+     "Normal": 1
+    },
+    "Normal": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 3,
+     "MITM": 0,
+     "Normal": 123
+    }
+   },
+   "fa_per_hour": 85.71428571428571,
+   "legacy": 0.9677
+  },
+  {
+   "tag": "trace5_s509",
+   "source": "v8 prospective",
+   "windows": 280,
+   "labeled": 265,
+   "correct": 256,
+   "accuracy": 0.966,
+   "acc_wilson95": [
+    0.9367,
+    0.982
+   ],
+   "outside_recorded": 1,
+   "boundary_excluded": 14,
+   "attack_windows": 129,
+   "attack_detected": 123,
+   "attack_recall": 0.9535,
+   "normal_windows": 136,
+   "normal_correct": 133,
+   "normal_fpr": 0.0221,
+   "fpr_wilson95": [
+    0.0075,
+    0.0628
+   ],
+   "macro_f1": 0.9618,
+   "p50_ms": 2.002,
+   "p95_ms": 3.029,
+   "p99_ms": 3.542,
+   "mean_ms": 2.074,
+   "rss_peak_kb": 28192,
+   "cpu_process_s": 2.416,
+   "cpu_fraction_of_wall": 0.0081,
+   "per_class": {
+    "DDoS": {
+     "support": 39,
+     "recall": 1.0,
+     "precision": 1.0,
+     "f1": 1.0
+    },
+    "Information_Gathering": {
+     "support": 29,
+     "recall": 1.0,
+     "precision": 1.0,
+     "f1": 1.0
+    },
+    "Injection": {
+     "support": 29,
+     "recall": 0.8276,
+     "precision": 0.9231,
+     "f1": 0.8727
+    },
+    "MITM": {
+     "support": 32,
+     "recall": 0.9688,
+     "precision": 0.9688,
+     "f1": 0.9688
+    },
+    "Normal": {
+     "support": 136,
+     "recall": 0.9779,
+     "precision": 0.9568,
+     "f1": 0.9673
+    }
+   },
+   "confusion_matrix": {
+    "DDoS": {
+     "DDoS": 39,
+     "Information_Gathering": 0,
+     "Injection": 0,
+     "MITM": 0,
+     "Normal": 0
+    },
+    "Information_Gathering": {
+     "DDoS": 0,
+     "Information_Gathering": 29,
+     "Injection": 0,
+     "MITM": 0,
+     "Normal": 0
+    },
+    "Injection": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 24,
+     "MITM": 0,
+     "Normal": 5
+    },
+    "MITM": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 0,
+     "MITM": 31,
+     "Normal": 1
+    },
+    "Normal": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 2,
+     "MITM": 1,
+     "Normal": 133
+    }
+   },
+   "fa_per_hour": 79.41176470588235,
+   "legacy": 0.9462
+  },
+  {
+   "tag": "trace6_s511",
+   "source": "v8 prospective",
+   "windows": 279,
+   "labeled": 265,
+   "correct": 261,
+   "accuracy": 0.9849,
+   "acc_wilson95": [
+    0.9618,
+    0.9941
+   ],
+   "outside_recorded": 1,
+   "boundary_excluded": 13,
+   "attack_windows": 135,
+   "attack_detected": 133,
+   "attack_recall": 0.9852,
+   "normal_windows": 130,
+   "normal_correct": 128,
+   "normal_fpr": 0.0154,
+   "fpr_wilson95": [
+    0.0042,
+    0.0544
+   ],
+   "macro_f1": 0.9832,
+   "p50_ms": 2.012,
+   "p95_ms": 3.478,
+   "p99_ms": 4.578,
+   "mean_ms": 2.093,
+   "rss_peak_kb": 28928,
+   "cpu_process_s": 2.941,
+   "cpu_fraction_of_wall": 0.0098,
+   "per_class": {
+    "DDoS": {
+     "support": 46,
+     "recall": 1.0,
+     "precision": 1.0,
+     "f1": 1.0
+    },
+    "Information_Gathering": {
+     "support": 30,
+     "recall": 1.0,
+     "precision": 1.0,
+     "f1": 1.0
+    },
+    "Injection": {
+     "support": 26,
+     "recall": 0.9615,
+     "precision": 0.9615,
+     "f1": 0.9615
+    },
+    "MITM": {
+     "support": 33,
+     "recall": 0.9697,
+     "precision": 0.9697,
+     "f1": 0.9697
+    },
+    "Normal": {
+     "support": 130,
+     "recall": 0.9846,
+     "precision": 0.9846,
+     "f1": 0.9846
+    }
+   },
+   "confusion_matrix": {
+    "DDoS": {
+     "DDoS": 46,
+     "Information_Gathering": 0,
+     "Injection": 0,
+     "MITM": 0,
+     "Normal": 0
+    },
+    "Information_Gathering": {
+     "DDoS": 0,
+     "Information_Gathering": 30,
+     "Injection": 0,
+     "MITM": 0,
+     "Normal": 0
+    },
+    "Injection": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 25,
+     "MITM": 0,
+     "Normal": 1
+    },
+    "MITM": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 0,
+     "MITM": 32,
+     "Normal": 1
+    },
+    "Normal": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 1,
+     "MITM": 1,
+     "Normal": 128
+    }
+   },
+   "fa_per_hour": 55.38461538461539,
+   "legacy": 0.9462
+  },
+  {
+   "tag": "trace7_s513",
+   "source": "v8 prospective",
+   "windows": 280,
+   "labeled": 270,
+   "correct": 264,
+   "accuracy": 0.9778,
+   "acc_wilson95": [
+    0.9524,
+    0.9898
+   ],
+   "outside_recorded": 1,
+   "boundary_excluded": 9,
+   "attack_windows": 141,
+   "attack_detected": 141,
+   "attack_recall": 1.0,
+   "normal_windows": 129,
+   "normal_correct": 125,
+   "normal_fpr": 0.031,
+   "fpr_wilson95": [
+    0.0121,
+    0.077
+   ],
+   "macro_f1": 0.9722,
+   "p50_ms": 2.034,
+   "p95_ms": 2.607,
+   "p99_ms": 2.808,
+   "mean_ms": 2.046,
+   "rss_peak_kb": 28160,
+   "cpu_process_s": 2.137,
+   "cpu_fraction_of_wall": 0.0071,
+   "per_class": {
+    "DDoS": {
+     "support": 47,
+     "recall": 1.0,
+     "precision": 1.0,
+     "f1": 1.0
+    },
+    "Information_Gathering": {
+     "support": 30,
+     "recall": 1.0,
+     "precision": 1.0,
+     "f1": 1.0
+    },
+    "Injection": {
+     "support": 31,
+     "recall": 0.9355,
+     "precision": 0.8788,
+     "f1": 0.9062
+    },
+    "MITM": {
+     "support": 33,
+     "recall": 1.0,
+     "precision": 0.9429,
+     "f1": 0.9706
+    },
+    "Normal": {
+     "support": 129,
+     "recall": 0.969,
+     "precision": 1.0,
+     "f1": 0.9843
+    }
+   },
+   "confusion_matrix": {
+    "DDoS": {
+     "DDoS": 47,
+     "Information_Gathering": 0,
+     "Injection": 0,
+     "MITM": 0,
+     "Normal": 0
+    },
+    "Information_Gathering": {
+     "DDoS": 0,
+     "Information_Gathering": 30,
+     "Injection": 0,
+     "MITM": 0,
+     "Normal": 0
+    },
+    "Injection": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 29,
+     "MITM": 2,
+     "Normal": 0
+    },
+    "MITM": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 0,
+     "MITM": 33,
+     "Normal": 0
+    },
+    "Normal": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 4,
+     "MITM": 0,
+     "Normal": 125
+    }
+   },
+   "fa_per_hour": 111.62790697674419,
+   "legacy": 0.957
+  },
+  {
+   "tag": "trace8_s515",
+   "source": "v8 prospective",
+   "windows": 280,
+   "labeled": 263,
+   "correct": 256,
+   "accuracy": 0.9734,
+   "acc_wilson95": [
+    0.9461,
+    0.987
+   ],
+   "outside_recorded": 1,
+   "boundary_excluded": 16,
+   "attack_windows": 135,
+   "attack_detected": 133,
+   "attack_recall": 0.9852,
+   "normal_windows": 128,
+   "normal_correct": 123,
+   "normal_fpr": 0.0391,
+   "fpr_wilson95": [
+    0.0168,
+    0.0882
+   ],
+   "macro_f1": 0.9714,
+   "p50_ms": 1.98,
+   "p95_ms": 3.366,
+   "p99_ms": 4.526,
+   "mean_ms": 2.106,
+   "rss_peak_kb": 28896,
+   "cpu_process_s": 3.052,
+   "cpu_fraction_of_wall": 0.0102,
+   "per_class": {
+    "DDoS": {
+     "support": 45,
+     "recall": 1.0,
+     "precision": 1.0,
+     "f1": 1.0
+    },
+    "Information_Gathering": {
+     "support": 31,
+     "recall": 1.0,
+     "precision": 1.0,
+     "f1": 1.0
+    },
+    "Injection": {
+     "support": 26,
+     "recall": 1.0,
+     "precision": 0.8966,
+     "f1": 0.9455
+    },
+    "MITM": {
+     "support": 33,
+     "recall": 0.9394,
+     "precision": 0.9394,
+     "f1": 0.9394
+    },
+    "Normal": {
+     "support": 128,
+     "recall": 0.9609,
+     "precision": 0.984,
+     "f1": 0.9723
+    }
+   },
+   "confusion_matrix": {
+    "DDoS": {
+     "DDoS": 45,
+     "Information_Gathering": 0,
+     "Injection": 0,
+     "MITM": 0,
+     "Normal": 0
+    },
+    "Information_Gathering": {
+     "DDoS": 0,
+     "Information_Gathering": 31,
+     "Injection": 0,
+     "MITM": 0,
+     "Normal": 0
+    },
+    "Injection": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 26,
+     "MITM": 0,
+     "Normal": 0
+    },
+    "MITM": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 0,
+     "MITM": 31,
+     "Normal": 2
+    },
+    "Normal": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 3,
+     "MITM": 2,
+     "Normal": 123
+    }
+   },
+   "fa_per_hour": 140.625,
+   "legacy": 0.9321
+  },
+  {
+   "tag": "trace9_s517",
+   "source": "v8 prospective",
+   "windows": 280,
+   "labeled": 261,
+   "correct": 252,
+   "accuracy": 0.9655,
+   "acc_wilson95": [
+    0.9358,
+    0.9818
+   ],
+   "outside_recorded": 1,
+   "boundary_excluded": 18,
+   "attack_windows": 132,
+   "attack_detected": 128,
+   "attack_recall": 0.9697,
+   "normal_windows": 129,
+   "normal_correct": 126,
+   "normal_fpr": 0.0233,
+   "fpr_wilson95": [
+    0.0079,
+    0.0661
+   ],
+   "macro_f1": 0.9527,
+   "p50_ms": 2.041,
+   "p95_ms": 2.915,
+   "p99_ms": 3.389,
+   "mean_ms": 2.075,
+   "rss_peak_kb": 28304,
+   "cpu_process_s": 2.529,
+   "cpu_fraction_of_wall": 0.0084,
+   "per_class": {
+    "DDoS": {
+     "support": 45,
+     "recall": 1.0,
+     "precision": 1.0,
+     "f1": 1.0
+    },
+    "Information_Gathering": {
+     "support": 30,
+     "recall": 1.0,
+     "precision": 1.0,
+     "f1": 1.0
+    },
+    "Injection": {
+     "support": 25,
+     "recall": 0.8,
+     "precision": 0.9091,
+     "f1": 0.8511
+    },
+    "MITM": {
+     "support": 32,
+     "recall": 0.9688,
+     "precision": 0.9118,
+     "f1": 0.9394
+    },
+    "Normal": {
+     "support": 129,
+     "recall": 0.9767,
+     "precision": 0.9692,
+     "f1": 0.973
+    }
+   },
+   "confusion_matrix": {
+    "DDoS": {
+     "DDoS": 45,
+     "Information_Gathering": 0,
+     "Injection": 0,
+     "MITM": 0,
+     "Normal": 0
+    },
+    "Information_Gathering": {
+     "DDoS": 0,
+     "Information_Gathering": 30,
+     "Injection": 0,
+     "MITM": 0,
+     "Normal": 0
+    },
+    "Injection": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 20,
+     "MITM": 1,
+     "Normal": 4
+    },
+    "MITM": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 1,
+     "MITM": 31,
+     "Normal": 0
+    },
+    "Normal": {
+     "DDoS": 0,
+     "Information_Gathering": 0,
+     "Injection": 1,
+     "MITM": 2,
+     "Normal": 126
+    }
+   },
+   "fa_per_hour": 83.72093023255813,
+   "legacy": 0.925
+  }
+ ],
+ "normal": {
+  "tag": "normal_s601",
+  "windows": 1799,
+  "labeled": 1798,
+  "correct": 1738,
+  "accuracy": 0.9666,
+  "acc_wilson95": [
+   0.9573,
+   0.974
+  ],
+  "normal_windows": 1798,
+  "false_alarms": 60,
+  "normal_fpr": 0.0334,
+  "fpr_wilson95": [
+   0.026,
+   0.0427
+  ],
+  "boundary_excluded": 0,
+  "wall_s": 1820.08,
+  "predicted_counts": {
+   "DDoS": 0,
+   "Information_Gathering": 0,
+   "Injection": 54,
+   "MITM": 6,
+   "Normal": 1739
+  },
+  "p50_ms": 1.961,
+  "p95_ms": 2.231,
+  "p99_ms": 2.824,
+  "rss_peak_kb": 30704,
+  "cpu_process_s": 8.8,
+  "per_class": {
+   "DDoS": {
+    "support": 0,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0
+   },
+   "Information_Gathering": {
+    "support": 0,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0
+   },
+   "Injection": {
+    "support": 0,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0
+   },
+   "MITM": {
+    "support": 0,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0
+   },
+   "Normal": {
+    "support": 1798,
+    "recall": 0.9666,
+    "precision": 1.0,
+    "f1": 0.983
+   }
+  },
+  "confusion_matrix": {
+   "DDoS": {
+    "DDoS": 0,
+    "Information_Gathering": 0,
+    "Injection": 0,
+    "MITM": 0,
+    "Normal": 0
+   },
+   "Information_Gathering": {
+    "DDoS": 0,
+    "Information_Gathering": 0,
+    "Injection": 0,
+    "MITM": 0,
+    "Normal": 0
+   },
+   "Injection": {
+    "DDoS": 0,
+    "Information_Gathering": 0,
+    "Injection": 0,
+    "MITM": 0,
+    "Normal": 0
+   },
+   "MITM": {
+    "DDoS": 0,
+    "Information_Gathering": 0,
+    "Injection": 0,
+    "MITM": 0,
+    "Normal": 0
+   },
+   "Normal": {
+    "DDoS": 0,
+    "Information_Gathering": 0,
+    "Injection": 54,
+    "MITM": 6,
+    "Normal": 1738
+   }
+  },
+  "traffic": "v8 long normal-only background run normal_s601: background.sh seed 601 for 1800 s"
+ },
+ "pooled": {
+  "n_traces": 10,
+  "windows": 2796,
+  "labeled": 2645,
+  "correct": 2574,
+  "accuracy": 0.9731568998109641,
+  "acc_wilson95": [
+   0.9662775787504048,
+   0.9786638376809036
+  ],
+  "attack_windows": 1329,
+  "attack_detected": 1301,
+  "attack_recall": 0.9789315274642588,
+  "normal_windows": 1316,
+  "normal_correct": 1277,
+  "normal_fpr": 0.029635258358662653,
+  "normal_fpr_wilson95": [
+   0.021753719653282117,
+   0.04025483317231346
+  ],
+  "confusion_matrix": [
+   [
+    437,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    299,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    243,
+    3,
+    21
+   ],
+   [
+    0,
+    0,
+    1,
+    318,
+    7
+   ],
+   [
+    0,
+    0,
+    28,
+    11,
+    1277
+   ]
+  ],
+  "macro_f1": 0.968534469210445,
+  "per_class": {
+   "DDoS": {
+    "support": 437,
+    "P": 1.0,
+    "R": 1.0,
+    "F1": 1.0
+   },
+   "Information_Gathering": {
+    "support": 299,
+    "P": 1.0,
+    "R": 1.0,
+    "F1": 1.0
+   },
+   "Injection": {
+    "support": 267,
+    "P": 0.8933823529411765,
+    "R": 0.9101123595505618,
+    "F1": 0.9016697588126161
+   },
+   "MITM": {
+    "support": 326,
+    "P": 0.9578313253012049,
+    "R": 0.9754601226993865,
+    "F1": 0.966565349544073
+   },
+   "Normal": {
+    "support": 1316,
+    "P": 0.978544061302682,
+    "R": 0.9703647416413373,
+    "F1": 0.974437237695536
+   }
+  },
+  "exposure_s": 2645,
+  "fa_per_hour": 106.6869300911854,
+  "fa_per_hour_wilson95": [
+   78.31339075181562,
+   144.91739942032845
+  ],
+  "per_trace_acc_mean": 0.9731099999999999,
+  "per_trace_acc_sd": 0.00841235202940692,
+  "per_trace_acc_min": 0.9654,
+  "per_trace_acc_max": 0.9887,
+  "per_trace_macro_f1_mean": 0.96735,
+  "per_trace_macro_f1_sd": 0.009189124006128107
+ }
+}

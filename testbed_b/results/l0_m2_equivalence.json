@@ -1,0 +1,44 @@
+{
+  "stage": "l0_m2",
+  "timestamp": "2026-12-19T02:42:47+08:00",
+  "scope": "pcap -> vector -> scaler -> logits, REAL M2 weights (not the random jig)",
+  "weights": "data/features/m2_weights.npz",
+  "torch_reference": "checkpoints/m2_pruned.pt on CPU (training used CUDA)",
+  "device_side": "edge_infer.py on Pi, numpy 2.2.4, no torch/onnxruntime",
+  "meta": {
+    "meta_n_conv": 3,
+    "meta_kernel_size": 3,
+    "meta_n_features": 32,
+    "meta_n_classes": 5,
+    "meta_model": "m2-v6-fold0-pruned-finetuned"
+  },
+  "vectors": {
+    "n": 24,
+    "source": "real captured pcaps",
+    "pcap_for_segment_a": "tb_ddos_r1.pcap",
+    "windows_in_segment_a": 31
+  },
+  "segment_a_pcap_to_vector": {
+    "max_abs_diff": 0.0,
+    "pass": true
+  },
+  "segment_b_vector_to_scaled": {
+    "max_abs_diff_ws_vs_pi": 0.0,
+    "pass": true
+  },
+  "segment_c_scaled_to_logits": {
+    "max_abs_diff_torch_vs_pi": 4.5299530029296875e-06,
+    "max_abs_diff_numpy_local_vs_pi": 1.0013580322265625e-05,
+    "argmax_agreement": 1.0,
+    "pass": true
+  },
+  "end_to_end_max_abs_diff_logits": 4.5299530029296875e-06,
+  "end_to_end_argmax_agreement": 1.0,
+  "l0_pass": true,
+  "pi_stdout_tail": [
+    "pcap/tb_ddos_r1.pcap: 31 windows -> results/pi_m2_pcap_windows.json",
+    "EDGE_INFER_DONE n=24 dim=32 classes=5",
+    "PI_L0_M2_DONE"
+  ],
+  "pending": "Online (live-capture) inference benchmark is a separate stage."
+}

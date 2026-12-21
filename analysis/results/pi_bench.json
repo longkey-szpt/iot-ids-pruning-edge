@@ -1,0 +1,272 @@
+{
+ "logreg": {
+  "model": "logreg",
+  "n_windows": 2288,
+  "accuracy": 0.916084,
+  "macro_f1": 0.913685,
+  "latency_ms": {
+   "p50": 0.1393,
+   "p95": 0.1513,
+   "p99": 0.1998,
+   "mean": 0.1425,
+   "max": 0.8152
+  },
+  "model_size_bytes": 1564,
+  "peak_rss_kb": 125280,
+  "cpu_process_s": 1.4725,
+  "wall_s": 0.328,
+  "pred_hist": [
+   279,
+   268,
+   330,
+   313,
+   1098
+  ],
+  "python": "3.13.5",
+  "numpy": "2.2.4",
+  "ok": true
+ },
+ "rf": {
+  "model": "rf",
+  "n_windows": 2288,
+  "accuracy": 0.973339,
+  "macro_f1": 0.970595,
+  "latency_ms": {
+   "p50": 11.3745,
+   "p95": 12.0634,
+   "p99": 16.1881,
+   "mean": 11.5352,
+   "max": 29.4627
+  },
+  "model_size_bytes": 12645041,
+  "peak_rss_kb": 157776,
+  "cpu_process_s": 28.0161,
+  "wall_s": 26.396,
+  "pred_hist": [
+   279,
+   268,
+   241,
+   304,
+   1196
+  ],
+  "python": "3.13.5",
+  "numpy": "2.2.4",
+  "ok": true
+ },
+ "xgb": {
+  "model": "xgb",
+  "n_windows": 2288,
+  "accuracy": 0.975087,
+  "macro_f1": 0.972205,
+  "latency_ms": {
+   "p50": 0.4231,
+   "p95": 0.5633,
+   "p99": 1.1927,
+   "mean": 0.4499,
+   "max": 4.6701
+  },
+  "model_size_bytes": 1961211,
+  "peak_rss_kb": 151728,
+  "cpu_process_s": 2.3501,
+  "wall_s": 1.035,
+  "pred_hist": [
+   279,
+   268,
+   238,
+   303,
+   1200
+  ],
+  "python": "3.13.5",
+  "numpy": "2.2.4",
+  "ok": true
+ },
+ "mlp": {
+  "model": "mlp",
+  "n_windows": 2288,
+  "accuracy": 0.971591,
+  "macro_f1": 0.968968,
+  "latency_ms": {
+   "p50": 0.0249,
+   "p95": 0.0251,
+   "p99": 0.0253,
+   "mean": 0.025,
+   "max": 0.0424
+  },
+  "model_size_bytes": 52658,
+  "peak_rss_kb": 26416,
+  "cpu_process_s": 0.1558,
+  "wall_s": 0.058,
+  "pred_hist": [
+   279,
+   268,
+   261,
+   306,
+   1174
+  ],
+  "python": "3.13.5",
+  "numpy": "2.2.4",
+  "ok": true
+ },
+ "cnn_full": {
+  "model": "cnn_full",
+  "n_windows": 2288,
+  "accuracy": 0.969406,
+  "macro_f1": 0.966843,
+  "latency_ms": {
+   "p50": 0.7797,
+   "p95": 0.795,
+   "p99": 0.9288,
+   "mean": 0.7878,
+   "max": 2.8377
+  },
+  "model_size_bytes": 400420,
+  "peak_rss_kb": 27312,
+  "cpu_process_s": 1.9386,
+  "wall_s": 1.805,
+  "pred_hist": [
+   279,
+   268,
+   262,
+   318,
+   1161
+  ],
+  "python": "3.13.5",
+  "numpy": "2.2.4",
+  "ok": true
+ },
+ "cnn_full_ft": {
+  "model": "cnn_full_ft",
+  "n_windows": 2288,
+  "accuracy": 0.976399,
+  "macro_f1": 0.97346,
+  "latency_ms": {
+   "p50": 0.7818,
+   "p95": 0.9818,
+   "p99": 1.2723,
+   "mean": 0.8158,
+   "max": 3.098
+  },
+  "model_size_bytes": 400432,
+  "peak_rss_kb": 27264,
+  "cpu_process_s": 2.0068,
+  "wall_s": 1.87,
+  "pred_hist": [
+   279,
+   268,
+   239,
+   302,
+   1200
+  ],
+  "python": "3.13.5",
+  "numpy": "2.2.4",
+  "ok": true
+ },
+ "cnn_small": {
+  "model": "cnn_small",
+  "n_windows": 2288,
+  "accuracy": 0.976836,
+  "macro_f1": 0.974447,
+  "latency_ms": {
+   "p50": 0.5484,
+   "p95": 0.5637,
+   "p99": 0.6633,
+   "mean": 0.5543,
+   "max": 2.3151
+  },
+  "model_size_bytes": 174792,
+  "peak_rss_kb": 26976,
+  "cpu_process_s": 1.3932,
+  "wall_s": 1.271,
+  "pred_hist": [
+   279,
+   268,
+   249,
+   294,
+   1198
+  ],
+  "python": "3.13.5",
+  "numpy": "2.2.4",
+  "ok": true
+ },
+ "cnn_pruned_r30": {
+  "model": "cnn_pruned_r30",
+  "n_windows": 2288,
+  "accuracy": 0.977273,
+  "macro_f1": 0.973932,
+  "latency_ms": {
+   "p50": 0.6178,
+   "p95": 0.8118,
+   "p99": 0.8553,
+   "mean": 0.6387,
+   "max": 2.5231
+  },
+  "model_size_bytes": 254800,
+  "peak_rss_kb": 27184,
+  "cpu_process_s": 1.5895,
+  "wall_s": 1.464,
+  "pred_hist": [
+   279,
+   268,
+   253,
+   307,
+   1181
+  ],
+  "python": "3.13.5",
+  "numpy": "2.2.4",
+  "ok": true
+ },
+ "cnn_pruned_r50": {
+  "model": "cnn_pruned_r50",
+  "n_windows": 2288,
+  "accuracy": 0.975087,
+  "macro_f1": 0.971725,
+  "latency_ms": {
+   "p50": 0.545,
+   "p95": 0.5604,
+   "p99": 0.7382,
+   "mean": 0.5535,
+   "max": 2.5354
+  },
+  "model_size_bytes": 174780,
+  "peak_rss_kb": 26960,
+  "cpu_process_s": 1.392,
+  "wall_s": 1.269,
+  "pred_hist": [
+   279,
+   268,
+   259,
+   309,
+   1173
+  ],
+  "python": "3.13.5",
+  "numpy": "2.2.4",
+  "ok": true
+ },
+ "cnn_pruned_r70": {
+  "model": "cnn_pruned_r70",
+  "n_windows": 2288,
+  "accuracy": 0.96722,
+  "macro_f1": 0.963172,
+  "latency_ms": {
+   "p50": 0.4784,
+   "p95": 0.4942,
+   "p99": 0.6223,
+   "mean": 0.4865,
+   "max": 2.105
+  },
+  "model_size_bytes": 100524,
+  "peak_rss_kb": 26768,
+  "cpu_process_s": 1.235,
+  "wall_s": 1.116,
+  "pred_hist": [
+   278,
+   269,
+   262,
+   306,
+   1173
+  ],
+  "python": "3.13.5",
+  "numpy": "2.2.4",
+  "ok": true
+ }
+}

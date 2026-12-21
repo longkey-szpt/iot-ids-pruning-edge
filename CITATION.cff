@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper as below."
+type: software
+title: "Channel Pruning for Lightweight IoT Intrusion Detection: A Controlled Evaluation with SHAP Attribution and On-Device Validation"
+version: 1.0.0
+date-released: 2026-12-21
+license: MIT
+authors:
+  - family-names: Zhao
+    given-names: Xiaoji
+  - family-names: Wang
+    given-names: Longjie
+    email: wanglongjie@szpu.edu.cn
+affiliation: "Shenzhen Polytechnic University, Shenzhen, Guangdong, China"
+preferred-citation:
+  type: article
+  title: "Channel Pruning for Lightweight IoT Intrusion Detection: A Controlled Evaluation with SHAP Attribution and On-Device Validation"
+  authors:
+    - family-names: Zhao
+      given-names: Xiaoji
+    - family-names: Wang
+      given-names: Longjie
+  year: 2026
+  note: "Manuscript accompanying this repository"

@@ -1,0 +1,467 @@
+{
+  "version": "testbed-b-schema-6.0",
+  "created": "2026-12-18",
+  "scope": "Self-built testbed B (isolated netns+veth capture). NOT the Edge-IIoTset / TON-IoT feature space.",
+  "extractor": "scripts/pcap_features.py (Python stdlib + numpy only; shared by training side and device side)",
+  "model_input": {
+    "shape": [
+      1,
+      32
+    ],
+    "layout": "(batch, 1, n_features)",
+    "dtype": "float32",
+    "divisible_by": 8,
+    "reason": "LightCNN1D has 3 x MaxPool1d(2)"
+  },
+  "direction_reference_ip": "10.200.0.2",
+  "direction_rule": {
+    "fwd": "src == direction_reference_ip",
+    "bwd": "dst == direction_reference_ip",
+    "note": "explicit in schema so device side does not depend on an implicit capture-point convention"
+  },
+  "pcap_contract": {
+    "format": "classic libpcap, Ethernet linktype=1",
+    "snaplen": 96,
+    "length_basis": "orig_len from pcap record header (NOT incl_len)",
+    "time_basis": "ts_sec + ts_frac * scale from pcap record header",
+    "bpf": "(ip or arp) and not (host 192.168.1.102) and not (tcp port 22)",
+    "bpf_rationale": "excludes SSH management flow from 192.168.1.102 so the Normal background is not defined by SSH heartbeats; arp retained for the MITM class",
+    "missing_policy": "NaN/inf/zero-denominator -> 0.0; empty windows omitted; single-packet IAT fields = 0"
+  },
+  "window": {
+    "seconds": 1.0,
+    "alignment": "floor(t / seconds) * seconds on Unix epoch",
+    "group_block_s": null,
+    "group_key": "session_id",
+    "cross_session_merge": false,
+    "split_unit": "session_id (round-level leave-one-round-per-class-out, 5 folds)"
+  },
+  "labels": {
+    "attack_overlap_min": 0.9,
+    "normal_overlap_max": 0.1,
+    "rule": "overlap >= 0.9 -> attack label; <= 0.1 -> Normal; between -> ambiguous, window dropped",
+    "source": "data/labels/<session>.jsonl recorded at tool start/stop with date +%s.%N"
+  },
+  "label_encoding": {
+    "type": "LabelEncoder alphabetical",
+    "classes": [
+      "DDoS",
+      "Information_Gathering",
+      "Injection",
+      "MITM",
+      "Normal"
+    ],
+    "map": {
+      "DDoS": 0,
+      "Information_Gathering": 1,
+      "Injection": 2,
+      "MITM": 3,
+      "Normal": 4
+    },
+    "note": "Self-built class table is NOT one-to-one with the paper's six macro classes; M1 and M2 F1 are not directly comparable.",
+    "event_grounded_v6": {
+      "rule": "window keeps an attack label only if an attack event occurred inside the window",
+      "Injection": ">=1 injected HTTP request (TCP payload prefix b'GET /search?'); offline from pcap, online from attacks.sh send-interval log",
+      "MITM": ">=1 attacker ARP spoof reply (sender MAC 02:5a:5a:00:00:01) or >=1 peer (10.200.0.3) packet; offline from pcap, online peer traffic is continuous in MITM phases",
+      "DDoS_Information_Gathering": "tools emit continuously; overlap >= 0.9 label unchanged",
+      "relabel": "attack-labelled window with no event -> Normal; Normal window with Injection event -> Injection; Normal window with MITM event -> MITM",
+      "features_unchanged": "event counters are NOT model features; detector input remains the same 32-dim vector"
+    }
+  },
+  "scaler": {
+    "type": "StandardScaler",
+    "fitted_on": "fold-0 train sessions only",
+    "formula": "(x - mean) / scale",
+    "mean": [
+      102.449997646473,
+      85.43569660881663,
+      55.6964441853687,
+      426.4253861847858,
+      8306.348003497522,
+      37.3975086508227,
+      129.45203550033548,
+      79.42956230265862,
+      0.009711622472301515,
+      0.044113316114938156,
+      0.27026968303209004,
+      0.0076325379985650865,
+      105.9475371611775,
+      8306.348003497522,
+      50.44229087729525,
+      54.758816671524336,
+      40.035266686097344,
+      64.66729816380064,
+      6.337219469542408,
+      30.355435733022443,
+      8.932964150393472,
+      6.2516758962401635,
+      0.577434201728356,
+      50.44229087729525,
+      54.758816671524336,
+      0.8979070819838337,
+      1.5015814961288456,
+      101.53380938501894,
+      1.6919265520256486,
+      1.9753716117749927,
+      0.7464296123579132,
+      9.634946079860098
+    ],
+    "scale": [
+      20.82627967928724,
+      25.56717209626093,
+      10.756212531402815,
+      79.3972771291546,
+      9913.263735578439,
+      16.626420063350455,
+      32.864527048697255,
+      10.651627337644733,
+      0.008296070430679725,
+      0.04018088609062384,
+      0.2532305714865138,
+      0.016639338848448936,
+      178.0039834279024,
+      9913.263735578439,
+      83.31867643617574,
+      96.62155925492168,
+      96.31812503551409,
+      84.69449396009192,
+      3.713973435658211,
+      83.07603636879244,
+      5.461947582549472,
+      29.339057429263462,
+      0.34710640171886126,
+      83.31867643617574,
+      96.62155925492168,
+      0.09514509132208887,
+      0.2689386774076236,
+      178.04343932379345,
+      0.8244949993372614,
+      1.467556345322458,
+      1.0987915996790842,
+      23.22235647538113
+    ],
+    "status": "fitted_on_fold0_train_sessions_only (deploy fold)",
+    "n_fit_rows": 6862
+  },
+  "features": [
+    {
+      "index": 0,
+      "name": "pkt_len_mean",
+      "unit": "bytes",
+      "compute": "mean(orig_len) over window"
+    },
+    {
+      "index": 1,
+      "name": "pkt_len_std",
+      "unit": "bytes",
+      "compute": "population std(orig_len)"
+    },
+    {
+      "index": 2,
+      "name": "pkt_len_min",
+      "unit": "bytes",
+      "compute": "min(orig_len)"
+    },
+    {
+      "index": 3,
+      "name": "pkt_len_max",
+      "unit": "bytes",
+      "compute": "max(orig_len)"
+    },
+    {
+      "index": 4,
+      "name": "pkt_len_total",
+      "unit": "bytes/window",
+      "compute": "sum(orig_len)"
+    },
+    {
+      "index": 5,
+      "name": "payload_len_mean",
+      "unit": "bytes",
+      "compute": "mean(max(0, orig_len - (14 + ihl*4 + l4_header)))"
+    },
+    {
+      "index": 6,
+      "name": "fwd_pkt_len_mean",
+      "unit": "bytes",
+      "compute": "mean(orig_len) over fwd packets, 0 if none"
+    },
+    {
+      "index": 7,
+      "name": "bwd_pkt_len_mean",
+      "unit": "bytes",
+      "compute": "mean(orig_len) over bwd packets, 0 if none"
+    },
+    {
+      "index": 8,
+      "name": "iat_mean_s",
+      "unit": "s",
+      "compute": "mean(diff(sorted timestamps))"
+    },
+    {
+      "index": 9,
+      "name": "iat_std_s",
+      "unit": "s",
+      "compute": "population std of inter-arrival times"
+    },
+    {
+      "index": 10,
+      "name": "iat_max_s",
+      "unit": "s",
+      "compute": "max inter-arrival time"
+    },
+    {
+      "index": 11,
+      "name": "iat_p90_s",
+      "unit": "s",
+      "compute": "90th percentile of inter-arrival times"
+    },
+    {
+      "index": 12,
+      "name": "pkt_rate_pps",
+      "unit": "packets/s",
+      "compute": "n_packets / window_seconds"
+    },
+    {
+      "index": 13,
+      "name": "byte_rate_Bps",
+      "unit": "bytes/s",
+      "compute": "sum(orig_len) / window_seconds"
+    },
+    {
+      "index": 14,
+      "name": "fwd_pkt_rate_pps",
+      "unit": "packets/s",
+      "compute": "n_fwd / window_seconds"
+    },
+    {
+      "index": 15,
+      "name": "bwd_pkt_rate_pps",
+      "unit": "packets/s",
+      "compute": "n_bwd / window_seconds"
+    },
+    {
+      "index": 16,
+      "name": "tcp_syn_count",
+      "unit": "count",
+      "compute": "sum(SYN flag)"
+    },
+    {
+      "index": 17,
+      "name": "tcp_ack_count",
+      "unit": "count",
+      "compute": "sum(ACK flag)"
+    },
+    {
+      "index": 18,
+      "name": "tcp_fin_count",
+      "unit": "count",
+      "compute": "sum(FIN flag)"
+    },
+    {
+      "index": 19,
+      "name": "tcp_rst_count",
+      "unit": "count",
+      "compute": "sum(RST flag)"
+    },
+    {
+      "index": 20,
+      "name": "tcp_psh_count",
+      "unit": "count",
+      "compute": "sum(PSH flag)"
+    },
+    {
+      "index": 21,
+      "name": "tcp_synack_count",
+      "unit": "count",
+      "compute": "count of TCP packets with SYN and ACK both set"
+    },
+    {
+      "index": 22,
+      "name": "window_duration_s",
+      "unit": "s",
+      "compute": "last timestamp - first timestamp (0 for single-packet window)"
+    },
+    {
+      "index": 23,
+      "name": "fwd_pkt_count",
+      "unit": "count",
+      "compute": "n_fwd"
+    },
+    {
+      "index": 24,
+      "name": "bwd_pkt_count",
+      "unit": "count",
+      "compute": "n_bwd"
+    },
+    {
+      "index": 25,
+      "name": "fwd_bwd_pkt_ratio",
+      "unit": "ratio",
+      "compute": "n_fwd / (n_bwd + 1), +1 smoothing so bwd==0 is not conflated with a true 0 ratio"
+    },
+    {
+      "index": 26,
+      "name": "fwd_bwd_byte_ratio",
+      "unit": "ratio",
+      "compute": "sum(fwd orig_len) / (sum(bwd orig_len) + 1)"
+    },
+    {
+      "index": 27,
+      "name": "tcp_pkt_count",
+      "unit": "count",
+      "compute": "n(proto==6)"
+    },
+    {
+      "index": 28,
+      "name": "udp_pkt_count",
+      "unit": "count",
+      "compute": "n(proto==17)"
+    },
+    {
+      "index": 29,
+      "name": "icmp_pkt_count",
+      "unit": "count",
+      "compute": "n(proto==1)"
+    },
+    {
+      "index": 30,
+      "name": "arp_pkt_count",
+      "unit": "count",
+      "compute": "n(EtherType==0x0806), key MITM signal"
+    },
+    {
+      "index": 31,
+      "name": "unique_dst_port_count",
+      "unit": "count",
+      "compute": "cardinality of TCP/UDP destination ports among packets whose dst == direction_reference_ip (victim-facing service ports; excludes reverse ephemeral ports)"
+    }
+  ],
+  "changelog": [
+    "v2.0: split unit is session_id (was session|10s block) - 5-fold leave-one-round-per-class-out",
+    "v2.0: feature[21] tcp_urg_count (zero-variance in v1) -> tcp_synack_count",
+    "v2.0: feature[31] unique_dst_port_count counts victim-facing dest ports only (dst == direction_reference_ip); v1 was polluted by reverse ephemeral source ports",
+    "v2.0: fwd_bwd_pkt_ratio and fwd_bwd_byte_ratio use +1 smoothing (v1 returned 0.0 when bwd == 0)",
+    "v2.0: scaler refitted per fold on train sessions only; schema.scaler holds fold-0 (deploy fold) scaler",
+    "v3.0: fold assignment changed to explicit stratified fold_rounds=[[1,2],[3,4],[5,6],[7,8],[9,10]] (features unchanged, still 32 dims); scaler refit on v3 fold-0 train sessions",
+    {
+      "version": "testbed-b-schema-4.0",
+      "date": "2026-12-18",
+      "note": "Feature definitions unchanged (32 dims, same extractor); fold_protocol upgraded to 30 rounds / balanced fold groups; scaler refit on fold-0 v4 train."
+    },
+    {
+      "version": "testbed-b-schema-5.0",
+      "date": "2026-12-18",
+      "note": "Feature definitions unchanged (32 dims); fold_protocol 50 rounds / balanced 10-round groups; scaler refit on fold-0 v5 train."
+    },
+    {
+      "version": "testbed-b-schema-6.0",
+      "date": "2026-12-19",
+      "note": "32 features unchanged; event-grounded window labels (Injection request / MITM spoof-or-peer event present); fold_protocol 80 rounds, 16-round balanced groups covering all 30 (port,rate) combos per train; scaler refit on fold-0 v6 train."
+    }
+  ],
+  "fold_protocol": {
+    "folds": 5,
+    "rounds": 80,
+    "deploy_fold": 0,
+    "fold_rounds": [
+      [
+        53,
+        55,
+        58,
+        60,
+        61,
+        62,
+        64,
+        66,
+        68,
+        70,
+        72,
+        73,
+        74,
+        76,
+        77,
+        80
+      ],
+      [
+        4,
+        6,
+        8,
+        13,
+        15,
+        22,
+        26,
+        29,
+        32,
+        35,
+        37,
+        45,
+        48,
+        54,
+        67,
+        71
+      ],
+      [
+        12,
+        14,
+        17,
+        20,
+        21,
+        27,
+        28,
+        31,
+        34,
+        39,
+        40,
+        41,
+        63,
+        65,
+        78,
+        79
+      ],
+      [
+        1,
+        2,
+        7,
+        11,
+        16,
+        18,
+        23,
+        24,
+        25,
+        30,
+        33,
+        44,
+        46,
+        47,
+        69,
+        75
+      ],
+      [
+        3,
+        5,
+        9,
+        10,
+        19,
+        36,
+        38,
+        42,
+        43,
+        49,
+        50,
+        51,
+        52,
+        56,
+        57,
+        59
+      ]
+    ],
+    "rule": "fold f: test = fold_rounds[f]; val = fold_rounds[(f+1)%5]; train = remaining 3 fold groups; every session is test exactly once and val exactly once; split unit is session_id",
+    "why_v3": "v2 used fold=(r-1)%5, which aligned with DDoS port=(r-1)%5 and held out one whole port per fold (fold-0 train saw only closed ports 80/8000/9000; open-port 8080 DDoS was OOD). v3 pairs rounds at cyclic distance 2 for each port/rare-interval pair so every fold's train covers all ports, Injection intervals, Info ranges/rates and MITM rates.",
+    "why_v4": "v3 had 10 rounds and only 2 rounds of low-rate DDoS (30/50 pps), which fell entirely in fold-2 test (fold-2 DDoS recall 0.216). v4 uses 30 rounds = full 5-port x 6-rate grid with 5 balanced 6-round groups; every fold train covers all 6 rates (at least 3 times) and all 5 ports, all Injection/Info/MITM parameter values.",
+    "why_v5": "v4 (10-round groups, 150 sessions) reached offline 0.9534/0.9529 but Pi online only 94.29% (16 errors, Injection sparse 1.4s missed 6, Normal->Injection FP 7). v5 adds rounds 31-50 -> 250 sessions; fold-0 test group is 10 new rounds; fold-0 train = 30 rounds/150 sessions.",
+    "group_size_rounds": 16,
+    "why_v6": "v5 fold-0 train (30 rounds) contained some (port, rate) combos only once (e.g. port 9000 x 50 pps = r5) and 10-round groups did not guarantee full (port, rate) coverage in every fold train. v6 uses 80 rounds and 16-round groups from a deterministic search (scripts/make_v6_folds.py, seed 20261219): every fold train (48 rounds) covers all 30 (port, rate) combos; fold-0 test G0 = 16 new rounds r51..80.",
+    "label_protocol_v6": "event-grounded labels, see label_encoding.event_grounded_v6"
+  }
+}

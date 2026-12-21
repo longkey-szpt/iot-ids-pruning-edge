@@ -1,0 +1,827 @@
+{
+ "edge": {
+  "dataset": "Edge-IIoTset",
+  "n_raw": 1909671,
+  "n_total": 1908103,
+  "dup_removed": 1568,
+  "dup_removed_by_class": {
+   "DDoS": 168,
+   "Information_Gathering": 54,
+   "Injection": 943,
+   "MITM": 0,
+   "Malware": 403,
+   "Normal": 0
+  },
+  "dup_removed_by_type": {
+   "Backdoor": 8,
+   "DDoS_HTTP": 164,
+   "DDoS_ICMP": 3,
+   "DDoS_TCP": 1,
+   "DDoS_UDP": 0,
+   "Fingerprinting": 6,
+   "MITM": 0,
+   "Normal": 0,
+   "Password": 388,
+   "Port_Scanning": 3,
+   "Ransomware": 7,
+   "SQL_injection": 344,
+   "Uploading": 481,
+   "Vulnerability_scanner": 45,
+   "XSS": 118
+  },
+  "n_features": 46,
+  "cat_cols": [
+   "http.request.method",
+   "http.referer",
+   "http.request.version",
+   "dns.qry.name.len",
+   "mqtt.conack.flags",
+   "mqtt.protoname",
+   "mqtt.topic"
+  ],
+  "split": {
+   "fit": 1297509,
+   "val": 228973,
+   "test": 381621
+  },
+  "split_rule": "canonical row-level dedup, then stratified 68/12/20 by macro class (seed 42); no address/port fields released, grouping not possible",
+  "cross_split_identical_after_split": {
+   "fit_in_val": 0,
+   "fit_in_test": 0,
+   "val_in_test": 0
+  },
+  "macro_names": [
+   "DDoS",
+   "Information_Gathering",
+   "Injection",
+   "MITM",
+   "Malware",
+   "Normal"
+  ],
+  "type_names": [
+   "Backdoor",
+   "DDoS_HTTP",
+   "DDoS_ICMP",
+   "DDoS_TCP",
+   "DDoS_UDP",
+   "Fingerprinting",
+   "MITM",
+   "Normal",
+   "Password",
+   "Port_Scanning",
+   "Ransomware",
+   "SQL_injection",
+   "Uploading",
+   "Vulnerability_scanner",
+   "XSS"
+  ],
+  "unseen": {
+   "http.request.method": {
+    "fit_vocab": 9,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   "http.referer": {
+    "fit_vocab": 5,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   "http.request.version": {
+    "fit_vocab": 13,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   "dns.qry.name.len": {
+    "fit_vocab": 10,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   "mqtt.conack.flags": {
+    "fit_vocab": 13,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   "mqtt.protoname": {
+    "fit_vocab": 3,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   "mqtt.topic": {
+    "fit_vocab": 3,
+    "val_unseen": 0,
+    "test_unseen": 0
+   }
+  },
+  "columns": [
+   {
+    "name": "arp.opcode",
+    "kind": "numeric"
+   },
+   {
+    "name": "arp.hw.size",
+    "kind": "numeric"
+   },
+   {
+    "name": "icmp.checksum",
+    "kind": "numeric"
+   },
+   {
+    "name": "icmp.seq_le",
+    "kind": "numeric"
+   },
+   {
+    "name": "icmp.unused",
+    "kind": "numeric"
+   },
+   {
+    "name": "http.content_length",
+    "kind": "numeric"
+   },
+   {
+    "name": "http.request.method",
+    "kind": "categorical",
+    "n_fit_categories": 9,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   {
+    "name": "http.referer",
+    "kind": "categorical",
+    "n_fit_categories": 5,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   {
+    "name": "http.request.version",
+    "kind": "categorical",
+    "n_fit_categories": 13,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   {
+    "name": "http.response",
+    "kind": "numeric"
+   },
+   {
+    "name": "http.tls_port",
+    "kind": "numeric"
+   },
+   {
+    "name": "tcp.ack",
+    "kind": "numeric"
+   },
+   {
+    "name": "tcp.ack_raw",
+    "kind": "numeric"
+   },
+   {
+    "name": "tcp.checksum",
+    "kind": "numeric"
+   },
+   {
+    "name": "tcp.connection.fin",
+    "kind": "numeric"
+   },
+   {
+    "name": "tcp.connection.rst",
+    "kind": "numeric"
+   },
+   {
+    "name": "tcp.connection.syn",
+    "kind": "numeric"
+   },
+   {
+    "name": "tcp.connection.synack",
+    "kind": "numeric"
+   },
+   {
+    "name": "tcp.flags",
+    "kind": "numeric"
+   },
+   {
+    "name": "tcp.flags.ack",
+    "kind": "numeric"
+   },
+   {
+    "name": "tcp.len",
+    "kind": "numeric"
+   },
+   {
+    "name": "tcp.seq",
+    "kind": "numeric"
+   },
+   {
+    "name": "udp.stream",
+    "kind": "numeric"
+   },
+   {
+    "name": "udp.time_delta",
+    "kind": "numeric"
+   },
+   {
+    "name": "dns.qry.name",
+    "kind": "numeric"
+   },
+   {
+    "name": "dns.qry.name.len",
+    "kind": "categorical",
+    "n_fit_categories": 10,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   {
+    "name": "dns.qry.qu",
+    "kind": "numeric"
+   },
+   {
+    "name": "dns.qry.type",
+    "kind": "numeric"
+   },
+   {
+    "name": "dns.retransmission",
+    "kind": "numeric"
+   },
+   {
+    "name": "dns.retransmit_request",
+    "kind": "numeric"
+   },
+   {
+    "name": "dns.retransmit_request_in",
+    "kind": "numeric"
+   },
+   {
+    "name": "mqtt.conack.flags",
+    "kind": "categorical",
+    "n_fit_categories": 13,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   {
+    "name": "mqtt.conflag.cleansess",
+    "kind": "numeric"
+   },
+   {
+    "name": "mqtt.conflags",
+    "kind": "numeric"
+   },
+   {
+    "name": "mqtt.hdrflags",
+    "kind": "numeric"
+   },
+   {
+    "name": "mqtt.len",
+    "kind": "numeric"
+   },
+   {
+    "name": "mqtt.msg_decoded_as",
+    "kind": "numeric"
+   },
+   {
+    "name": "mqtt.msgtype",
+    "kind": "numeric"
+   },
+   {
+    "name": "mqtt.proto_len",
+    "kind": "numeric"
+   },
+   {
+    "name": "mqtt.protoname",
+    "kind": "categorical",
+    "n_fit_categories": 3,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   {
+    "name": "mqtt.topic",
+    "kind": "categorical",
+    "n_fit_categories": 3,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   {
+    "name": "mqtt.topic_len",
+    "kind": "numeric"
+   },
+   {
+    "name": "mqtt.ver",
+    "kind": "numeric"
+   },
+   {
+    "name": "mbtcp.len",
+    "kind": "numeric"
+   },
+   {
+    "name": "mbtcp.trans_id",
+    "kind": "numeric"
+   },
+   {
+    "name": "mbtcp.unit_id",
+    "kind": "numeric"
+   }
+  ],
+  "seed": 42,
+  "fit_class_counts": {
+   "DDoS": 195802,
+   "Information_Gathering": 48146,
+   "Injection": 69194,
+   "MITM": 243,
+   "Malware": 56606,
+   "Normal": 927518
+  },
+  "test_class_counts": {
+   "DDoS": 57589,
+   "Information_Gathering": 14160,
+   "Injection": 20351,
+   "MITM": 72,
+   "Malware": 16649,
+   "Normal": 272800
+  },
+  "test_type_counts": {
+   "Backdoor": 4789,
+   "DDoS_HTTP": 9666,
+   "DDoS_ICMP": 13606,
+   "DDoS_TCP": 10018,
+   "DDoS_UDP": 24299,
+   "Fingerprinting": 183,
+   "MITM": 72,
+   "Normal": 272800,
+   "Password": 9915,
+   "Port_Scanning": 4001,
+   "Ransomware": 1945,
+   "SQL_injection": 10006,
+   "Uploading": 7332,
+   "Vulnerability_scanner": 9976,
+   "XSS": 3013
+  },
+  "fit_type_counts": {
+   "Backdoor": 16348,
+   "DDoS_HTTP": 32956,
+   "DDoS_ICMP": 46156,
+   "DDoS_TCP": 33996,
+   "DDoS_UDP": 82694,
+   "Fingerprinting": 563,
+   "MITM": 243,
+   "Normal": 927518,
+   "Password": 33658,
+   "Port_Scanning": 13544,
+   "Ransomware": 6600,
+   "SQL_injection": 34315,
+   "Uploading": 24771,
+   "Vulnerability_scanner": 34039,
+   "XSS": 10108
+  }
+ },
+ "ton": {
+  "dataset": "TON-IoT",
+  "n_raw": 211043,
+  "n_total": 183581,
+  "dup_removed": 27462,
+  "dup_removed_by_class": {
+   "DDoS": 5345,
+   "Information_Gathering": 1385,
+   "Injection": 5681,
+   "MITM": 4,
+   "Malware": 7024,
+   "Normal": 8023
+  },
+  "n_features": 40,
+  "cat_cols": [
+   "proto",
+   "service",
+   "conn_state",
+   "dns_query",
+   "dns_AA",
+   "dns_RD",
+   "dns_RA",
+   "dns_rejected",
+   "ssl_version",
+   "ssl_cipher",
+   "ssl_resumed",
+   "ssl_established",
+   "ssl_subject",
+   "ssl_issuer",
+   "http_trans_depth",
+   "http_method",
+   "http_uri",
+   "http_version",
+   "http_user_agent",
+   "http_orig_mime_types",
+   "http_resp_mime_types",
+   "weird_name",
+   "weird_addl",
+   "weird_notice"
+  ],
+  "split": {
+   "fit": 126245,
+   "val": 20993,
+   "test": 36343
+  },
+  "split_rule": "canonical row-level dedup; group = (src_ip, dst_ip, proto, dst_port); whole groups assigned to fit/val/test by size-aware greedy assignment within each group majority class targeting 68/12/20 per class",
+  "groups": {
+   "n_groups": 13477,
+   "n_pure_groups": 13416,
+   "n_mixed_groups": 61,
+   "rows_in_mixed_groups": 50146,
+   "median_rows_per_group": 2.0,
+   "max_rows_per_group": 12881,
+   "n_groups_fit": 5017,
+   "n_groups_val": 4116,
+   "n_groups_test": 4344
+  },
+  "cross_split_identical_after_split": {
+   "fit_in_val": 0,
+   "fit_in_test": 0,
+   "val_in_test": 0
+  },
+  "group_straddle": 0,
+  "fit_class_counts": {
+   "DDoS": 22528,
+   "Information_Gathering": 12428,
+   "Injection": 38426,
+   "MITM": 482,
+   "Malware": 23833,
+   "Normal": 28548
+  },
+  "val_class_counts": {
+   "DDoS": 4968,
+   "Information_Gathering": 2378,
+   "Injection": 5600,
+   "MITM": 87,
+   "Malware": 2920,
+   "Normal": 5040
+  },
+  "test_class_counts": {
+   "DDoS": 7159,
+   "Information_Gathering": 3809,
+   "Injection": 10293,
+   "MITM": 470,
+   "Malware": 6223,
+   "Normal": 8389
+  },
+  "macro_names": [
+   "DDoS",
+   "Information_Gathering",
+   "Injection",
+   "MITM",
+   "Malware",
+   "Normal"
+  ],
+  "unseen": {
+   "proto": {
+    "fit_vocab": 3,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   "service": {
+    "fit_vocab": 8,
+    "val_unseen": 136,
+    "test_unseen": 0
+   },
+   "conn_state": {
+    "fit_vocab": 13,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   "dns_query": {
+    "fit_vocab": 517,
+    "val_unseen": 418,
+    "test_unseen": 1280
+   },
+   "dns_AA": {
+    "fit_vocab": 3,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   "dns_RD": {
+    "fit_vocab": 3,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   "dns_RA": {
+    "fit_vocab": 3,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   "dns_rejected": {
+    "fit_vocab": 3,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   "ssl_version": {
+    "fit_vocab": 4,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   "ssl_cipher": {
+    "fit_vocab": 5,
+    "val_unseen": 1,
+    "test_unseen": 0
+   },
+   "ssl_resumed": {
+    "fit_vocab": 3,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   "ssl_established": {
+    "fit_vocab": 3,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   "ssl_subject": {
+    "fit_vocab": 2,
+    "val_unseen": 7,
+    "test_unseen": 2
+   },
+   "ssl_issuer": {
+    "fit_vocab": 2,
+    "val_unseen": 7,
+    "test_unseen": 2
+   },
+   "http_trans_depth": {
+    "fit_vocab": 11,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   "http_method": {
+    "fit_vocab": 3,
+    "val_unseen": 0,
+    "test_unseen": 4
+   },
+   "http_uri": {
+    "fit_vocab": 46,
+    "val_unseen": 29,
+    "test_unseen": 73
+   },
+   "http_version": {
+    "fit_vocab": 2,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   "http_user_agent": {
+    "fit_vocab": 27,
+    "val_unseen": 8,
+    "test_unseen": 14
+   },
+   "http_orig_mime_types": {
+    "fit_vocab": 3,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   "http_resp_mime_types": {
+    "fit_vocab": 7,
+    "val_unseen": 9,
+    "test_unseen": 8
+   },
+   "weird_name": {
+    "fit_vocab": 10,
+    "val_unseen": 0,
+    "test_unseen": 1
+   },
+   "weird_addl": {
+    "fit_vocab": 2,
+    "val_unseen": 1,
+    "test_unseen": 0
+   },
+   "weird_notice": {
+    "fit_vocab": 2,
+    "val_unseen": 0,
+    "test_unseen": 0
+   }
+  },
+  "columns": [
+   {
+    "name": "src_port",
+    "kind": "numeric"
+   },
+   {
+    "name": "dst_port",
+    "kind": "numeric"
+   },
+   {
+    "name": "proto",
+    "kind": "categorical",
+    "n_fit_categories": 3,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   {
+    "name": "service",
+    "kind": "categorical",
+    "n_fit_categories": 8,
+    "val_unseen": 136,
+    "test_unseen": 0
+   },
+   {
+    "name": "duration",
+    "kind": "numeric"
+   },
+   {
+    "name": "src_bytes",
+    "kind": "numeric"
+   },
+   {
+    "name": "dst_bytes",
+    "kind": "numeric"
+   },
+   {
+    "name": "conn_state",
+    "kind": "categorical",
+    "n_fit_categories": 13,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   {
+    "name": "missed_bytes",
+    "kind": "numeric"
+   },
+   {
+    "name": "src_pkts",
+    "kind": "numeric"
+   },
+   {
+    "name": "src_ip_bytes",
+    "kind": "numeric"
+   },
+   {
+    "name": "dst_pkts",
+    "kind": "numeric"
+   },
+   {
+    "name": "dst_ip_bytes",
+    "kind": "numeric"
+   },
+   {
+    "name": "dns_query",
+    "kind": "categorical",
+    "n_fit_categories": 517,
+    "val_unseen": 418,
+    "test_unseen": 1280
+   },
+   {
+    "name": "dns_qclass",
+    "kind": "numeric"
+   },
+   {
+    "name": "dns_qtype",
+    "kind": "numeric"
+   },
+   {
+    "name": "dns_rcode",
+    "kind": "numeric"
+   },
+   {
+    "name": "dns_AA",
+    "kind": "categorical",
+    "n_fit_categories": 3,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   {
+    "name": "dns_RD",
+    "kind": "categorical",
+    "n_fit_categories": 3,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   {
+    "name": "dns_RA",
+    "kind": "categorical",
+    "n_fit_categories": 3,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   {
+    "name": "dns_rejected",
+    "kind": "categorical",
+    "n_fit_categories": 3,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   {
+    "name": "ssl_version",
+    "kind": "categorical",
+    "n_fit_categories": 4,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   {
+    "name": "ssl_cipher",
+    "kind": "categorical",
+    "n_fit_categories": 5,
+    "val_unseen": 1,
+    "test_unseen": 0
+   },
+   {
+    "name": "ssl_resumed",
+    "kind": "categorical",
+    "n_fit_categories": 3,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   {
+    "name": "ssl_established",
+    "kind": "categorical",
+    "n_fit_categories": 3,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   {
+    "name": "ssl_subject",
+    "kind": "categorical",
+    "n_fit_categories": 2,
+    "val_unseen": 7,
+    "test_unseen": 2
+   },
+   {
+    "name": "ssl_issuer",
+    "kind": "categorical",
+    "n_fit_categories": 2,
+    "val_unseen": 7,
+    "test_unseen": 2
+   },
+   {
+    "name": "http_trans_depth",
+    "kind": "categorical",
+    "n_fit_categories": 11,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   {
+    "name": "http_method",
+    "kind": "categorical",
+    "n_fit_categories": 3,
+    "val_unseen": 0,
+    "test_unseen": 4
+   },
+   {
+    "name": "http_uri",
+    "kind": "categorical",
+    "n_fit_categories": 46,
+    "val_unseen": 29,
+    "test_unseen": 73
+   },
+   {
+    "name": "http_version",
+    "kind": "categorical",
+    "n_fit_categories": 2,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   {
+    "name": "http_request_body_len",
+    "kind": "numeric"
+   },
+   {
+    "name": "http_response_body_len",
+    "kind": "numeric"
+   },
+   {
+    "name": "http_status_code",
+    "kind": "numeric"
+   },
+   {
+    "name": "http_user_agent",
+    "kind": "categorical",
+    "n_fit_categories": 27,
+    "val_unseen": 8,
+    "test_unseen": 14
+   },
+   {
+    "name": "http_orig_mime_types",
+    "kind": "categorical",
+    "n_fit_categories": 3,
+    "val_unseen": 0,
+    "test_unseen": 0
+   },
+   {
+    "name": "http_resp_mime_types",
+    "kind": "categorical",
+    "n_fit_categories": 7,
+    "val_unseen": 9,
+    "test_unseen": 8
+   },
+   {
+    "name": "weird_name",
+    "kind": "categorical",
+    "n_fit_categories": 10,
+    "val_unseen": 0,
+    "test_unseen": 1
+   },
+   {
+    "name": "weird_addl",
+    "kind": "categorical",
+    "n_fit_categories": 2,
+    "val_unseen": 1,
+    "test_unseen": 0
+   },
+   {
+    "name": "weird_notice",
+    "kind": "categorical",
+    "n_fit_categories": 2,
+    "val_unseen": 0,
+    "test_unseen": 0
+   }
+  ],
+  "seed": 42
+ }
+}

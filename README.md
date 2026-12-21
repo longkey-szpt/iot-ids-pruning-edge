@@ -1,0 +1,146 @@
+# Channel Pruning for Lightweight IoT Intrusion Detection: A Controlled Evaluation with SHAP Attribution and On-Device Validation
+
+[中文版](README_zh.md)
+
+This repository contains the code, results and deployment artefacts needed to reproduce **every experiment and every reported number** in the paper above. It covers three blocks:
+
+1. **Study I — public benchmarks** (Edge-IIoTset, TON-IoT): leakage-controlled splits, nine training configurations across five seeds, tree-ensemble baselines, paired seed tests and McNemar tests, an attribution-stability audit, and a feature-order control.
+2. **Study II — self-built testbed**: a 32-feature, 1 s-window pipeline on a Raspberry Pi 5, a fair ten-model device comparison, a frozen pruned-CNN deployment artefact, ten prospective online traces, and a device-side KernelSHAP attribution study.
+3. **Figures and tables**: every table and figure in the paper is regenerated from the committed result files by `analysis/make_tables.py` and `analysis/make_figs.py`.
+
+The paper manuscript itself is **not** included in this repository.
+
+## Relation to the earlier method paper
+
+This is the controlled-evaluation and on-device-validation study. An earlier companion study — *"A Channel-Pruned Lightweight CNN with SHAP Attribution Auditing for IoT Network Intrusion Detection"* — used a different protocol (batch 256, 10 fine-tuning epochs, three seeds, six macro classes, workstation-CPU latency proxies, no board deployment). The numbers in this repository belong to the present paper only (batch 4096, 60 fine-tuning epochs, five seeds, 38-class type decomposition, McNemar tests, Raspberry Pi 5 measurements, KernelSHAP). Do not mix numbers across the two studies.
+
+## Repository layout
+
+```
+.
+├── analysis/                  # reproduction scripts (run from inside this directory)
+│   ├── prep_public.py         # raw CSV/ARFF -> edge_v8.npz / ton_v8.npz / ton_rs_v8.npz
+│   ├── train_public.py        # Study I: nine configurations x five seeds
+│   ├── train_edge15.py        # 15-attack-type breakdown (Supplementary Table S1)
+│   ├── merge_edge.py          # merge seed/variant result shards
+│   ├── analyze_v8.py          # aggregate -> summary.json
+│   ├── shap_consistency.py    # Expected Gradients attribution audit (uses ../code)
+│   ├── shap_digest.py         # compact digest of shap_consistency.json
+│   ├── pi_models_train.py     # Study II: ten device-side models -> pi_bundle/
+│   ├── pi_bench_run.py        # per-window device benchmark
+│   ├── pi_frozen_bench.py     # frozen-artefact repeated timing
+│   ├── check_mcnemar_pi.py    # device-side paired McNemar tests
+│   ├── extra_traces.py        # prospective online trace generation
+│   ├── online_agg.py          # aggregate online traces -> online_summary.json
+│   ├── online_cohort8.py      # eight-trace cohort aggregation
+│   ├── make_tables.py         # all paper tables (en/zh + supplementary) from results/
+│   ├── make_figs.py           # all paper figures from results/
+│   ├── make_supp.py           # supplementary narrative tables
+│   ├── results/               # all result JSON/NPZ (the evidence for every number)
+│   ├── pi_bundle/             # exported device inference bundle (weights + scaler)
+│   ├── online_traces/         # 10 traces + normal-only run (raw logs + reports)
+│   ├── shap/                  # per-checkpoint, per-background attribution values
+│   ├── models/                # Study I seed-42 checkpoints (attribution inputs)
+│   └── data/                  # prep_report.json; prebuilt npz downloaded here
+├── code/                      # shared model definition and pruning routine
+│   ├── model.py               # LightCNN1D
+│   └── prune.py               # L1 channel pruning
+├── testbed_b/                 # testbed feature schema, configs and collection scripts
+│   ├── data/features/         # testbed_b.npz, folds, frozen weights, SHAP bundle
+│   ├── scripts/               # capture, feature extraction, online inference, SHAP
+│   ├── feature_schema.json    # the 32-feature schema
+│   └── config.json
+├── paper_v8/                  # EMPTY output directories for regenerated tables/figures
+│   ├── figs/                  # fig6_testbed.png (static photo figure) is included
+│   ├── tables_en/  tables_zh/  supplementary/
+├── docs/                      # (see below) results map and reproduction notes
+├── ZENODO.md                  # what to download and where to put it
+└── LICENSE, CITATION.cff, requirements.txt, .gitignore
+```
+
+## Data: what is committed and what is not
+
+The following large files exceed GitHub's 100 MB per-file limit and are **not** committed. They are either rebuilt from the original datasets or downloaded from the project's Zenodo archive (see `ZENODO.md`):
+
+| File | Size | Role | How to obtain |
+|---|---|---|---|
+| `cleaned-Edge-IIoTset.arff` | ~388 MB | original benchmark (raw) | publisher; see `ZENODO.md` |
+| `train_test_network.csv` | ~28 MB | original TON-IoT (raw) | publisher; see `ZENODO.md` |
+| `analysis/data/edge_v8.npz` | ~379 MB | preprocessed Edge-IIoTset | rebuild via `prep_public.py`, or Zenodo |
+| `analysis/data/ton_v8.npz` | ~32 MB | preprocessed TON-IoT | rebuild or Zenodo |
+| `analysis/data/ton_rs_v8.npz` | ~32 MB | row-stratified sensitivity split | rebuild or Zenodo |
+
+All **result files** (`analysis/results/*.json`, `*.npz`), the device bundle, online traces and attribution values **are** committed. From these, every number in the paper can be regenerated without re-running training (see "Regenerating tables and figures" below).
+
+## Requirements
+
+- Python 3.10–3.13
+- PyTorch 2.4+ (CUDA optional but strongly recommended for training), NumPy, scikit-learn, pandas, scipy, matplotlib, shap, joblib, xgboost
+- `pip install -r requirements.txt`
+
+## Reproduction
+
+All commands are run **from inside `analysis/`** so the relative paths resolve as in the original experiments.
+
+### Level 1 — regenerate every table and figure from committed results (fast, CPU only)
+
+```bash
+cd analysis
+python make_tables.py     # -> ../paper_v8/{tables_en,tables_zh,supplementary}/*.tex
+python make_figs.py       # -> ../paper_v8/figs/*.png
+```
+
+This rebuilds all 18 tables and 7 generated figures directly from `analysis/results/*.json` and reproduces every number reported in the paper. `fig6_testbed.png` is a static photo figure and is included as-is.
+
+### Level 2 — verify the statistical tests
+
+```bash
+cd analysis
+python check_mcnemar_pi.py    # device-side paired McNemar, from exported predictions
+python online_cohort8.py      # eight-trace pooled vs per-trace mean
+python shap_digest.py         # attribution audit summary
+```
+
+### Level 3 — rebuild results from raw data (full training; GPU recommended)
+
+This requires the large data files (see `ZENODO.md`) placed in `../data/` (raw) and `data/` (preprocessed).
+
+```bash
+cd analysis
+python prep_public.py                       # raw -> data/{edge,ton,ton_rs}_v8.npz
+python train_public.py --dataset edge       # and: ton, ton_rs
+python train_edge15.py                      # 15-type breakdown
+python merge_edge.py                        # merge seed shards
+python analyze_v8.py                        # -> results/summary.json
+python shap_consistency.py                  # -> results/shap_consistency.json
+python pi_models_train.py                   # -> pi_bundle/ and pi_models.json
+python pi_bench_run.py && python pi_frozen_bench.py
+python check_mcnemar_pi.py
+python online_agg.py && python online_cohort8.py
+python make_tables.py && python make_figs.py
+```
+
+Note: the online capture scripts under `../testbed_b/scripts/` target the original Raspberry Pi host (`/home/lk/testbed_b`) and are provided as reference for the data-collection procedure; the resulting traces are already committed under `analysis/online_traces/`.
+
+## Results map (paper number → file)
+
+| Paper item | Source file |
+|---|---|
+| Table 3–4 (baselines, Study I) | `analysis/results/public_edge.json`, `public_ton.json`, `public_ton_rs.json` |
+| Table 5–6 (configs, seeds, paired tests) | `analysis/results/summary.json`, `edge_type15.json` |
+| Table 7 (attribution audit) | `analysis/results/shap_consistency.json` |
+| Table 9 (device model comparison) | `analysis/results/pi_models.json`, `pi_bench.json`, `pi_frozen_bench.json` |
+| Table 10 (online results) | `analysis/results/online_summary.json`, `online_cohort8.json` |
+| Supplementary S3/S7/S9 (McNemar) | `analysis/results/pi_mcnemar_device.json`, `summary.json`, `results/pi_preds/` |
+| Supplementary S5 (attribution contrasts) | `analysis/results/shap_consistency.json`, `shap_top_features.json` |
+| Figures 1–8 | `analysis/make_figs.py` + the result files above |
+
+## Known limits
+
+- The device comparison measures peak RSS of the full software stack, not the model tensor alone; this is stated in the paper.
+- `trained` checkpoints in `analysis/models/` are the seed-42 Study I models used as attribution inputs; the frozen deployment artefact is `analysis/pi_bundle/cnn_deployed.npz`.
+- Results are not pooled across the public benchmarks and the self-built testbed, as stated in the paper.
+
+## License and citation
+
+Code: MIT (see `LICENSE`). Data: see `ZENODO.md` for the source datasets' terms. If you use this code, cite the paper via `CITATION.cff`.

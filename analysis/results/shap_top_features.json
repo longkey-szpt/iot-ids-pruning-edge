@@ -1,0 +1,32 @@
+{
+ "rank_names": [
+  "dns.qry.qu",
+  "tcp.len",
+  "http.request.version",
+  "http.request.method",
+  "http.referer",
+  "mqtt.topic",
+  "mqtt.conack.flags",
+  "tcp.flags.ack"
+ ],
+ "F": [
+  30.5522,
+  6.5822,
+  5.4761,
+  5.2608,
+  4.1889,
+  3.5254,
+  4.8435,
+  2.48
+ ],
+ "C1": [
+  37.5138,
+  14.3176,
+  11.0021,
+  8.4982,
+  7.7978,
+  6.1475,
+  3.4233,
+  3.7614
+ ]
+}

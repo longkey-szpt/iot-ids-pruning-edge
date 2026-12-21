@@ -1,0 +1,4061 @@
+{
+ "sample": {
+  "n": 572,
+  "per_class": {
+   "DDoS": 100,
+   "Information_Gathering": 100,
+   "Injection": 100,
+   "MITM": 72,
+   "Malware": 100,
+   "Normal": 100
+  },
+  "selection": "100 per majority class + all 72 MITM, stratified from test (seed 20261219)"
+ },
+ "background": {
+  "n": 120,
+  "draws": 2,
+  "source": "fit split stratified 20/class"
+ },
+ "explainer": "shap.GradientExplainer (Expected Gradients / GradientSHAP), nsamples=50",
+ "models": {
+  "A": {
+   "desc": "full, balanced CE (parent)",
+   "eval_acc": 0.8497,
+   "eval_macro_f1": 0.8526,
+   "stability_across_backgrounds": {
+    "global_spearman": 0.9881,
+    "top5_overlap": 5,
+    "sample_cosine_mean": 0.9296
+   },
+   "global_top10": [
+    {
+     "rank": 1,
+     "feature": "dns.qry.qu",
+     "mean_abs_phi": 190.807
+    },
+    {
+     "rank": 2,
+     "feature": "tcp.len",
+     "mean_abs_phi": 29.816
+    },
+    {
+     "rank": 3,
+     "feature": "http.request.version",
+     "mean_abs_phi": 15.931
+    },
+    {
+     "rank": 4,
+     "feature": "http.request.method",
+     "mean_abs_phi": 8.925
+    },
+    {
+     "rank": 5,
+     "feature": "http.referer",
+     "mean_abs_phi": 8.511
+    },
+    {
+     "rank": 6,
+     "feature": "dns.qry.name.len",
+     "mean_abs_phi": 7.467
+    },
+    {
+     "rank": 7,
+     "feature": "udp.time_delta",
+     "mean_abs_phi": 6.034
+    },
+    {
+     "rank": 8,
+     "feature": "mqtt.topic",
+     "mean_abs_phi": 4.552
+    },
+    {
+     "rank": 9,
+     "feature": "tcp.flags.ack",
+     "mean_abs_phi": 4.459
+    },
+    {
+     "rank": 10,
+     "feature": "tcp.flags",
+     "mean_abs_phi": 4.14
+    }
+   ],
+   "per_true_class_top5": {
+    "DDoS": [
+     "dns.qry.qu",
+     "tcp.len",
+     "http.request.version",
+     "tcp.ack_raw",
+     "udp.stream"
+    ],
+    "Information_Gathering": [
+     "dns.qry.qu",
+     "http.referer",
+     "tcp.len",
+     "http.request.version",
+     "http.request.method"
+    ],
+    "Injection": [
+     "dns.qry.qu",
+     "http.request.method",
+     "http.request.version",
+     "tcp.len",
+     "dns.qry.name.len"
+    ],
+    "MITM": [
+     "dns.qry.qu",
+     "tcp.len",
+     "http.request.version",
+     "dns.qry.name.len",
+     "tcp.flags.ack"
+    ],
+    "Malware": [
+     "dns.qry.qu",
+     "http.request.method",
+     "tcp.len",
+     "http.request.version",
+     "dns.qry.name.len"
+    ],
+    "Normal": [
+     "dns.qry.qu",
+     "tcp.len",
+     "mqtt.topic",
+     "mqtt.protoname",
+     "mqtt.conack.flags"
+    ]
+   },
+   "per_output_unit_top5": {
+    "DDoS": [
+     "arp.opcode"
+    ],
+    "Information_Gathering": [
+     "arp.opcode"
+    ],
+    "Injection": [
+     "arp.opcode"
+    ],
+    "MITM": [
+     "arp.opcode"
+    ],
+    "Malware": [
+     "arp.opcode"
+    ],
+    "Normal": [
+     "arp.opcode"
+    ]
+   },
+   "fidelity": {
+    "1": {
+     "comprehensiveness": 0.0178,
+     "sufficiency_drop": 0.6022,
+     "random_comprehensiveness": 0.0074,
+     "random_sufficiency_drop": 0.6969
+    },
+    "2": {
+     "comprehensiveness": 0.3026,
+     "sufficiency_drop": 0.4231,
+     "random_comprehensiveness": 0.0207,
+     "random_sufficiency_drop": 0.6917
+    },
+    "5": {
+     "comprehensiveness": 0.5545,
+     "sufficiency_drop": 0.2699,
+     "random_comprehensiveness": 0.0714,
+     "random_sufficiency_drop": 0.6532
+    },
+    "10": {
+     "comprehensiveness": 0.6551,
+     "sufficiency_drop": 0.1306,
+     "random_comprehensiveness": 0.1458,
+     "random_sufficiency_drop": 0.5878
+    },
+    "15": {
+     "comprehensiveness": 0.6919,
+     "sufficiency_drop": 0.0484,
+     "random_comprehensiveness": 0.2363,
+     "random_sufficiency_drop": 0.5233
+    },
+    "20": {
+     "comprehensiveness": 0.6982,
+     "sufficiency_drop": 0.0151,
+     "random_comprehensiveness": 0.3326,
+     "random_sufficiency_drop": 0.4366
+    }
+   }
+  },
+  "F": {
+   "desc": "full, plain CE",
+   "eval_acc": 0.8444,
+   "eval_macro_f1": 0.847,
+   "stability_across_backgrounds": {
+    "global_spearman": 0.9903,
+    "top5_overlap": 5,
+    "sample_cosine_mean": 0.8592
+   },
+   "global_top10": [
+    {
+     "rank": 1,
+     "feature": "dns.qry.qu",
+     "mean_abs_phi": 30.552
+    },
+    {
+     "rank": 2,
+     "feature": "tcp.len",
+     "mean_abs_phi": 6.582
+    },
+    {
+     "rank": 3,
+     "feature": "http.request.version",
+     "mean_abs_phi": 5.476
+    },
+    {
+     "rank": 4,
+     "feature": "http.request.method",
+     "mean_abs_phi": 5.261
+    },
+    {
+     "rank": 5,
+     "feature": "mqtt.conack.flags",
+     "mean_abs_phi": 4.843
+    },
+    {
+     "rank": 6,
+     "feature": "http.referer",
+     "mean_abs_phi": 4.189
+    },
+    {
+     "rank": 7,
+     "feature": "dns.qry.name.len",
+     "mean_abs_phi": 3.979
+    },
+    {
+     "rank": 8,
+     "feature": "mqtt.topic",
+     "mean_abs_phi": 3.525
+    },
+    {
+     "rank": 9,
+     "feature": "tcp.flags.ack",
+     "mean_abs_phi": 2.48
+    },
+    {
+     "rank": 10,
+     "feature": "mqtt.protoname",
+     "mean_abs_phi": 2.426
+    }
+   ],
+   "per_true_class_top5": {
+    "DDoS": [
+     "http.request.version",
+     "mqtt.conack.flags",
+     "tcp.flags.ack",
+     "dns.qry.qu",
+     "mqtt.topic"
+    ],
+    "Information_Gathering": [
+     "dns.qry.qu",
+     "http.referer",
+     "tcp.len",
+     "http.request.version",
+     "http.request.method"
+    ],
+    "Injection": [
+     "dns.qry.qu",
+     "http.request.method",
+     "http.request.version",
+     "tcp.len",
+     "http.referer"
+    ],
+    "MITM": [
+     "dns.qry.qu",
+     "tcp.len",
+     "http.request.version",
+     "dns.qry.name.len",
+     "udp.time_delta"
+    ],
+    "Malware": [
+     "dns.qry.qu",
+     "http.request.method",
+     "http.request.version",
+     "tcp.len",
+     "http.referer"
+    ],
+    "Normal": [
+     "dns.qry.qu",
+     "mqtt.conack.flags",
+     "mqtt.topic",
+     "dns.qry.name.len",
+     "mqtt.protoname"
+    ]
+   },
+   "per_output_unit_top5": {
+    "DDoS": [
+     "arp.opcode"
+    ],
+    "Information_Gathering": [
+     "arp.opcode"
+    ],
+    "Injection": [
+     "arp.opcode"
+    ],
+    "MITM": [
+     "arp.opcode"
+    ],
+    "Malware": [
+     "arp.opcode"
+    ],
+    "Normal": [
+     "arp.opcode"
+    ]
+   },
+   "fidelity": {
+    "1": {
+     "comprehensiveness": 0.1602,
+     "sufficiency_drop": 0.5876,
+     "random_comprehensiveness": 0.0147,
+     "random_sufficiency_drop": 0.7168
+    },
+    "2": {
+     "comprehensiveness": 0.3501,
+     "sufficiency_drop": 0.5438,
+     "random_comprehensiveness": 0.0357,
+     "random_sufficiency_drop": 0.7099
+    },
+    "5": {
+     "comprehensiveness": 0.5739,
+     "sufficiency_drop": 0.5142,
+     "random_comprehensiveness": 0.1252,
+     "random_sufficiency_drop": 0.6862
+    },
+    "10": {
+     "comprehensiveness": 0.6974,
+     "sufficiency_drop": 0.2642,
+     "random_comprehensiveness": 0.2422,
+     "random_sufficiency_drop": 0.6579
+    },
+    "15": {
+     "comprehensiveness": 0.7083,
+     "sufficiency_drop": 0.0562,
+     "random_comprehensiveness": 0.346,
+     "random_sufficiency_drop": 0.6177
+    },
+    "20": {
+     "comprehensiveness": 0.7167,
+     "sufficiency_drop": -0.0017,
+     "random_comprehensiveness": 0.444,
+     "random_sufficiency_drop": 0.5612
+    }
+   }
+  },
+  "C1": {
+   "desc": "L1-pruned r0.5 of A + FT plain CE",
+   "eval_acc": 0.8462,
+   "eval_macro_f1": 0.8486,
+   "stability_across_backgrounds": {
+    "global_spearman": 0.989,
+    "top5_overlap": 5,
+    "sample_cosine_mean": 0.9012
+   },
+   "global_top10": [
+    {
+     "rank": 1,
+     "feature": "dns.qry.qu",
+     "mean_abs_phi": 37.514
+    },
+    {
+     "rank": 2,
+     "feature": "tcp.len",
+     "mean_abs_phi": 14.318
+    },
+    {
+     "rank": 3,
+     "feature": "http.request.version",
+     "mean_abs_phi": 11.002
+    },
+    {
+     "rank": 4,
+     "feature": "http.request.method",
+     "mean_abs_phi": 8.498
+    },
+    {
+     "rank": 5,
+     "feature": "http.referer",
+     "mean_abs_phi": 7.798
+    },
+    {
+     "rank": 6,
+     "feature": "mqtt.topic",
+     "mean_abs_phi": 6.147
+    },
+    {
+     "rank": 7,
+     "feature": "tcp.flags",
+     "mean_abs_phi": 4.119
+    },
+    {
+     "rank": 8,
+     "feature": "tcp.flags.ack",
+     "mean_abs_phi": 3.761
+    },
+    {
+     "rank": 9,
+     "feature": "udp.time_delta",
+     "mean_abs_phi": 3.57
+    },
+    {
+     "rank": 10,
+     "feature": "mqtt.conack.flags",
+     "mean_abs_phi": 3.423
+    }
+   ],
+   "per_true_class_top5": {
+    "DDoS": [
+     "dns.qry.qu",
+     "http.request.version",
+     "tcp.len",
+     "tcp.flags.ack",
+     "icmp.seq_le"
+    ],
+    "Information_Gathering": [
+     "http.referer",
+     "dns.qry.qu",
+     "tcp.len",
+     "tcp.flags",
+     "http.request.method"
+    ],
+    "Injection": [
+     "dns.qry.qu",
+     "http.request.method",
+     "http.request.version",
+     "tcp.len",
+     "http.referer"
+    ],
+    "MITM": [
+     "dns.qry.qu",
+     "tcp.len",
+     "http.request.version",
+     "http.request.method",
+     "udp.time_delta"
+    ],
+    "Malware": [
+     "dns.qry.qu",
+     "http.request.method",
+     "tcp.len",
+     "http.request.version",
+     "http.referer"
+    ],
+    "Normal": [
+     "mqtt.topic",
+     "mqtt.protoname",
+     "tcp.len",
+     "mqtt.conack.flags",
+     "http.request.version"
+    ]
+   },
+   "per_output_unit_top5": {
+    "DDoS": [
+     "arp.opcode"
+    ],
+    "Information_Gathering": [
+     "arp.opcode"
+    ],
+    "Injection": [
+     "arp.opcode"
+    ],
+    "MITM": [
+     "arp.opcode"
+    ],
+    "Malware": [
+     "arp.opcode"
+    ],
+    "Normal": [
+     "arp.opcode"
+    ]
+   },
+   "fidelity": {
+    "1": {
+     "comprehensiveness": 0.1648,
+     "sufficiency_drop": 0.5647,
+     "random_comprehensiveness": 0.0102,
+     "random_sufficiency_drop": 0.7146
+    },
+    "2": {
+     "comprehensiveness": 0.3726,
+     "sufficiency_drop": 0.528,
+     "random_comprehensiveness": 0.0228,
+     "random_sufficiency_drop": 0.7112
+    },
+    "5": {
+     "comprehensiveness": 0.5302,
+     "sufficiency_drop": 0.3375,
+     "random_comprehensiveness": 0.0727,
+     "random_sufficiency_drop": 0.6933
+    },
+    "10": {
+     "comprehensiveness": 0.6756,
+     "sufficiency_drop": 0.2133,
+     "random_comprehensiveness": 0.1686,
+     "random_sufficiency_drop": 0.6497
+    },
+    "15": {
+     "comprehensiveness": 0.7067,
+     "sufficiency_drop": 0.0945,
+     "random_comprehensiveness": 0.2638,
+     "random_sufficiency_drop": 0.5979
+    },
+    "20": {
+     "comprehensiveness": 0.7152,
+     "sufficiency_drop": 0.026,
+     "random_comprehensiveness": 0.3839,
+     "random_sufficiency_drop": 0.5105
+    }
+   }
+  },
+  "C2": {
+   "desc": "L1-pruned r0.5 of A + FT balanced CE",
+   "eval_acc": 0.8479,
+   "eval_macro_f1": 0.8514,
+   "stability_across_backgrounds": {
+    "global_spearman": 0.9872,
+    "top5_overlap": 5,
+    "sample_cosine_mean": 0.8885
+   },
+   "global_top10": [
+    {
+     "rank": 1,
+     "feature": "dns.qry.qu",
+     "mean_abs_phi": 44.937
+    },
+    {
+     "rank": 2,
+     "feature": "tcp.len",
+     "mean_abs_phi": 13.758
+    },
+    {
+     "rank": 3,
+     "feature": "http.request.version",
+     "mean_abs_phi": 11.409
+    },
+    {
+     "rank": 4,
+     "feature": "http.request.method",
+     "mean_abs_phi": 8.513
+    },
+    {
+     "rank": 5,
+     "feature": "http.referer",
+     "mean_abs_phi": 7.682
+    },
+    {
+     "rank": 6,
+     "feature": "mqtt.topic",
+     "mean_abs_phi": 6.24
+    },
+    {
+     "rank": 7,
+     "feature": "mqtt.protoname",
+     "mean_abs_phi": 3.418
+    },
+    {
+     "rank": 8,
+     "feature": "tcp.flags.ack",
+     "mean_abs_phi": 3.386
+    },
+    {
+     "rank": 9,
+     "feature": "tcp.flags",
+     "mean_abs_phi": 3.321
+    },
+    {
+     "rank": 10,
+     "feature": "mqtt.conack.flags",
+     "mean_abs_phi": 3.065
+    }
+   ],
+   "per_true_class_top5": {
+    "DDoS": [
+     "dns.qry.qu",
+     "http.request.version",
+     "tcp.len",
+     "tcp.ack_raw",
+     "http.referer"
+    ],
+    "Information_Gathering": [
+     "dns.qry.qu",
+     "http.referer",
+     "tcp.len",
+     "http.request.method",
+     "tcp.flags"
+    ],
+    "Injection": [
+     "dns.qry.qu",
+     "http.request.method",
+     "http.request.version",
+     "tcp.len",
+     "http.referer"
+    ],
+    "MITM": [
+     "dns.qry.qu",
+     "tcp.len",
+     "http.request.version",
+     "http.request.method",
+     "udp.time_delta"
+    ],
+    "Malware": [
+     "dns.qry.qu",
+     "http.request.method",
+     "http.request.version",
+     "tcp.len",
+     "mqtt.topic"
+    ],
+    "Normal": [
+     "mqtt.topic",
+     "dns.qry.qu",
+     "mqtt.protoname",
+     "tcp.len",
+     "mqtt.conack.flags"
+    ]
+   },
+   "per_output_unit_top5": {
+    "DDoS": [
+     "arp.opcode"
+    ],
+    "Information_Gathering": [
+     "arp.opcode"
+    ],
+    "Injection": [
+     "arp.opcode"
+    ],
+    "MITM": [
+     "arp.opcode"
+    ],
+    "Malware": [
+     "arp.opcode"
+    ],
+    "Normal": [
+     "arp.opcode"
+    ]
+   },
+   "fidelity": {
+    "1": {
+     "comprehensiveness": 0.1554,
+     "sufficiency_drop": 0.5272,
+     "random_comprehensiveness": 0.0124,
+     "random_sufficiency_drop": 0.6958
+    },
+    "2": {
+     "comprehensiveness": 0.3556,
+     "sufficiency_drop": 0.4571,
+     "random_comprehensiveness": 0.0234,
+     "random_sufficiency_drop": 0.6921
+    },
+    "5": {
+     "comprehensiveness": 0.493,
+     "sufficiency_drop": 0.3891,
+     "random_comprehensiveness": 0.0627,
+     "random_sufficiency_drop": 0.6704
+    },
+    "10": {
+     "comprehensiveness": 0.6328,
+     "sufficiency_drop": 0.1888,
+     "random_comprehensiveness": 0.145,
+     "random_sufficiency_drop": 0.6216
+    },
+    "15": {
+     "comprehensiveness": 0.6845,
+     "sufficiency_drop": 0.077,
+     "random_comprehensiveness": 0.2419,
+     "random_sufficiency_drop": 0.5611
+    },
+    "20": {
+     "comprehensiveness": 0.6954,
+     "sufficiency_drop": 0.0133,
+     "random_comprehensiveness": 0.3576,
+     "random_sufficiency_drop": 0.4534
+    }
+   }
+  },
+  "B1": {
+   "desc": "full (A) + FT plain CE (unpruned FT control)",
+   "eval_acc": 0.8462,
+   "eval_macro_f1": 0.8487,
+   "stability_across_backgrounds": {
+    "global_spearman": 0.9882,
+    "top5_overlap": 5,
+    "sample_cosine_mean": 0.9283
+   },
+   "global_top10": [
+    {
+     "rank": 1,
+     "feature": "dns.qry.qu",
+     "mean_abs_phi": 185.401
+    },
+    {
+     "rank": 2,
+     "feature": "tcp.len",
+     "mean_abs_phi": 28.107
+    },
+    {
+     "rank": 3,
+     "feature": "http.request.version",
+     "mean_abs_phi": 18.516
+    },
+    {
+     "rank": 4,
+     "feature": "http.referer",
+     "mean_abs_phi": 11.991
+    },
+    {
+     "rank": 5,
+     "feature": "http.request.method",
+     "mean_abs_phi": 11.775
+    },
+    {
+     "rank": 6,
+     "feature": "udp.time_delta",
+     "mean_abs_phi": 8.187
+    },
+    {
+     "rank": 7,
+     "feature": "dns.qry.name.len",
+     "mean_abs_phi": 7.264
+    },
+    {
+     "rank": 8,
+     "feature": "mqtt.topic",
+     "mean_abs_phi": 6.737
+    },
+    {
+     "rank": 9,
+     "feature": "mqtt.conack.flags",
+     "mean_abs_phi": 5.424
+    },
+    {
+     "rank": 10,
+     "feature": "tcp.flags.ack",
+     "mean_abs_phi": 5.149
+    }
+   ],
+   "per_true_class_top5": {
+    "DDoS": [
+     "dns.qry.qu",
+     "http.request.version",
+     "tcp.len",
+     "tcp.ack_raw",
+     "icmp.seq_le"
+    ],
+    "Information_Gathering": [
+     "dns.qry.qu",
+     "http.referer",
+     "tcp.len",
+     "http.request.version",
+     "http.request.method"
+    ],
+    "Injection": [
+     "dns.qry.qu",
+     "http.request.method",
+     "tcp.len",
+     "http.request.version",
+     "dns.qry.name.len"
+    ],
+    "MITM": [
+     "dns.qry.qu",
+     "tcp.len",
+     "http.request.version",
+     "tcp.flags.ack",
+     "dns.qry.name.len"
+    ],
+    "Malware": [
+     "dns.qry.qu",
+     "tcp.len",
+     "http.request.method",
+     "http.request.version",
+     "http.referer"
+    ],
+    "Normal": [
+     "dns.qry.qu",
+     "mqtt.topic",
+     "mqtt.conack.flags",
+     "mqtt.protoname",
+     "http.request.version"
+    ]
+   },
+   "per_output_unit_top5": {
+    "DDoS": [
+     "arp.opcode"
+    ],
+    "Information_Gathering": [
+     "arp.opcode"
+    ],
+    "Injection": [
+     "arp.opcode"
+    ],
+    "MITM": [
+     "arp.opcode"
+    ],
+    "Malware": [
+     "arp.opcode"
+    ],
+    "Normal": [
+     "arp.opcode"
+    ]
+   },
+   "fidelity": {
+    "1": {
+     "comprehensiveness": 0.0284,
+     "sufficiency_drop": 0.6053,
+     "random_comprehensiveness": 0.0079,
+     "random_sufficiency_drop": 0.7137
+    },
+    "2": {
+     "comprehensiveness": 0.2897,
+     "sufficiency_drop": 0.5058,
+     "random_comprehensiveness": 0.0173,
+     "random_sufficiency_drop": 0.7084
+    },
+    "5": {
+     "comprehensiveness": 0.5634,
+     "sufficiency_drop": 0.3106,
+     "random_comprehensiveness": 0.0644,
+     "random_sufficiency_drop": 0.6779
+    },
+    "10": {
+     "comprehensiveness": 0.6844,
+     "sufficiency_drop": 0.1453,
+     "random_comprehensiveness": 0.1515,
+     "random_sufficiency_drop": 0.6103
+    },
+    "15": {
+     "comprehensiveness": 0.706,
+     "sufficiency_drop": 0.077,
+     "random_comprehensiveness": 0.2584,
+     "random_sufficiency_drop": 0.5451
+    },
+    "20": {
+     "comprehensiveness": 0.7119,
+     "sufficiency_drop": 0.0154,
+     "random_comprehensiveness": 0.3503,
+     "random_sufficiency_drop": 0.4447
+    }
+   }
+  },
+  "B2": {
+   "desc": "full (A) + FT balanced CE (unpruned FT control)",
+   "eval_acc": 0.8497,
+   "eval_macro_f1": 0.8531,
+   "stability_across_backgrounds": {
+    "global_spearman": 0.9893,
+    "top5_overlap": 5,
+    "sample_cosine_mean": 0.9309
+   },
+   "global_top10": [
+    {
+     "rank": 1,
+     "feature": "dns.qry.qu",
+     "mean_abs_phi": 193.432
+    },
+    {
+     "rank": 2,
+     "feature": "tcp.len",
+     "mean_abs_phi": 29.686
+    },
+    {
+     "rank": 3,
+     "feature": "http.request.version",
+     "mean_abs_phi": 19.653
+    },
+    {
+     "rank": 4,
+     "feature": "http.referer",
+     "mean_abs_phi": 12.878
+    },
+    {
+     "rank": 5,
+     "feature": "http.request.method",
+     "mean_abs_phi": 11.875
+    },
+    {
+     "rank": 6,
+     "feature": "udp.time_delta",
+     "mean_abs_phi": 7.961
+    },
+    {
+     "rank": 7,
+     "feature": "dns.qry.name.len",
+     "mean_abs_phi": 7.504
+    },
+    {
+     "rank": 8,
+     "feature": "mqtt.topic",
+     "mean_abs_phi": 6.545
+    },
+    {
+     "rank": 9,
+     "feature": "tcp.flags.ack",
+     "mean_abs_phi": 5.466
+    },
+    {
+     "rank": 10,
+     "feature": "mqtt.conack.flags",
+     "mean_abs_phi": 5.245
+    }
+   ],
+   "per_true_class_top5": {
+    "DDoS": [
+     "dns.qry.qu",
+     "tcp.len",
+     "http.request.version",
+     "tcp.ack_raw",
+     "udp.stream"
+    ],
+    "Information_Gathering": [
+     "dns.qry.qu",
+     "http.referer",
+     "tcp.len",
+     "http.request.version",
+     "http.request.method"
+    ],
+    "Injection": [
+     "dns.qry.qu",
+     "http.request.method",
+     "tcp.len",
+     "http.request.version",
+     "dns.qry.name.len"
+    ],
+    "MITM": [
+     "dns.qry.qu",
+     "tcp.len",
+     "http.request.version",
+     "tcp.flags.ack",
+     "dns.qry.name.len"
+    ],
+    "Malware": [
+     "dns.qry.qu",
+     "tcp.len",
+     "http.request.version",
+     "http.request.method",
+     "http.referer"
+    ],
+    "Normal": [
+     "dns.qry.qu",
+     "mqtt.topic",
+     "mqtt.protoname",
+     "mqtt.conack.flags",
+     "tcp.len"
+    ]
+   },
+   "per_output_unit_top5": {
+    "DDoS": [
+     "arp.opcode"
+    ],
+    "Information_Gathering": [
+     "arp.opcode"
+    ],
+    "Injection": [
+     "arp.opcode"
+    ],
+    "MITM": [
+     "arp.opcode"
+    ],
+    "Malware": [
+     "arp.opcode"
+    ],
+    "Normal": [
+     "arp.opcode"
+    ]
+   },
+   "fidelity": {
+    "1": {
+     "comprehensiveness": 0.0229,
+     "sufficiency_drop": 0.5926,
+     "random_comprehensiveness": 0.0052,
+     "random_sufficiency_drop": 0.6958
+    },
+    "2": {
+     "comprehensiveness": 0.2876,
+     "sufficiency_drop": 0.4164,
+     "random_comprehensiveness": 0.0101,
+     "random_sufficiency_drop": 0.6905
+    },
+    "5": {
+     "comprehensiveness": 0.5189,
+     "sufficiency_drop": 0.2662,
+     "random_comprehensiveness": 0.0477,
+     "random_sufficiency_drop": 0.6546
+    },
+    "10": {
+     "comprehensiveness": 0.6525,
+     "sufficiency_drop": 0.0989,
+     "random_comprehensiveness": 0.1126,
+     "random_sufficiency_drop": 0.5886
+    },
+    "15": {
+     "comprehensiveness": 0.6886,
+     "sufficiency_drop": 0.0271,
+     "random_comprehensiveness": 0.2126,
+     "random_sufficiency_drop": 0.5198
+    },
+    "20": {
+     "comprehensiveness": 0.6993,
+     "sufficiency_drop": 0.0084,
+     "random_comprehensiveness": 0.3083,
+     "random_sufficiency_drop": 0.4208
+    }
+   }
+  },
+  "R1": {
+   "desc": "random channel r0.5 of A + FT plain CE",
+   "eval_acc": 0.8462,
+   "eval_macro_f1": 0.8486,
+   "stability_across_backgrounds": {
+    "global_spearman": 0.992,
+    "top5_overlap": 5,
+    "sample_cosine_mean": 0.9039
+   },
+   "global_top10": [
+    {
+     "rank": 1,
+     "feature": "dns.qry.qu",
+     "mean_abs_phi": 72.154
+    },
+    {
+     "rank": 2,
+     "feature": "tcp.len",
+     "mean_abs_phi": 15.206
+    },
+    {
+     "rank": 3,
+     "feature": "http.referer",
+     "mean_abs_phi": 10.76
+    },
+    {
+     "rank": 4,
+     "feature": "http.request.version",
+     "mean_abs_phi": 10.435
+    },
+    {
+     "rank": 5,
+     "feature": "http.request.method",
+     "mean_abs_phi": 6.98
+    },
+    {
+     "rank": 6,
+     "feature": "mqtt.conack.flags",
+     "mean_abs_phi": 4.363
+    },
+    {
+     "rank": 7,
+     "feature": "mqtt.topic",
+     "mean_abs_phi": 4.006
+    },
+    {
+     "rank": 8,
+     "feature": "tcp.flags",
+     "mean_abs_phi": 3.32
+    },
+    {
+     "rank": 9,
+     "feature": "dns.qry.name.len",
+     "mean_abs_phi": 3.128
+    },
+    {
+     "rank": 10,
+     "feature": "udp.time_delta",
+     "mean_abs_phi": 3.016
+    }
+   ],
+   "per_true_class_top5": {
+    "DDoS": [
+     "dns.qry.qu",
+     "http.request.version",
+     "tcp.len",
+     "tcp.ack_raw",
+     "icmp.checksum"
+    ],
+    "Information_Gathering": [
+     "dns.qry.qu",
+     "http.referer",
+     "tcp.len",
+     "http.request.method",
+     "tcp.flags"
+    ],
+    "Injection": [
+     "dns.qry.qu",
+     "tcp.len",
+     "http.request.version",
+     "http.request.method",
+     "http.referer"
+    ],
+    "MITM": [
+     "dns.qry.qu",
+     "tcp.len",
+     "http.request.version",
+     "udp.time_delta",
+     "http.request.method"
+    ],
+    "Malware": [
+     "dns.qry.qu",
+     "http.request.version",
+     "tcp.len",
+     "http.request.method",
+     "http.referer"
+    ],
+    "Normal": [
+     "dns.qry.qu",
+     "mqtt.topic",
+     "mqtt.conack.flags",
+     "tcp.len",
+     "http.request.version"
+    ]
+   },
+   "per_output_unit_top5": {
+    "DDoS": [
+     "arp.opcode"
+    ],
+    "Information_Gathering": [
+     "arp.opcode"
+    ],
+    "Injection": [
+     "arp.opcode"
+    ],
+    "MITM": [
+     "arp.opcode"
+    ],
+    "Malware": [
+     "arp.opcode"
+    ],
+    "Normal": [
+     "arp.opcode"
+    ]
+   },
+   "fidelity": {
+    "1": {
+     "comprehensiveness": 0.0849,
+     "sufficiency_drop": 0.6012,
+     "random_comprehensiveness": 0.0069,
+     "random_sufficiency_drop": 0.7137
+    },
+    "2": {
+     "comprehensiveness": 0.2412,
+     "sufficiency_drop": 0.5258,
+     "random_comprehensiveness": 0.0154,
+     "random_sufficiency_drop": 0.7086
+    },
+    "5": {
+     "comprehensiveness": 0.5163,
+     "sufficiency_drop": 0.3414,
+     "random_comprehensiveness": 0.0701,
+     "random_sufficiency_drop": 0.6881
+    },
+    "10": {
+     "comprehensiveness": 0.6748,
+     "sufficiency_drop": 0.1795,
+     "random_comprehensiveness": 0.1573,
+     "random_sufficiency_drop": 0.6489
+    },
+    "15": {
+     "comprehensiveness": 0.7006,
+     "sufficiency_drop": 0.1116,
+     "random_comprehensiveness": 0.2698,
+     "random_sufficiency_drop": 0.5877
+    },
+    "20": {
+     "comprehensiveness": 0.7085,
+     "sufficiency_drop": 0.0386,
+     "random_comprehensiveness": 0.3753,
+     "random_sufficiency_drop": 0.5092
+    }
+   }
+  },
+  "E_plain": {
+   "desc": "same-capacity (16,32,64) scratch, plain CE",
+   "eval_acc": 0.8444,
+   "eval_macro_f1": 0.8469,
+   "stability_across_backgrounds": {
+    "global_spearman": 0.9872,
+    "top5_overlap": 5,
+    "sample_cosine_mean": 0.7873
+   },
+   "global_top10": [
+    {
+     "rank": 1,
+     "feature": "dns.qry.qu",
+     "mean_abs_phi": 9.464
+    },
+    {
+     "rank": 2,
+     "feature": "tcp.len",
+     "mean_abs_phi": 5.195
+    },
+    {
+     "rank": 3,
+     "feature": "http.request.version",
+     "mean_abs_phi": 5.08
+    },
+    {
+     "rank": 4,
+     "feature": "http.request.method",
+     "mean_abs_phi": 5.054
+    },
+    {
+     "rank": 5,
+     "feature": "http.referer",
+     "mean_abs_phi": 4.645
+    },
+    {
+     "rank": 6,
+     "feature": "mqtt.topic",
+     "mean_abs_phi": 4.253
+    },
+    {
+     "rank": 7,
+     "feature": "dns.qry.name.len",
+     "mean_abs_phi": 2.711
+    },
+    {
+     "rank": 8,
+     "feature": "tcp.flags.ack",
+     "mean_abs_phi": 2.593
+    },
+    {
+     "rank": 9,
+     "feature": "http.content_length",
+     "mean_abs_phi": 1.977
+    },
+    {
+     "rank": 10,
+     "feature": "mqtt.conack.flags",
+     "mean_abs_phi": 1.932
+    }
+   ],
+   "per_true_class_top5": {
+    "DDoS": [
+     "tcp.flags.ack",
+     "http.request.method",
+     "http.request.version",
+     "tcp.len",
+     "icmp.seq_le"
+    ],
+    "Information_Gathering": [
+     "http.referer",
+     "http.content_length",
+     "http.request.version",
+     "tcp.len",
+     "dns.qry.qu"
+    ],
+    "Injection": [
+     "http.request.method",
+     "http.request.version",
+     "dns.qry.qu",
+     "tcp.len",
+     "http.referer"
+    ],
+    "MITM": [
+     "dns.qry.qu",
+     "tcp.len",
+     "http.request.version",
+     "tcp.flags.ack",
+     "udp.time_delta"
+    ],
+    "Malware": [
+     "dns.qry.qu",
+     "http.request.method",
+     "http.request.version",
+     "tcp.len",
+     "mqtt.topic"
+    ],
+    "Normal": [
+     "mqtt.topic",
+     "mqtt.conack.flags",
+     "dns.qry.name.len",
+     "http.request.version",
+     "dns.qry.qu"
+    ]
+   },
+   "per_output_unit_top5": {
+    "DDoS": [
+     "arp.opcode"
+    ],
+    "Information_Gathering": [
+     "arp.opcode"
+    ],
+    "Injection": [
+     "arp.opcode"
+    ],
+    "MITM": [
+     "arp.opcode"
+    ],
+    "Malware": [
+     "arp.opcode"
+    ],
+    "Normal": [
+     "arp.opcode"
+    ]
+   },
+   "fidelity": {
+    "1": {
+     "comprehensiveness": 0.1827,
+     "sufficiency_drop": 0.5549,
+     "random_comprehensiveness": 0.009,
+     "random_sufficiency_drop": 0.7168
+    },
+    "2": {
+     "comprehensiveness": 0.2954,
+     "sufficiency_drop": 0.5542,
+     "random_comprehensiveness": 0.0248,
+     "random_sufficiency_drop": 0.7138
+    },
+    "5": {
+     "comprehensiveness": 0.5213,
+     "sufficiency_drop": 0.5251,
+     "random_comprehensiveness": 0.0923,
+     "random_sufficiency_drop": 0.7004
+    },
+    "10": {
+     "comprehensiveness": 0.6524,
+     "sufficiency_drop": 0.3982,
+     "random_comprehensiveness": 0.2013,
+     "random_sufficiency_drop": 0.6718
+    },
+    "15": {
+     "comprehensiveness": 0.7087,
+     "sufficiency_drop": 0.1446,
+     "random_comprehensiveness": 0.3052,
+     "random_sufficiency_drop": 0.6273
+    },
+    "20": {
+     "comprehensiveness": 0.7168,
+     "sufficiency_drop": 0.0247,
+     "random_comprehensiveness": 0.4282,
+     "random_sufficiency_drop": 0.5477
+    }
+   }
+  }
+ },
+ "pairs": {
+  "F_vs_C1": {
+   "same_background": {
+    "global_spearman": 0.9715,
+    "global_top5_overlap": 4,
+    "global_top10_overlap": 8,
+    "output_unit_classes": {
+     "DDoS": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Information_Gathering": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Injection": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "MITM": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Malware": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Normal": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     }
+    },
+    "true_class_groups": {
+     "DDoS": {
+      "n": 100,
+      "spearman": 0.9494,
+      "top5_overlap": 3,
+      "signed_cosine": 0.5952,
+      "top5_a": [
+       "http.request.version",
+       "mqtt.conack.flags",
+       "tcp.flags.ack",
+       "dns.qry.qu",
+       "mqtt.topic"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.request.version",
+       "tcp.len",
+       "tcp.flags.ack",
+       "icmp.seq_le"
+      ]
+     },
+     "Information_Gathering": {
+      "n": 100,
+      "spearman": 0.9773,
+      "top5_overlap": 4,
+      "signed_cosine": 0.9763,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.referer",
+       "tcp.len",
+       "http.request.version",
+       "http.request.method"
+      ],
+      "top5_b": [
+       "http.referer",
+       "dns.qry.qu",
+       "tcp.len",
+       "tcp.flags",
+       "http.request.method"
+      ]
+     },
+     "Injection": {
+      "n": 100,
+      "spearman": 0.9778,
+      "top5_overlap": 5,
+      "signed_cosine": 0.9945,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.method",
+       "http.request.version",
+       "tcp.len",
+       "http.referer"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.request.method",
+       "http.request.version",
+       "tcp.len",
+       "http.referer"
+      ]
+     },
+     "MITM": {
+      "n": 72,
+      "spearman": 0.9894,
+      "top5_overlap": 4,
+      "signed_cosine": 0.9191,
+      "top5_a": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "dns.qry.name.len",
+       "udp.time_delta"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "http.request.method",
+       "udp.time_delta"
+      ]
+     },
+     "Malware": {
+      "n": 100,
+      "spearman": 0.9847,
+      "top5_overlap": 5,
+      "signed_cosine": 0.9938,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.method",
+       "http.request.version",
+       "tcp.len",
+       "http.referer"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.request.method",
+       "tcp.len",
+       "http.request.version",
+       "http.referer"
+      ]
+     },
+     "Normal": {
+      "n": 100,
+      "spearman": 0.9567,
+      "top5_overlap": 3,
+      "signed_cosine": 0.7422,
+      "top5_a": [
+       "dns.qry.qu",
+       "mqtt.conack.flags",
+       "mqtt.topic",
+       "dns.qry.name.len",
+       "mqtt.protoname"
+      ],
+      "top5_b": [
+       "mqtt.topic",
+       "mqtt.protoname",
+       "tcp.len",
+       "mqtt.conack.flags",
+       "http.request.version"
+      ]
+     }
+    },
+    "sample_cosine_mean": 0.7296,
+    "sample_cosine_median": 0.755,
+    "sample_sign_agreement": 0.7061,
+    "prediction_agreement": 0.9983
+   },
+   "cross_background": {
+    "global_spearman": 0.9754,
+    "global_top5_overlap": 4,
+    "global_top10_overlap": 9,
+    "output_unit_classes": {
+     "DDoS": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Information_Gathering": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Injection": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "MITM": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Malware": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Normal": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     }
+    },
+    "true_class_groups": {
+     "DDoS": {
+      "n": 100,
+      "spearman": 0.9543,
+      "top5_overlap": 3,
+      "signed_cosine": 0.5667,
+      "top5_a": [
+       "http.request.version",
+       "mqtt.conack.flags",
+       "tcp.flags.ack",
+       "dns.qry.qu",
+       "mqtt.topic"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "tcp.ack_raw",
+       "tcp.flags.ack"
+      ]
+     },
+     "Information_Gathering": {
+      "n": 100,
+      "spearman": 0.9774,
+      "top5_overlap": 4,
+      "signed_cosine": 0.9861,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.referer",
+       "tcp.len",
+       "http.request.version",
+       "http.request.method"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.referer",
+       "tcp.len",
+       "tcp.flags",
+       "http.request.method"
+      ]
+     },
+     "Injection": {
+      "n": 100,
+      "spearman": 0.9524,
+      "top5_overlap": 5,
+      "signed_cosine": 0.991,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.method",
+       "http.request.version",
+       "tcp.len",
+       "http.referer"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.request.method",
+       "tcp.len",
+       "http.request.version",
+       "http.referer"
+      ]
+     },
+     "MITM": {
+      "n": 72,
+      "spearman": 0.97,
+      "top5_overlap": 3,
+      "signed_cosine": 0.9347,
+      "top5_a": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "dns.qry.name.len",
+       "udp.time_delta"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "http.request.method",
+       "tcp.flags.ack"
+      ]
+     },
+     "Malware": {
+      "n": 100,
+      "spearman": 0.9729,
+      "top5_overlap": 5,
+      "signed_cosine": 0.988,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.method",
+       "http.request.version",
+       "tcp.len",
+       "http.referer"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.method",
+       "http.request.version",
+       "http.referer"
+      ]
+     },
+     "Normal": {
+      "n": 100,
+      "spearman": 0.9484,
+      "top5_overlap": 3,
+      "signed_cosine": 0.7042,
+      "top5_a": [
+       "dns.qry.qu",
+       "mqtt.conack.flags",
+       "mqtt.topic",
+       "dns.qry.name.len",
+       "mqtt.protoname"
+      ],
+      "top5_b": [
+       "mqtt.topic",
+       "tcp.len",
+       "mqtt.protoname",
+       "mqtt.conack.flags",
+       "http.request.version"
+      ]
+     }
+    },
+    "sample_cosine_mean": 0.7199,
+    "sample_cosine_median": 0.7619,
+    "sample_sign_agreement": 0.6857,
+    "prediction_agreement": 0.9983
+   }
+  },
+  "A_vs_C1": {
+   "same_background": {
+    "global_spearman": 0.9628,
+    "global_top5_overlap": 5,
+    "global_top10_overlap": 9,
+    "output_unit_classes": {
+     "DDoS": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Information_Gathering": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Injection": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "MITM": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Malware": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Normal": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     }
+    },
+    "true_class_groups": {
+     "DDoS": {
+      "n": 100,
+      "spearman": 0.9755,
+      "top5_overlap": 3,
+      "signed_cosine": 0.9536,
+      "top5_a": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "tcp.ack_raw",
+       "udp.stream"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.request.version",
+       "tcp.len",
+       "tcp.flags.ack",
+       "icmp.seq_le"
+      ]
+     },
+     "Information_Gathering": {
+      "n": 100,
+      "spearman": 0.9764,
+      "top5_overlap": 4,
+      "signed_cosine": 0.8223,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.referer",
+       "tcp.len",
+       "http.request.version",
+       "http.request.method"
+      ],
+      "top5_b": [
+       "http.referer",
+       "dns.qry.qu",
+       "tcp.len",
+       "tcp.flags",
+       "http.request.method"
+      ]
+     },
+     "Injection": {
+      "n": 100,
+      "spearman": 0.9769,
+      "top5_overlap": 4,
+      "signed_cosine": 0.9599,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.method",
+       "http.request.version",
+       "tcp.len",
+       "dns.qry.name.len"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.request.method",
+       "http.request.version",
+       "tcp.len",
+       "http.referer"
+      ]
+     },
+     "MITM": {
+      "n": 72,
+      "spearman": 0.9815,
+      "top5_overlap": 3,
+      "signed_cosine": 0.9514,
+      "top5_a": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "dns.qry.name.len",
+       "tcp.flags.ack"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "http.request.method",
+       "udp.time_delta"
+      ]
+     },
+     "Malware": {
+      "n": 100,
+      "spearman": 0.9673,
+      "top5_overlap": 4,
+      "signed_cosine": 0.9422,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.method",
+       "tcp.len",
+       "http.request.version",
+       "dns.qry.name.len"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.request.method",
+       "tcp.len",
+       "http.request.version",
+       "http.referer"
+      ]
+     },
+     "Normal": {
+      "n": 100,
+      "spearman": 0.9617,
+      "top5_overlap": 4,
+      "signed_cosine": 0.4397,
+      "top5_a": [
+       "dns.qry.qu",
+       "tcp.len",
+       "mqtt.topic",
+       "mqtt.protoname",
+       "mqtt.conack.flags"
+      ],
+      "top5_b": [
+       "mqtt.topic",
+       "mqtt.protoname",
+       "tcp.len",
+       "mqtt.conack.flags",
+       "http.request.version"
+      ]
+     }
+    },
+    "sample_cosine_mean": 0.7614,
+    "sample_cosine_median": 0.8259,
+    "sample_sign_agreement": 0.7479,
+    "prediction_agreement": 0.9178
+   },
+   "cross_background": {
+    "global_spearman": 0.9591,
+    "global_top5_overlap": 5,
+    "global_top10_overlap": 8,
+    "output_unit_classes": {
+     "DDoS": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Information_Gathering": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Injection": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "MITM": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Malware": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Normal": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     }
+    },
+    "true_class_groups": {
+     "DDoS": {
+      "n": 100,
+      "spearman": 0.9739,
+      "top5_overlap": 4,
+      "signed_cosine": 0.9498,
+      "top5_a": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "tcp.ack_raw",
+       "udp.stream"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "tcp.ack_raw",
+       "tcp.flags.ack"
+      ]
+     },
+     "Information_Gathering": {
+      "n": 100,
+      "spearman": 0.9554,
+      "top5_overlap": 4,
+      "signed_cosine": 0.8675,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.referer",
+       "tcp.len",
+       "http.request.version",
+       "http.request.method"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.referer",
+       "tcp.len",
+       "tcp.flags",
+       "http.request.method"
+      ]
+     },
+     "Injection": {
+      "n": 100,
+      "spearman": 0.9232,
+      "top5_overlap": 4,
+      "signed_cosine": 0.9532,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.method",
+       "http.request.version",
+       "tcp.len",
+       "dns.qry.name.len"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.request.method",
+       "tcp.len",
+       "http.request.version",
+       "http.referer"
+      ]
+     },
+     "MITM": {
+      "n": 72,
+      "spearman": 0.9588,
+      "top5_overlap": 4,
+      "signed_cosine": 0.9567,
+      "top5_a": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "dns.qry.name.len",
+       "tcp.flags.ack"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "http.request.method",
+       "tcp.flags.ack"
+      ]
+     },
+     "Malware": {
+      "n": 100,
+      "spearman": 0.9332,
+      "top5_overlap": 4,
+      "signed_cosine": 0.9445,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.method",
+       "tcp.len",
+       "http.request.version",
+       "dns.qry.name.len"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.method",
+       "http.request.version",
+       "http.referer"
+      ]
+     },
+     "Normal": {
+      "n": 100,
+      "spearman": 0.9425,
+      "top5_overlap": 4,
+      "signed_cosine": 0.4329,
+      "top5_a": [
+       "dns.qry.qu",
+       "tcp.len",
+       "mqtt.topic",
+       "mqtt.protoname",
+       "mqtt.conack.flags"
+      ],
+      "top5_b": [
+       "mqtt.topic",
+       "tcp.len",
+       "mqtt.protoname",
+       "mqtt.conack.flags",
+       "http.request.version"
+      ]
+     }
+    },
+    "sample_cosine_mean": 0.7751,
+    "sample_cosine_median": 0.8463,
+    "sample_sign_agreement": 0.7262,
+    "prediction_agreement": 0.9178
+   }
+  },
+  "A_vs_F": {
+   "same_background": {
+    "global_spearman": 0.9549,
+    "global_top5_overlap": 4,
+    "global_top10_overlap": 8,
+    "output_unit_classes": {
+     "DDoS": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Information_Gathering": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Injection": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "MITM": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Malware": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Normal": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     }
+    },
+    "true_class_groups": {
+     "DDoS": {
+      "n": 100,
+      "spearman": 0.9393,
+      "top5_overlap": 2,
+      "signed_cosine": 0.4223,
+      "top5_a": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "tcp.ack_raw",
+       "udp.stream"
+      ],
+      "top5_b": [
+       "http.request.version",
+       "mqtt.conack.flags",
+       "tcp.flags.ack",
+       "dns.qry.qu",
+       "mqtt.topic"
+      ]
+     },
+     "Information_Gathering": {
+      "n": 100,
+      "spearman": 0.9645,
+      "top5_overlap": 5,
+      "signed_cosine": 0.8834,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.referer",
+       "tcp.len",
+       "http.request.version",
+       "http.request.method"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.referer",
+       "tcp.len",
+       "http.request.version",
+       "http.request.method"
+      ]
+     },
+     "Injection": {
+      "n": 100,
+      "spearman": 0.9719,
+      "top5_overlap": 4,
+      "signed_cosine": 0.9383,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.method",
+       "http.request.version",
+       "tcp.len",
+       "dns.qry.name.len"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.request.method",
+       "http.request.version",
+       "tcp.len",
+       "http.referer"
+      ]
+     },
+     "MITM": {
+      "n": 72,
+      "spearman": 0.982,
+      "top5_overlap": 4,
+      "signed_cosine": 0.9885,
+      "top5_a": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "dns.qry.name.len",
+       "tcp.flags.ack"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "dns.qry.name.len",
+       "udp.time_delta"
+      ]
+     },
+     "Malware": {
+      "n": 100,
+      "spearman": 0.96,
+      "top5_overlap": 4,
+      "signed_cosine": 0.9473,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.method",
+       "tcp.len",
+       "http.request.version",
+       "dns.qry.name.len"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.request.method",
+       "http.request.version",
+       "tcp.len",
+       "http.referer"
+      ]
+     },
+     "Normal": {
+      "n": 100,
+      "spearman": 0.94,
+      "top5_overlap": 4,
+      "signed_cosine": 0.7172,
+      "top5_a": [
+       "dns.qry.qu",
+       "tcp.len",
+       "mqtt.topic",
+       "mqtt.protoname",
+       "mqtt.conack.flags"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "mqtt.conack.flags",
+       "mqtt.topic",
+       "dns.qry.name.len",
+       "mqtt.protoname"
+      ]
+     }
+    },
+    "sample_cosine_mean": 0.6734,
+    "sample_cosine_median": 0.7555,
+    "sample_sign_agreement": 0.7004,
+    "prediction_agreement": 0.9196
+   },
+   "cross_background": {
+    "global_spearman": 0.9458,
+    "global_top5_overlap": 4,
+    "global_top10_overlap": 8,
+    "output_unit_classes": {
+     "DDoS": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Information_Gathering": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Injection": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "MITM": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Malware": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Normal": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     }
+    },
+    "true_class_groups": {
+     "DDoS": {
+      "n": 100,
+      "spearman": 0.9268,
+      "top5_overlap": 3,
+      "signed_cosine": 0.4628,
+      "top5_a": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "tcp.ack_raw",
+       "udp.stream"
+      ],
+      "top5_b": [
+       "http.request.version",
+       "dns.qry.qu",
+       "tcp.flags.ack",
+       "tcp.len",
+       "mqtt.conack.flags"
+      ]
+     },
+     "Information_Gathering": {
+      "n": 100,
+      "spearman": 0.9326,
+      "top5_overlap": 5,
+      "signed_cosine": 0.9191,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.referer",
+       "tcp.len",
+       "http.request.version",
+       "http.request.method"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.referer",
+       "tcp.len",
+       "http.request.method",
+       "http.request.version"
+      ]
+     },
+     "Injection": {
+      "n": 100,
+      "spearman": 0.9286,
+      "top5_overlap": 4,
+      "signed_cosine": 0.9448,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.method",
+       "http.request.version",
+       "tcp.len",
+       "dns.qry.name.len"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.request.method",
+       "tcp.len",
+       "http.request.version",
+       "http.referer"
+      ]
+     },
+     "MITM": {
+      "n": 72,
+      "spearman": 0.9516,
+      "top5_overlap": 4,
+      "signed_cosine": 0.9813,
+      "top5_a": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "dns.qry.name.len",
+       "tcp.flags.ack"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "dns.qry.name.len",
+       "udp.time_delta"
+      ]
+     },
+     "Malware": {
+      "n": 100,
+      "spearman": 0.916,
+      "top5_overlap": 4,
+      "signed_cosine": 0.9545,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.method",
+       "tcp.len",
+       "http.request.version",
+       "dns.qry.name.len"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.request.method",
+       "tcp.len",
+       "http.request.version",
+       "http.referer"
+      ]
+     },
+     "Normal": {
+      "n": 100,
+      "spearman": 0.9309,
+      "top5_overlap": 4,
+      "signed_cosine": 0.7799,
+      "top5_a": [
+       "dns.qry.qu",
+       "tcp.len",
+       "mqtt.topic",
+       "mqtt.protoname",
+       "mqtt.conack.flags"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "mqtt.conack.flags",
+       "mqtt.topic",
+       "mqtt.protoname",
+       "dns.qry.name.len"
+      ]
+     }
+    },
+    "sample_cosine_mean": 0.7034,
+    "sample_cosine_median": 0.7867,
+    "sample_sign_agreement": 0.6884,
+    "prediction_agreement": 0.9196
+   }
+  },
+  "B1_vs_C1": {
+   "same_background": {
+    "global_spearman": 0.9749,
+    "global_top5_overlap": 5,
+    "global_top10_overlap": 9,
+    "output_unit_classes": {
+     "DDoS": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Information_Gathering": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Injection": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "MITM": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Malware": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Normal": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     }
+    },
+    "true_class_groups": {
+     "DDoS": {
+      "n": 100,
+      "spearman": 0.9879,
+      "top5_overlap": 4,
+      "signed_cosine": 0.9596,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.version",
+       "tcp.len",
+       "tcp.ack_raw",
+       "icmp.seq_le"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.request.version",
+       "tcp.len",
+       "tcp.flags.ack",
+       "icmp.seq_le"
+      ]
+     },
+     "Information_Gathering": {
+      "n": 100,
+      "spearman": 0.9851,
+      "top5_overlap": 4,
+      "signed_cosine": 0.8514,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.referer",
+       "tcp.len",
+       "http.request.version",
+       "http.request.method"
+      ],
+      "top5_b": [
+       "http.referer",
+       "dns.qry.qu",
+       "tcp.len",
+       "tcp.flags",
+       "http.request.method"
+      ]
+     },
+     "Injection": {
+      "n": 100,
+      "spearman": 0.9763,
+      "top5_overlap": 4,
+      "signed_cosine": 0.9687,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.method",
+       "tcp.len",
+       "http.request.version",
+       "dns.qry.name.len"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.request.method",
+       "http.request.version",
+       "tcp.len",
+       "http.referer"
+      ]
+     },
+     "MITM": {
+      "n": 72,
+      "spearman": 0.9898,
+      "top5_overlap": 3,
+      "signed_cosine": 0.9499,
+      "top5_a": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "tcp.flags.ack",
+       "dns.qry.name.len"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "http.request.method",
+       "udp.time_delta"
+      ]
+     },
+     "Malware": {
+      "n": 100,
+      "spearman": 0.978,
+      "top5_overlap": 5,
+      "signed_cosine": 0.9583,
+      "top5_a": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.method",
+       "http.request.version",
+       "http.referer"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.request.method",
+       "tcp.len",
+       "http.request.version",
+       "http.referer"
+      ]
+     },
+     "Normal": {
+      "n": 100,
+      "spearman": 0.9661,
+      "top5_overlap": 4,
+      "signed_cosine": 0.5371,
+      "top5_a": [
+       "dns.qry.qu",
+       "mqtt.topic",
+       "mqtt.conack.flags",
+       "mqtt.protoname",
+       "http.request.version"
+      ],
+      "top5_b": [
+       "mqtt.topic",
+       "mqtt.protoname",
+       "tcp.len",
+       "mqtt.conack.flags",
+       "http.request.version"
+      ]
+     }
+    },
+    "sample_cosine_mean": 0.8013,
+    "sample_cosine_median": 0.8598,
+    "sample_sign_agreement": 0.7464,
+    "prediction_agreement": 0.9983
+   },
+   "cross_background": {
+    "global_spearman": 0.9715,
+    "global_top5_overlap": 5,
+    "global_top10_overlap": 8,
+    "output_unit_classes": {
+     "DDoS": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Information_Gathering": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Injection": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "MITM": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Malware": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Normal": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     }
+    },
+    "true_class_groups": {
+     "DDoS": {
+      "n": 100,
+      "spearman": 0.986,
+      "top5_overlap": 4,
+      "signed_cosine": 0.9503,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.version",
+       "tcp.len",
+       "tcp.ack_raw",
+       "icmp.seq_le"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "tcp.ack_raw",
+       "tcp.flags.ack"
+      ]
+     },
+     "Information_Gathering": {
+      "n": 100,
+      "spearman": 0.9603,
+      "top5_overlap": 4,
+      "signed_cosine": 0.8926,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.referer",
+       "tcp.len",
+       "http.request.version",
+       "http.request.method"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.referer",
+       "tcp.len",
+       "tcp.flags",
+       "http.request.method"
+      ]
+     },
+     "Injection": {
+      "n": 100,
+      "spearman": 0.9391,
+      "top5_overlap": 4,
+      "signed_cosine": 0.9635,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.method",
+       "tcp.len",
+       "http.request.version",
+       "dns.qry.name.len"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.request.method",
+       "tcp.len",
+       "http.request.version",
+       "http.referer"
+      ]
+     },
+     "MITM": {
+      "n": 72,
+      "spearman": 0.9743,
+      "top5_overlap": 4,
+      "signed_cosine": 0.9578,
+      "top5_a": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "tcp.flags.ack",
+       "dns.qry.name.len"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "http.request.method",
+       "tcp.flags.ack"
+      ]
+     },
+     "Malware": {
+      "n": 100,
+      "spearman": 0.9444,
+      "top5_overlap": 5,
+      "signed_cosine": 0.9625,
+      "top5_a": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.method",
+       "http.request.version",
+       "http.referer"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.method",
+       "http.request.version",
+       "http.referer"
+      ]
+     },
+     "Normal": {
+      "n": 100,
+      "spearman": 0.9542,
+      "top5_overlap": 4,
+      "signed_cosine": 0.5188,
+      "top5_a": [
+       "dns.qry.qu",
+       "mqtt.topic",
+       "mqtt.conack.flags",
+       "mqtt.protoname",
+       "http.request.version"
+      ],
+      "top5_b": [
+       "mqtt.topic",
+       "tcp.len",
+       "mqtt.protoname",
+       "mqtt.conack.flags",
+       "http.request.version"
+      ]
+     }
+    },
+    "sample_cosine_mean": 0.8078,
+    "sample_cosine_median": 0.8755,
+    "sample_sign_agreement": 0.7327,
+    "prediction_agreement": 0.9983
+   }
+  },
+  "B2_vs_C2": {
+   "same_background": {
+    "global_spearman": 0.9612,
+    "global_top5_overlap": 5,
+    "global_top10_overlap": 8,
+    "output_unit_classes": {
+     "DDoS": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Information_Gathering": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Injection": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "MITM": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Malware": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Normal": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     }
+    },
+    "true_class_groups": {
+     "DDoS": {
+      "n": 100,
+      "spearman": 0.9849,
+      "top5_overlap": 4,
+      "signed_cosine": 0.9696,
+      "top5_a": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "tcp.ack_raw",
+       "udp.stream"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.request.version",
+       "tcp.len",
+       "tcp.ack_raw",
+       "http.referer"
+      ]
+     },
+     "Information_Gathering": {
+      "n": 100,
+      "spearman": 0.9726,
+      "top5_overlap": 4,
+      "signed_cosine": 0.8794,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.referer",
+       "tcp.len",
+       "http.request.version",
+       "http.request.method"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.referer",
+       "tcp.len",
+       "http.request.method",
+       "tcp.flags"
+      ]
+     },
+     "Injection": {
+      "n": 100,
+      "spearman": 0.9635,
+      "top5_overlap": 4,
+      "signed_cosine": 0.9421,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.method",
+       "tcp.len",
+       "http.request.version",
+       "dns.qry.name.len"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.request.method",
+       "http.request.version",
+       "tcp.len",
+       "http.referer"
+      ]
+     },
+     "MITM": {
+      "n": 72,
+      "spearman": 0.9803,
+      "top5_overlap": 3,
+      "signed_cosine": 0.9906,
+      "top5_a": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "tcp.flags.ack",
+       "dns.qry.name.len"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "http.request.method",
+       "udp.time_delta"
+      ]
+     },
+     "Malware": {
+      "n": 100,
+      "spearman": 0.9703,
+      "top5_overlap": 4,
+      "signed_cosine": 0.922,
+      "top5_a": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "http.request.method",
+       "http.referer"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.request.method",
+       "http.request.version",
+       "tcp.len",
+       "mqtt.topic"
+      ]
+     },
+     "Normal": {
+      "n": 100,
+      "spearman": 0.9503,
+      "top5_overlap": 5,
+      "signed_cosine": 0.729,
+      "top5_a": [
+       "dns.qry.qu",
+       "mqtt.topic",
+       "mqtt.protoname",
+       "mqtt.conack.flags",
+       "tcp.len"
+      ],
+      "top5_b": [
+       "mqtt.topic",
+       "dns.qry.qu",
+       "mqtt.protoname",
+       "tcp.len",
+       "mqtt.conack.flags"
+      ]
+     }
+    },
+    "sample_cosine_mean": 0.8085,
+    "sample_cosine_median": 0.8542,
+    "sample_sign_agreement": 0.7381,
+    "prediction_agreement": 0.993
+   },
+   "cross_background": {
+    "global_spearman": 0.9538,
+    "global_top5_overlap": 5,
+    "global_top10_overlap": 8,
+    "output_unit_classes": {
+     "DDoS": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Information_Gathering": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Injection": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "MITM": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Malware": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Normal": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     }
+    },
+    "true_class_groups": {
+     "DDoS": {
+      "n": 100,
+      "spearman": 0.9787,
+      "top5_overlap": 4,
+      "signed_cosine": 0.967,
+      "top5_a": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "tcp.ack_raw",
+       "udp.stream"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "tcp.ack_raw",
+       "http.referer"
+      ]
+     },
+     "Information_Gathering": {
+      "n": 100,
+      "spearman": 0.9531,
+      "top5_overlap": 4,
+      "signed_cosine": 0.892,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.referer",
+       "tcp.len",
+       "http.request.version",
+       "http.request.method"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.referer",
+       "tcp.len",
+       "http.request.method",
+       "tcp.flags"
+      ]
+     },
+     "Injection": {
+      "n": 100,
+      "spearman": 0.9196,
+      "top5_overlap": 4,
+      "signed_cosine": 0.9423,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.method",
+       "tcp.len",
+       "http.request.version",
+       "dns.qry.name.len"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.request.method",
+       "http.request.version",
+       "tcp.len",
+       "http.referer"
+      ]
+     },
+     "MITM": {
+      "n": 72,
+      "spearman": 0.9788,
+      "top5_overlap": 4,
+      "signed_cosine": 0.9892,
+      "top5_a": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "tcp.flags.ack",
+       "dns.qry.name.len"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "http.request.method",
+       "tcp.flags.ack"
+      ]
+     },
+     "Malware": {
+      "n": 100,
+      "spearman": 0.9361,
+      "top5_overlap": 5,
+      "signed_cosine": 0.9144,
+      "top5_a": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "http.request.method",
+       "http.referer"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.method",
+       "http.request.version",
+       "http.referer"
+      ]
+     },
+     "Normal": {
+      "n": 100,
+      "spearman": 0.9386,
+      "top5_overlap": 4,
+      "signed_cosine": 0.7818,
+      "top5_a": [
+       "dns.qry.qu",
+       "mqtt.topic",
+       "mqtt.protoname",
+       "mqtt.conack.flags",
+       "tcp.len"
+      ],
+      "top5_b": [
+       "mqtt.topic",
+       "dns.qry.qu",
+       "tcp.len",
+       "mqtt.protoname",
+       "http.request.version"
+      ]
+     }
+    },
+    "sample_cosine_mean": 0.817,
+    "sample_cosine_median": 0.8646,
+    "sample_sign_agreement": 0.7238,
+    "prediction_agreement": 0.993
+   }
+  },
+  "C1_vs_R1": {
+   "same_background": {
+    "global_spearman": 0.9802,
+    "global_top5_overlap": 5,
+    "global_top10_overlap": 9,
+    "output_unit_classes": {
+     "DDoS": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Information_Gathering": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Injection": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "MITM": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Malware": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Normal": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     }
+    },
+    "true_class_groups": {
+     "DDoS": {
+      "n": 100,
+      "spearman": 0.9825,
+      "top5_overlap": 3,
+      "signed_cosine": 0.979,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.version",
+       "tcp.len",
+       "tcp.flags.ack",
+       "icmp.seq_le"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.request.version",
+       "tcp.len",
+       "tcp.ack_raw",
+       "icmp.checksum"
+      ]
+     },
+     "Information_Gathering": {
+      "n": 100,
+      "spearman": 0.9847,
+      "top5_overlap": 5,
+      "signed_cosine": 0.9609,
+      "top5_a": [
+       "http.referer",
+       "dns.qry.qu",
+       "tcp.len",
+       "tcp.flags",
+       "http.request.method"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.referer",
+       "tcp.len",
+       "http.request.method",
+       "tcp.flags"
+      ]
+     },
+     "Injection": {
+      "n": 100,
+      "spearman": 0.9764,
+      "top5_overlap": 5,
+      "signed_cosine": 0.977,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.method",
+       "http.request.version",
+       "tcp.len",
+       "http.referer"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "http.request.method",
+       "http.referer"
+      ]
+     },
+     "MITM": {
+      "n": 72,
+      "spearman": 0.9844,
+      "top5_overlap": 5,
+      "signed_cosine": 0.966,
+      "top5_a": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "http.request.method",
+       "udp.time_delta"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "udp.time_delta",
+       "http.request.method"
+      ]
+     },
+     "Malware": {
+      "n": 100,
+      "spearman": 0.9815,
+      "top5_overlap": 5,
+      "signed_cosine": 0.9633,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.method",
+       "tcp.len",
+       "http.request.version",
+       "http.referer"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.request.version",
+       "tcp.len",
+       "http.request.method",
+       "http.referer"
+      ]
+     },
+     "Normal": {
+      "n": 100,
+      "spearman": 0.9691,
+      "top5_overlap": 4,
+      "signed_cosine": 0.642,
+      "top5_a": [
+       "mqtt.topic",
+       "mqtt.protoname",
+       "tcp.len",
+       "mqtt.conack.flags",
+       "http.request.version"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "mqtt.topic",
+       "mqtt.conack.flags",
+       "tcp.len",
+       "http.request.version"
+      ]
+     }
+    },
+    "sample_cosine_mean": 0.8164,
+    "sample_cosine_median": 0.8697,
+    "sample_sign_agreement": 0.7299,
+    "prediction_agreement": 1.0
+   },
+   "cross_background": {
+    "global_spearman": 0.9672,
+    "global_top5_overlap": 5,
+    "global_top10_overlap": 9,
+    "output_unit_classes": {
+     "DDoS": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Information_Gathering": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Injection": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "MITM": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Malware": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Normal": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     }
+    },
+    "true_class_groups": {
+     "DDoS": {
+      "n": 100,
+      "spearman": 0.9753,
+      "top5_overlap": 3,
+      "signed_cosine": 0.9764,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.version",
+       "tcp.len",
+       "tcp.flags.ack",
+       "icmp.seq_le"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "tcp.ack_raw",
+       "icmp.checksum"
+      ]
+     },
+     "Information_Gathering": {
+      "n": 100,
+      "spearman": 0.9637,
+      "top5_overlap": 5,
+      "signed_cosine": 0.9577,
+      "top5_a": [
+       "http.referer",
+       "dns.qry.qu",
+       "tcp.len",
+       "tcp.flags",
+       "http.request.method"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.referer",
+       "tcp.len",
+       "http.request.method",
+       "tcp.flags"
+      ]
+     },
+     "Injection": {
+      "n": 100,
+      "spearman": 0.9215,
+      "top5_overlap": 5,
+      "signed_cosine": 0.9715,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.method",
+       "http.request.version",
+       "tcp.len",
+       "http.referer"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "http.request.method",
+       "http.referer"
+      ]
+     },
+     "MITM": {
+      "n": 72,
+      "spearman": 0.9629,
+      "top5_overlap": 4,
+      "signed_cosine": 0.966,
+      "top5_a": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "http.request.method",
+       "udp.time_delta"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "udp.time_delta",
+       "tcp.flags.ack"
+      ]
+     },
+     "Malware": {
+      "n": 100,
+      "spearman": 0.9424,
+      "top5_overlap": 5,
+      "signed_cosine": 0.9622,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.method",
+       "tcp.len",
+       "http.request.version",
+       "http.referer"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "http.request.method",
+       "http.referer"
+      ]
+     },
+     "Normal": {
+      "n": 100,
+      "spearman": 0.9576,
+      "top5_overlap": 4,
+      "signed_cosine": 0.657,
+      "top5_a": [
+       "mqtt.topic",
+       "mqtt.protoname",
+       "tcp.len",
+       "mqtt.conack.flags",
+       "http.request.version"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "tcp.len",
+       "mqtt.conack.flags",
+       "mqtt.topic",
+       "http.request.version"
+      ]
+     }
+    },
+    "sample_cosine_mean": 0.8086,
+    "sample_cosine_median": 0.858,
+    "sample_sign_agreement": 0.7148,
+    "prediction_agreement": 1.0
+   }
+  },
+  "C1_vs_E_plain": {
+   "same_background": {
+    "global_spearman": 0.9697,
+    "global_top5_overlap": 5,
+    "global_top10_overlap": 8,
+    "output_unit_classes": {
+     "DDoS": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Information_Gathering": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Injection": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "MITM": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Malware": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Normal": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     }
+    },
+    "true_class_groups": {
+     "DDoS": {
+      "n": 100,
+      "spearman": 0.9547,
+      "top5_overlap": 4,
+      "signed_cosine": 0.5111,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.version",
+       "tcp.len",
+       "tcp.flags.ack",
+       "icmp.seq_le"
+      ],
+      "top5_b": [
+       "tcp.flags.ack",
+       "http.request.method",
+       "http.request.version",
+       "tcp.len",
+       "icmp.seq_le"
+      ]
+     },
+     "Information_Gathering": {
+      "n": 100,
+      "spearman": 0.9706,
+      "top5_overlap": 3,
+      "signed_cosine": 0.8226,
+      "top5_a": [
+       "http.referer",
+       "dns.qry.qu",
+       "tcp.len",
+       "tcp.flags",
+       "http.request.method"
+      ],
+      "top5_b": [
+       "http.referer",
+       "http.content_length",
+       "http.request.version",
+       "tcp.len",
+       "dns.qry.qu"
+      ]
+     },
+     "Injection": {
+      "n": 100,
+      "spearman": 0.9748,
+      "top5_overlap": 5,
+      "signed_cosine": 0.7472,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.method",
+       "http.request.version",
+       "tcp.len",
+       "http.referer"
+      ],
+      "top5_b": [
+       "http.request.method",
+       "http.request.version",
+       "dns.qry.qu",
+       "tcp.len",
+       "http.referer"
+      ]
+     },
+     "MITM": {
+      "n": 72,
+      "spearman": 0.9707,
+      "top5_overlap": 4,
+      "signed_cosine": 0.972,
+      "top5_a": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "http.request.method",
+       "udp.time_delta"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "tcp.flags.ack",
+       "udp.time_delta"
+      ]
+     },
+     "Malware": {
+      "n": 100,
+      "spearman": 0.9725,
+      "top5_overlap": 4,
+      "signed_cosine": 0.9052,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.method",
+       "tcp.len",
+       "http.request.version",
+       "http.referer"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.request.method",
+       "http.request.version",
+       "tcp.len",
+       "mqtt.topic"
+      ]
+     },
+     "Normal": {
+      "n": 100,
+      "spearman": 0.9375,
+      "top5_overlap": 3,
+      "signed_cosine": 0.8263,
+      "top5_a": [
+       "mqtt.topic",
+       "mqtt.protoname",
+       "tcp.len",
+       "mqtt.conack.flags",
+       "http.request.version"
+      ],
+      "top5_b": [
+       "mqtt.topic",
+       "mqtt.conack.flags",
+       "dns.qry.name.len",
+       "http.request.version",
+       "dns.qry.qu"
+      ]
+     }
+    },
+    "sample_cosine_mean": 0.642,
+    "sample_cosine_median": 0.7007,
+    "sample_sign_agreement": 0.6949,
+    "prediction_agreement": 0.9983
+   },
+   "cross_background": {
+    "global_spearman": 0.942,
+    "global_top5_overlap": 5,
+    "global_top10_overlap": 8,
+    "output_unit_classes": {
+     "DDoS": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Information_Gathering": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Injection": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "MITM": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Malware": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     },
+     "Normal": {
+      "spearman": NaN,
+      "top5_overlap": 1,
+      "top5_a": [
+       "arp.opcode"
+      ],
+      "top5_b": [
+       "arp.opcode"
+      ]
+     }
+    },
+    "true_class_groups": {
+     "DDoS": {
+      "n": 100,
+      "spearman": 0.93,
+      "top5_overlap": 3,
+      "signed_cosine": 0.534,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.version",
+       "tcp.len",
+       "tcp.flags.ack",
+       "icmp.seq_le"
+      ],
+      "top5_b": [
+       "http.content_length",
+       "tcp.len",
+       "tcp.flags.ack",
+       "http.request.method",
+       "http.request.version"
+      ]
+     },
+     "Information_Gathering": {
+      "n": 100,
+      "spearman": 0.9472,
+      "top5_overlap": 3,
+      "signed_cosine": 0.8489,
+      "top5_a": [
+       "http.referer",
+       "dns.qry.qu",
+       "tcp.len",
+       "tcp.flags",
+       "http.request.method"
+      ],
+      "top5_b": [
+       "http.referer",
+       "http.content_length",
+       "http.request.version",
+       "dns.qry.qu",
+       "tcp.len"
+      ]
+     },
+     "Injection": {
+      "n": 100,
+      "spearman": 0.9312,
+      "top5_overlap": 5,
+      "signed_cosine": 0.7998,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.method",
+       "http.request.version",
+       "tcp.len",
+       "http.referer"
+      ],
+      "top5_b": [
+       "http.request.method",
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "http.referer"
+      ]
+     },
+     "MITM": {
+      "n": 72,
+      "spearman": 0.9491,
+      "top5_overlap": 4,
+      "signed_cosine": 0.9709,
+      "top5_a": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "http.request.method",
+       "udp.time_delta"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "tcp.len",
+       "http.request.version",
+       "tcp.flags.ack",
+       "udp.time_delta"
+      ]
+     },
+     "Malware": {
+      "n": 100,
+      "spearman": 0.9278,
+      "top5_overlap": 5,
+      "signed_cosine": 0.9178,
+      "top5_a": [
+       "dns.qry.qu",
+       "http.request.method",
+       "tcp.len",
+       "http.request.version",
+       "http.referer"
+      ],
+      "top5_b": [
+       "dns.qry.qu",
+       "http.request.method",
+       "tcp.len",
+       "http.request.version",
+       "http.referer"
+      ]
+     },
+     "Normal": {
+      "n": 100,
+      "spearman": 0.9145,
+      "top5_overlap": 3,
+      "signed_cosine": 0.8318,
+      "top5_a": [
+       "mqtt.topic",
+       "mqtt.protoname",
+       "tcp.len",
+       "mqtt.conack.flags",
+       "http.request.version"
+      ],
+      "top5_b": [
+       "mqtt.topic",
+       "mqtt.conack.flags",
+       "dns.qry.name.len",
+       "dns.qry.qu",
+       "http.request.version"
+      ]
+     }
+    },
+    "sample_cosine_mean": 0.6516,
+    "sample_cosine_median": 0.7145,
+    "sample_sign_agreement": 0.677,
+    "prediction_agreement": 0.9983
+   }
+  }
+ },
+ "pair_descriptions": {
+  "F_vs_C1": "main pre/post pruning pair (full plain CE vs L1-pruned + FT plain CE)",
+  "A_vs_C1": "parent (balanced CE) vs pruned + FT plain CE",
+  "A_vs_F": "loss change only (balanced vs plain CE, both full from scratch)",
+  "B1_vs_C1": "strictly matched pruning contrast: same parent A, same plain-CE fine-tuning and lr; only channel pruning differs",
+  "B2_vs_C2": "strictly matched pruning contrast under balanced-CE fine-tuning",
+  "C1_vs_R1": "channel-selection rule (L1 vs random) under the same fine-tuning",
+  "C1_vs_E_plain": "same capacity and loss, different training history (pruned+FT vs scratch)"
+ }
+}
