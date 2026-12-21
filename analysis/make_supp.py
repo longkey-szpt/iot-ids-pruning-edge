@@ -122,7 +122,7 @@ def gen_extra():
         ("E1", "Edge/TON/TON-rs canonical splits", "42,123,777,2024,2025", "A,F,B1,B2,C1,C2,R1,E_bal,E_plain",
          "analysis/models/{ds}_{g}_s{seed}.pt", "Tables 5--6, Figs. 2--3"),
         ("E2", "same splits, seed 42 predictions", "42", "all nine configs",
-         "analysis/results/preds_{ds}/ + mcnemar in summary.json", "Suppl. Table S7"),
+         "analysis/results/preds/{ds}_*.npz + mcnemar in summary.json", "Suppl. Table S7"),
         ("E3", "Edge/TON/TON-rs canonical splits", "42,123,777,2024,2025", "LogReg, RF, XGBoost, MLP",
          "analysis/results/public_{ds}.json (baselines)", "Table 4"),
         ("E4", "Edge/TON, seed 42, independent training batch", "42", "A recipe under 5 column permutations",
@@ -132,7 +132,7 @@ def gen_extra():
         ("E6", "Edge canonical split", "1042", "A, C1 on 15-type target",
          "analysis/results/edge_type15.json", "Suppl. Table S1"),
         ("E7", "testbed B, five session-grouped folds", "42", "10 CV candidate models",
-         "analysis/pi_bundle/*.npz|joblib|json; analysis/results/pi_models.json", "Table 9 rows 1--10, Fig. 7"),
+         "analysis/pi_bundle/*.npz, *.joblib, *.json; analysis/results/pi_models.json", "Table 9 rows 1--10, Fig. 7"),
         ("E8", "testbed B, fold-0 test (2,288 windows)", "---", "frozen M2 deployment CNN",
          "analysis/pi_bundle/cnn_deployed.npz (87fb713fa02d)", "Table 9 last row, all online traces, KernelSHAP"),
         ("E9", "testbed B, fold-0 test", "---", "all 10 CV models + frozen artefact",
@@ -148,7 +148,8 @@ def gen_extra():
          "\\caption{Supplementary Table S4: experiment registry. Each batch has a distinct ID, "
          "dataset/split, seed set, checkpoint artefact and destination in the paper. In particular "
          "E4 (feature-order control), E7 (cross-validation models) and E8 (frozen deployment model) "
-         "are different training batches / weight files even when the seed is 42.}",
+         "are different training batches / weight files even when the seed is 42. "
+         "Artefact paths are relative to the root of the public repository.}",
          "\\label{tab:supp_s4}", "\\centering\\scriptsize", "\\setlength{\\tabcolsep}{3pt}",
          "\\begin{tabular}{@{}lp{2.0cm}p{2.3cm}p{3.0cm}p{4.3cm}p{2.6cm}@{}}", "\\toprule",
          "ID & Dataset / split & Seed(s) & Model / checkpoint & Artefact & Used in \\\\", "\\midrule"]
