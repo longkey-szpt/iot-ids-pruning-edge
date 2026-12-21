@@ -46,7 +46,11 @@
 │   ├── model.py               # LightCNN1D
 │   └── prune.py               # L1 通道剪枝
 ├── testbed_b/                 # 测试床特征模式、配置与采集脚本
+│   ├── data/pcap/             # 400 个原始抓包（5 类 x 80 轮），约 98 MB
+│   ├── data/labels/           # 400 个逐会话事件标签文件（约 0.2 MB）
 │   ├── data/features/         # testbed_b.npz、划分、冻结权重、SHAP 包
+│   ├── results/
+│   │   └── capture_manifest.json  # 供 build_dataset.py 使用的 400 会话索引
 │   ├── scripts/               # 采集、特征提取、在线推理、SHAP
 │   ├── feature_schema.json    # 32 特征模式
 │   └── config.json
@@ -71,6 +75,8 @@
 | `analysis/data/ton_rs_v8.npz` | ~32 MB | 按行分层的敏感性划分 | 重建或 Zenodo |
 
 所有**结果文件**（`analysis/results/*.json`、`*.npz`）、设备端推理包、在线轨迹与归因值**均已**提交。利用这些文件，无需重新训练即可重新生成论文中的每一个数字（见下文“重新生成表格与图”）。
+
+自建测试床的数据则**完整提交**：400 个原始抓包（`testbed_b/data/pcap/`）、对应的事件标签（`testbed_b/data/labels/`）、400 会话索引（`testbed_b/results/capture_manifest.json`）以及提取好的特征表（`testbed_b/data/features/testbed_b.npz`）。由这些原始数据运行 `build_dataset.py` 即可精确重建特征表。与上面的公开基准不同，从头复现研究 II 不需要任何外部下载。
 
 ## 环境要求
 
@@ -120,7 +126,14 @@ python online_agg.py && python online_cohort8.py
 python make_tables.py && python make_figs.py
 ```
 
-注意：`../testbed_b/scripts/` 下的在线采集脚本指向原始 Raspberry Pi 主机（`/home/lk/testbed_b`），仅作为数据采集流程的参考提供；所得轨迹已提交在 `analysis/online_traces/` 下。
+若要从原始抓包重建研究 II 的特征表（离线，无需板卡）：
+
+```bash
+cd ../testbed_b
+python scripts/build_dataset.py    # data/pcap/ + data/labels/ + results/capture_manifest.json -> data/features/testbed_b.npz
+```
+
+`../testbed_b/scripts/` 下的原始在线采集脚本指向 Raspberry Pi 主机（`/home/lk/testbed_b`），仅作为数据采集流程的参考提供；所得轨迹已提交在 `analysis/online_traces/` 下。
 
 ## 结果映射（论文编号 → 文件）
 

@@ -1,0 +1,2 @@
+{"session": "tb_ddos_r61", "t_start": 1797615186.5509353, "t_end": 1797615217.7795017, "label": "Normal", "tool": "v2 background.sh (curl/ping/nc/udp_probe + ARP refresh)", "bpf": "(ip or arp) and not (host 192.168.1.102) and not (tcp port 22)", "iface": "br-tb", "snaplen": 96, "round": 61}
+{"session": "tb_ddos_r61", "t_start": 1797615190.5529525, "t_end": 1797615210.591909, "label": "DDoS", "tool": "v2 attacks.sh", "round": 61}

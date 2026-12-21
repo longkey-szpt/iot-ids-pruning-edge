@@ -31,6 +31,8 @@ prep_public.py -> {edge,ton,ton_rs}_v8.npz
   -> train_public.py / train_edge15.py -> seed shards
   -> merge_edge.py -> analyze_v8.py -> summary.json
   -> shap_consistency.py (uses ../code/model.py, ../models/) -> shap_consistency.json
+testbed_b/scripts/build_dataset.py (uses testbed_b/data/pcap/*.pcap + data/labels/*.jsonl
+  + results/capture_manifest.json) -> testbed_b/data/features/testbed_b.npz
 pi_models_train.py (uses ../testbed_b/data/features/testbed_b.npz) -> pi_bundle/
   -> pi_bench_run.py / pi_frozen_bench.py -> pi_bench.json, pi_frozen_bench.json
   -> check_mcnemar_pi.py -> pi_mcnemar_device.json

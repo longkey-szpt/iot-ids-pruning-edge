@@ -1,0 +1,2 @@
+{"session": "tb_injection_r58", "t_start": 1797614757.346921, "t_end": 1797614788.09602, "label": "Normal", "tool": "v2 background.sh (curl/ping/nc/udp_probe + ARP refresh)", "bpf": "(ip or arp) and not (host 192.168.1.102) and not (tcp port 22)", "iface": "br-tb", "snaplen": 96, "round": 58}
+{"session": "tb_injection_r58", "t_start": 1797614761.3490276, "t_end": 1797614780.5809724, "label": "Injection", "tool": "v2 attacks.sh", "round": 58}

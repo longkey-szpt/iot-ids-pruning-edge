@@ -1,0 +1,2 @@
+{"session": "tb_mitm_r3", "t_start": 1797602984.3986433, "t_end": 1797603015.5875585, "label": "Normal", "tool": "v2 background.sh (curl/ping/nc/udp_probe + ARP refresh)", "bpf": "(ip or arp) and not (host 192.168.1.102) and not (tcp port 22)", "iface": "br-tb", "snaplen": 96, "round": 3}
+{"session": "tb_mitm_r3", "t_start": 1797602987.4004161, "t_end": 1797603006.5171213, "label": "MITM", "tool": "v2 attacks.sh", "round": 3}

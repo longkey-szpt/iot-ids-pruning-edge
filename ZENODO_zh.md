@@ -39,3 +39,8 @@
 - `analysis/shap/` —— 按检查点、按背景的归因数组
 - `analysis/models/` —— Study I 种子 42 检查点（归因输入）
 - `testbed_b/data/features/` —— 测试床特征、划分、冻结权重与 SHAP 包
+- `testbed_b/data/pcap/` —— 自建测试床的 400 个原始抓包（5 类 x 80 轮，约 98 MB）
+- `testbed_b/data/labels/` —— 400 个逐会话事件标签文件
+- `testbed_b/results/capture_manifest.json` —— 供 `build_dataset.py` 使用的 400 会话索引
+
+因此研究 II（自建测试床）的原始流量已完整提交；`scripts/build_dataset.py` 可由这些原始数据重建特征表，无需任何外部下载。只有上面两个公开基准数据集需要发布方授权或 Zenodo。

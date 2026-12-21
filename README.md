@@ -46,7 +46,11 @@ This is the controlled-evaluation and on-device-validation study. An earlier com
 │   ├── model.py               # LightCNN1D
 │   └── prune.py               # L1 channel pruning
 ├── testbed_b/                 # testbed feature schema, configs and collection scripts
+│   ├── data/pcap/             # 400 raw captures (5 classes x 80 rounds), ~98 MB
+│   ├── data/labels/           # 400 per-session event label files (~0.2 MB)
 │   ├── data/features/         # testbed_b.npz, folds, frozen weights, SHAP bundle
+│   ├── results/
+│   │   └── capture_manifest.json  # 400-session index for build_dataset.py
 │   ├── scripts/               # capture, feature extraction, online inference, SHAP
 │   ├── feature_schema.json    # the 32-feature schema
 │   └── config.json
@@ -71,6 +75,8 @@ The following large files exceed GitHub's 100 MB per-file limit and are **not** 
 | `analysis/data/ton_rs_v8.npz` | ~32 MB | row-stratified sensitivity split | rebuild or Zenodo |
 
 All **result files** (`analysis/results/*.json`, `*.npz`), the device bundle, online traces and attribution values **are** committed. From these, every number in the paper can be regenerated without re-running training (see "Regenerating tables and figures" below).
+
+The self-built testbed data is committed **in full**: the 400 raw captures (`testbed_b/data/pcap/`), their event labels (`testbed_b/data/labels/`), the 400-session index (`testbed_b/results/capture_manifest.json`) and the extracted feature table (`testbed_b/data/features/testbed_b.npz`). Running `build_dataset.py` from these originals regenerates the feature table exactly. Unlike the public benchmarks above, no external download is needed to reproduce Study II from raw traffic.
 
 ## Requirements
 
@@ -120,7 +126,14 @@ python online_agg.py && python online_cohort8.py
 python make_tables.py && python make_figs.py
 ```
 
-Note: the online capture scripts under `../testbed_b/scripts/` target the original Raspberry Pi host (`/home/lk/testbed_b`) and are provided as reference for the data-collection procedure; the resulting traces are already committed under `analysis/online_traces/`.
+To rebuild the Study II feature table from raw captures (offline, no board needed):
+
+```bash
+cd ../testbed_b
+python scripts/build_dataset.py    # data/pcap/ + data/labels/ + results/capture_manifest.json -> data/features/testbed_b.npz
+```
+
+The original online capture scripts under `../testbed_b/scripts/` target the Raspberry Pi host (`/home/lk/testbed_b`) and are provided as reference for the data-collection procedure; the resulting traces are already committed under `analysis/online_traces/`.
 
 ## Results map (paper number → file)
 

@@ -1,0 +1,1 @@
+{"session": "tb_normal_r16", "t_start": 1797605013.2548163, "t_end": 1797605044.8479767, "label": "Normal", "tool": "v2 background.sh (curl/ping/nc/udp_probe + ARP refresh)", "bpf": "(ip or arp) and not (host 192.168.1.102) and not (tcp port 22)", "iface": "br-tb", "snaplen": 96, "round": 16}

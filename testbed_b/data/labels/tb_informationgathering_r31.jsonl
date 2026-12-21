@@ -1,0 +1,2 @@
+{"session": "tb_informationgathering_r31", "t_start": 1797608499.3106568, "t_end": 1797608530.2799368, "label": "Normal", "tool": "v2 background.sh (curl/ping/nc/udp_probe + ARP refresh)", "bpf": "(ip or arp) and not (host 192.168.1.102) and not (tcp port 22)", "iface": "br-tb", "snaplen": 96, "round": 31}
+{"session": "tb_informationgathering_r31", "t_start": 1797608503.3126879, "t_end": 1797608520.3560789, "label": "Information_Gathering", "tool": "v2 attacks.sh", "round": 31}

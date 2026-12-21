@@ -52,3 +52,8 @@ All of the following are already in the repository and require no download:
 - `analysis/shap/` — per-checkpoint, per-background attribution arrays
 - `analysis/models/` — Study I seed-42 checkpoints (attribution inputs)
 - `testbed_b/data/features/` — testbed features, folds, frozen weights and SHAP bundle
+- `testbed_b/data/pcap/` — 400 raw captures (5 classes x 80 rounds, ~98 MB) from the self-built testbed
+- `testbed_b/data/labels/` — 400 per-session event-label files
+- `testbed_b/results/capture_manifest.json` — the 400-session index consumed by `build_dataset.py`
+
+The Study II (self-built testbed) raw traffic is therefore committed in full; `scripts/build_dataset.py` rebuilds the feature table from these originals with no external download. Only the two public-benchmark datasets above require publisher access or Zenodo.
