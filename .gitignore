@@ -13,11 +13,8 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Large raw / preprocessed data (see ZENODO.md)
-data/*.arff
-data/*.csv
-analysis/data/*.npz
-!analysis/data/prep_report.json
+# Public-benchmark raw and preprocessed data are tracked via Git LFS
+# (see .gitattributes and ZENODO.md). They are NOT ignored.
 
 # Regenerated from scripts; do not commit (but keep the static figure)
 paper_v8/tables_en/*.tex

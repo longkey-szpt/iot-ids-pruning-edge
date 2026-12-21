@@ -54,29 +54,33 @@
 │   ├── scripts/               # 采集、特征提取、在线推理、SHAP
 │   ├── feature_schema.json    # 32 特征模式
 │   └── config.json
-├── paper_v8/                  # 用于重新生成表格/图的空输出目录
+├── paper_v8/                  # 用于重新生成表格/图的输出目录
 │   ├── figs/                  # 包含 fig6_testbed.png（静态照片图）
 │   ├── tables_en/  tables_zh/  supplementary/
+├── static/                    # 非脚本生成的静态表格
+│   └── tab_s11.tex            # 补充表 S11（文献对比矩阵）
 ├── docs/                      # （见下文）结果映射与复现说明
-├── ZENODO.md                  # 需要下载什么以及放在哪里
-└── LICENSE, CITATION.cff, requirements.txt, .gitignore
+├── ZENODO.md                  # 数据来源、LFS 文件与 SHA-256 校验和
+└── LICENSE, CITATION.cff, requirements.txt, .gitattributes, .gitignore
 ```
 
 ## 数据：提交与未提交的内容
 
-以下大型文件超过 GitHub 单文件 100 MB 限制，**未**提交。它们要么从原始数据集重建，要么从项目的 Zenodo 归档下载（见 `ZENODO.md`）：
+**复现论文所需的全部数据都已在本仓库中。** 大型公开基准文件超过 GitHub 单文件 100 MB 限制，通过 **Git LFS** 存储（普通 `git clone` 只会拉到 LFS 指针；装好 git-lfs 后运行 `git lfs pull`，或安装 git-lfs 后直接 clone 即自动拉取真实文件）：
 
-| 文件 | 大小 | 用途 | 获取方式 |
+| 文件 | 大小 | 用途 | 来源 |
 |---|---|---|---|
-| `cleaned-Edge-IIoTset.arff` | ~388 MB | 原始基准（原始数据） | 发布方；见 `ZENODO.md` |
-| `train_test_network.csv` | ~28 MB | 原始 TON-IoT（原始数据） | 发布方；见 `ZENODO.md` |
-| `analysis/data/edge_v8.npz` | ~379 MB | 预处理后的 Edge-IIoTset | 通过 `prep_public.py` 重建，或 Zenodo |
-| `analysis/data/ton_v8.npz` | ~32 MB | 预处理后的 TON-IoT | 重建或 Zenodo |
-| `analysis/data/ton_rs_v8.npz` | ~32 MB | 按行分层的敏感性划分 | 重建或 Zenodo |
+| `data/cleaned-Edge-IIoTset.arff` | ~388 MB | 原始基准（原始数据） | Edge-IIoTset，Ferrag 等；LFS |
+| `data/train_test_network.csv` | ~28 MB | 原始 TON-IoT（原始数据） | TON-IoT，Moustafa；LFS |
+| `analysis/data/edge_v8.npz` | ~379 MB | 预处理后的 Edge-IIoTset | `prep_public.py` 输出；LFS |
+| `analysis/data/ton_v8.npz` | ~32 MB | 预处理后的 TON-IoT | `prep_public.py` 输出；LFS |
+| `analysis/data/ton_rs_v8.npz` | ~32 MB | 按行分层的敏感性划分 | `prep_public.py` 输出；LFS |
 
-所有**结果文件**（`analysis/results/*.json`、`*.npz`）、设备端推理包、在线轨迹与归因值**均已**提交。利用这些文件，无需重新训练即可重新生成论文中的每一个数字（见下文“重新生成表格与图”）。
+原始与预处理两种形式都提供，因此研究 I 既可从原始数据重建划分（`prep_public.py`），也可直接用已提交的 `.npz` 训练。`ZENODO.md` 记录了校验和与原始数据集引用。
 
-自建测试床的数据则**完整提交**：400 个原始抓包（`testbed_b/data/pcap/`）、对应的事件标签（`testbed_b/data/labels/`）、400 会话索引（`testbed_b/results/capture_manifest.json`）以及提取好的特征表（`testbed_b/data/features/testbed_b.npz`）。由这些原始数据运行 `build_dataset.py` 即可精确重建特征表。与上面的公开基准不同，从头复现研究 II 不需要任何外部下载。
+所有**结果文件**（`analysis/results/*.json`、`*.npz`）、设备端推理包、在线轨迹与归因值均作为普通 Git 对象提交。利用这些文件，无需重新训练即可重新生成论文中的每一个数字（见下文“重新生成表格与图”）。
+
+自建测试床的数据则**完整提交**：400 个原始抓包（`testbed_b/data/pcap/`）、对应的事件标签（`testbed_b/data/labels/`）、400 会话索引（`testbed_b/results/capture_manifest.json`）以及提取好的特征表（`testbed_b/data/features/testbed_b.npz`）。由这些原始数据运行 `build_dataset.py` 即可精确重建特征表（已验证逐字节一致）。从头复现研究 II 不需要任何外部下载。
 
 ## 环境要求
 
@@ -92,11 +96,12 @@
 
 ```bash
 cd analysis
-python make_tables.py     # -> ../paper_v8/{tables_en,tables_zh,supplementary}/*.tex
-python make_figs.py       # -> ../paper_v8/figs/*.png
+python make_tables.py     # -> ../paper_v8/{tables_en,tables_zh,supplementary}/*.tex（表 3-10、S7-S10）
+python make_supp.py       # -> ../paper_v8/supplementary/*.tex（S1-S6）
+python make_figs.py       # -> ../paper_v8/figs/*.png（图 1-5、7-8）
 ```
 
-这将直接从 `analysis/results/*.json` 重建全部 18 张表格和 7 幅生成图，并复现论文中报告的每一个数字。`fig6_testbed.png` 是静态照片图，按原样收录。
+这将直接从 `analysis/results/*.json` 重建全部数据驱动表格（正文表 3-10、补充表 S1-S10）和所有生成图，并复现论文中报告的每一个数字。`fig6_testbed.png`（静态照片）和 `static/tab_s11.tex`（静态文献矩阵表）按原样收录，无需生成。
 
 ### 层级 2 —— 验证统计检验
 
@@ -109,7 +114,7 @@ python shap_digest.py         # 归因审计摘要
 
 ### 层级 3 —— 从原始数据重建结果（完整训练；推荐 GPU）
 
-这需要将大型数据文件（见 `ZENODO.md`）放置到 `../data/`（原始）和 `data/`（预处理）。
+所需数据均已在仓库中：`../data/`（原始）和 `analysis/data/`（预处理 `.npz`），均通过 Git LFS 存储（请先确保已运行 `git lfs pull`）。若直接使用已提交的 `.npz`，可跳过 `prep_public.py` 这一步。
 
 ```bash
 cd analysis

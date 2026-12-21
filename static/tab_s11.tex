@@ -1,0 +1,29 @@
+\begin{table*}[!t]
+\caption{Supplementary Table S11: complete study matrix behind the abridged comparison in the main paper. ``Same-size ref.'' and ``Leakage control'' are scored separately; ``Attribution'' means stability or fidelity measured rather than displayed; ``Device'' means cost or accuracy measured on the target hardware. Entries describe what each cited study reports.}
+\label{tab:supp_s11}
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}p{1.00in}p{1.50in}p{0.95in}p{0.70in}p{0.58in}p{0.62in}p{0.62in}@{}}
+\toprule
+Study & Technique & Data / task & Same-size ref. & Leakage control & Attribution & Device \\
+\midrule
+Liu \emph{et al}.\ (2017) & $\ell_1$ channel pruning (BN scaling) + fine-tune & Image classification & No & No & No & No \\
+Li \emph{et al}.\ (2017) & Magnitude filter pruning + fine-tune & Image classification & No & No & No & No \\
+Zhu \& Gupta (2018) & Trained sparsity vs.\ from-scratch at fixed budget & Image classification, translation & Yes & No & No & No \\
+Frankle \& Carbin (2019) & Lottery-ticket rewinding & Image classification & Partly (initialisation) & No & No & No \\
+Liu \emph{et al}.\ (2019) & Re-thinking pruning; pruned model trained from scratch & Image classification & Yes & No & No & No \\
+Gale \emph{et al}.\ (2019) & Sparsity levers; baseline audit & Image classification, translation & Yes & No & No & No \\
+Hooker \emph{et al}.\ (2020) & What compressed models forget & Image classification & No & No & No & No \\
+Warnecke \emph{et al}.\ (2020) & Evaluation criteria for explanation methods & Security tasks (network, malware) & No & No & Yes (method-level) & No \\
+Lin \emph{et al}.\ (2025) & Instruction-tuned LLM for non-IID traffic & Traffic classification & No & No & No & No \\
+Tao \emph{et al}.\ (2026) & Lightweight transformer (LCT-IDS) & IoT intrusion detection & No & No & No & No \\
+De Bernardis \emph{et al}.\ (2026) & Quantisation + microcontroller deployment & IoT/IIoT intrusion detection & No & No & No & Yes (inference only) \\
+Ajayan \emph{et al}.\ (2026) & Distilled explainable transformer (DistilXIDS) & IoT intrusion detection & No & No & No & No \\
+Wu \emph{et al}.\ (2026) & PCA + hybrid deep network & IoT intrusion detection & No & No & No & No \\
+\midrule
+\textbf{This work} & Controlled channel pruning + matched GradientSHAP audit + Raspberry Pi~5 prototype & Two public benchmarks + isolated testbed &
+Yes (scratch, random pruning) & Yes (de-duplication, endpoint groups) & Yes (matched, cross-background, fidelity) &
+Yes (full online chain + explanation cost) \\
+\bottomrule
+\end{tabular}
+\end{table*}

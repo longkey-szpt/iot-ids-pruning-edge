@@ -5,8 +5,8 @@
 ## Which level do you need?
 
 - **Verify the paper's numbers and figures** (no training, CPU only, minutes): Level 1
-  in the README. All evidence is committed; `make_tables.py` and `make_figs.py`
-  regenerate the paper's tables and figures byte-for-byte from the result files.
+  in the README. All evidence is committed; `make_tables.py`, `make_supp.py` and
+  `make_figs.py` regenerate the paper's tables and figures byte-for-byte from the result files.
 - **Re-run the statistical tests** (CPU only): Level 2. `check_mcnemar_pi.py`,
   `online_cohort8.py`, `shap_digest.py`.
 - **Re-train from raw data** (GPU strongly recommended, hours): Level 3. Requires the
@@ -37,11 +37,13 @@ pi_models_train.py (uses ../testbed_b/data/features/testbed_b.npz) -> pi_bundle/
   -> pi_bench_run.py / pi_frozen_bench.py -> pi_bench.json, pi_frozen_bench.json
   -> check_mcnemar_pi.py -> pi_mcnemar_device.json
 extra_traces.py -> online_traces/ -> online_agg.py -> online_summary.json -> online_cohort8.py
-{summary, shap_consistency, pi_*, online_*}.json -> make_tables.py / make_figs.py
+{summary, shap_consistency, pi_*, online_*}.json -> make_tables.py (Tables 3-10, S7-S10),
+                                                   make_supp.py (S1-S6), make_figs.py (Figs. 1-5,7-8)
+tab_s11.tex (static related-work matrix) and fig6_testbed.png (static photo) are included as-is.
 ```
 
-`make_tables.py` and `make_figs.py` are safe to re-run at any time; they only read
-results and write into the empty `paper_v8/` output directories.
+`make_tables.py`, `make_supp.py` and `make_figs.py` are safe to re-run at any time; they only read
+results and write into the `paper_v8/` output directories.
 
 ## Host-dependent scripts
 
@@ -57,7 +59,7 @@ After cloning, a quick sanity check that the committed evidence is complete:
 
 ```bash
 cd analysis
-python make_tables.py && python make_figs.py
+python make_tables.py && python make_supp.py && python make_figs.py
 # should print the list of generated tables/figures with no errors
 python shap_digest.py
 ```

@@ -54,29 +54,33 @@ This is the controlled-evaluation and on-device-validation study. An earlier com
 │   ├── scripts/               # capture, feature extraction, online inference, SHAP
 │   ├── feature_schema.json    # the 32-feature schema
 │   └── config.json
-├── paper_v8/                  # EMPTY output directories for regenerated tables/figures
+├── paper_v8/                  # output directories for regenerated tables/figures
 │   ├── figs/                  # fig6_testbed.png (static photo figure) is included
 │   ├── tables_en/  tables_zh/  supplementary/
+├── static/                    # hand-written static table not produced by a script
+│   └── tab_s11.tex            # Supplementary Table S11 (related-work matrix)
 ├── docs/                      # (see below) results map and reproduction notes
-├── ZENODO.md                  # what to download and where to put it
-└── LICENSE, CITATION.cff, requirements.txt, .gitignore
+├── ZENODO.md                  # data provenance, LFS files and SHA-256 checksums
+└── LICENSE, CITATION.cff, requirements.txt, .gitattributes, .gitignore
 ```
 
 ## Data: what is committed and what is not
 
-The following large files exceed GitHub's 100 MB per-file limit and are **not** committed. They are either rebuilt from the original datasets or downloaded from the project's Zenodo archive (see `ZENODO.md`):
+**All data needed to reproduce the paper is in this repository.** The large public-benchmark files are stored with **Git LFS** (they exceed GitHub's 100 MB per-file limit, so a plain `git clone` fetches LFS pointers; run `git lfs pull` afterwards, or use `git clone` with git-lfs installed, which fetches them automatically):
 
-| File | Size | Role | How to obtain |
+| File | Size | Role | Source |
 |---|---|---|---|
-| `cleaned-Edge-IIoTset.arff` | ~388 MB | original benchmark (raw) | publisher; see `ZENODO.md` |
-| `train_test_network.csv` | ~28 MB | original TON-IoT (raw) | publisher; see `ZENODO.md` |
-| `analysis/data/edge_v8.npz` | ~379 MB | preprocessed Edge-IIoTset | rebuild via `prep_public.py`, or Zenodo |
-| `analysis/data/ton_v8.npz` | ~32 MB | preprocessed TON-IoT | rebuild or Zenodo |
-| `analysis/data/ton_rs_v8.npz` | ~32 MB | row-stratified sensitivity split | rebuild or Zenodo |
+| `data/cleaned-Edge-IIoTset.arff` | ~388 MB | original benchmark (raw) | Edge-IIoTset, Ferrag et al.; LFS |
+| `data/train_test_network.csv` | ~28 MB | original TON-IoT (raw) | TON-IoT, Moustafa; LFS |
+| `analysis/data/edge_v8.npz` | ~379 MB | preprocessed Edge-IIoTset | `prep_public.py` output; LFS |
+| `analysis/data/ton_v8.npz` | ~32 MB | preprocessed TON-IoT | `prep_public.py` output; LFS |
+| `analysis/data/ton_rs_v8.npz` | ~32 MB | row-stratified sensitivity split | `prep_public.py` output; LFS |
 
-All **result files** (`analysis/results/*.json`, `*.npz`), the device bundle, online traces and attribution values **are** committed. From these, every number in the paper can be regenerated without re-running training (see "Regenerating tables and figures" below).
+Both the raw and the preprocessed forms are included, so Study I can be reproduced either by rebuilding the splits from raw data (`prep_public.py`) or by training directly from the committed `.npz`. `ZENODO.md` records the file checksums and the original dataset citations.
 
-The self-built testbed data is committed **in full**: the 400 raw captures (`testbed_b/data/pcap/`), their event labels (`testbed_b/data/labels/`), the 400-session index (`testbed_b/results/capture_manifest.json`) and the extracted feature table (`testbed_b/data/features/testbed_b.npz`). Running `build_dataset.py` from these originals regenerates the feature table exactly. Unlike the public benchmarks above, no external download is needed to reproduce Study II from raw traffic.
+All **result files** (`analysis/results/*.json`, `*.npz`), the device bundle, online traces and attribution values are committed as regular Git objects. From these, every number in the paper can be regenerated without re-running training (see "Regenerating tables and figures" below).
+
+The self-built testbed data is committed **in full**: the 400 raw captures (`testbed_b/data/pcap/`), their event labels (`testbed_b/data/labels/`), the 400-session index (`testbed_b/results/capture_manifest.json`) and the extracted feature table (`testbed_b/data/features/testbed_b.npz`). Running `build_dataset.py` from these originals regenerates the feature table exactly (verified byte-for-byte). No external download is needed to reproduce Study II from raw traffic.
 
 ## Requirements
 
@@ -92,11 +96,12 @@ All commands are run **from inside `analysis/`** so the relative paths resolve a
 
 ```bash
 cd analysis
-python make_tables.py     # -> ../paper_v8/{tables_en,tables_zh,supplementary}/*.tex
-python make_figs.py       # -> ../paper_v8/figs/*.png
+python make_tables.py     # -> ../paper_v8/{tables_en,tables_zh,supplementary}/*.tex  (Tables 3-10, S7-S10)
+python make_supp.py       # -> ../paper_v8/supplementary/*.tex  (S1-S6)
+python make_figs.py       # -> ../paper_v8/figs/*.png  (Figs. 1-5, 7-8)
 ```
 
-This rebuilds all 18 tables and 7 generated figures directly from `analysis/results/*.json` and reproduces every number reported in the paper. `fig6_testbed.png` is a static photo figure and is included as-is.
+This rebuilds every data-driven table (main Tables 3-10, Supplementary S1-S10) and all generated figures directly from `analysis/results/*.json`. `fig6_testbed.png` (static photo) and `tab_s11.tex` (static related-work matrix) are included as-is and need no generation. Together these reproduce every number reported in the paper.
 
 ### Level 2 — verify the statistical tests
 
@@ -109,7 +114,7 @@ python shap_digest.py         # attribution audit summary
 
 ### Level 3 — rebuild results from raw data (full training; GPU recommended)
 
-This requires the large data files (see `ZENODO.md`) placed in `../data/` (raw) and `data/` (preprocessed).
+All required data is already in the repository: raw files in `../data/` and preprocessed `.npz` in `analysis/data/` (both via Git LFS — make sure `git lfs pull` has been run). The `prep_public.py` step is optional if you use the committed `.npz` directly.
 
 ```bash
 cd analysis

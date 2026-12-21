@@ -2,7 +2,7 @@
 """Train M2 (v2) on the self-built testbed-B feature table with a SESSION-LEVEL
 5-fold leave-one-round-per-class-out protocol + baselines.
 
-Protocol (configs/default.json in iot-ids-channel-pruning), with documented deviations:
+Protocol (configs/default.json in this repository), with documented deviations:
   parent  : LightCNN1D, balanced CE, Adam 1e-3, 60 epochs, patience 10
   pruning : structured L1 channel pruning, ratio 0.5, min_channels 8
   fine-tune: 10 epochs, Adam 1e-4, plain CE, shuffle seed 42
@@ -37,15 +37,12 @@ import tb_common as C  # noqa: E402
 ROOT = C.ROOT
 PAPER = os.path.abspath(os.path.join(ROOT, ".."))
 sys.path.insert(0, os.path.join(PAPER, "code"))
-sys.path.insert(0, os.path.abspath(os.path.join(PAPER, "..",
-                                                "iot-ids-channel-pruning", "src")))
-from model import LightCNN1D                 # noqa: E402  (iot-ids-paper/code/model.py)
-from iot_ids.prune import prune_model       # noqa: E402  (paper's pruning routine)
+from model import LightCNN1D                 # noqa: E402  (code/model.py)
+from prune import prune_model               # noqa: E402  (code/prune.py; identical to the paper's routine)
 
 FEAT = os.path.join(ROOT, "data", "features")
 CKPT = os.path.join(ROOT, "checkpoints")
-PROTOCOL = os.path.abspath(os.path.join(PAPER, "..", "iot-ids-channel-pruning",
-                                       "configs", "default.json"))
+PROTOCOL = os.path.join(ROOT, "configs", "default.json")
 EFFECTIVE_BS = 64
 
 

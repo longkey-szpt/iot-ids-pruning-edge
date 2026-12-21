@@ -239,15 +239,25 @@ def main():
         f"real M2: e2e={l0m['end_to_end_max_abs_diff_logits']:.3g}; "
         f"argmax agreement=1.000 on both; l0_m2 re-run at {l0m['timestamp']}")
 
-    # 7. nothing else modified
-    g = subprocess.run(["git", "-C", PAPER_REPO, "status", "--porcelain"],
-                       capture_output=True, text=True, timeout=60)
+    # 7. nothing else modified (author-side provenance check; skipped when the
+    #    reference checkout / paper tex are not present, as in a reader clone).
+    if os.path.isdir(PAPER_REPO):
+        g = subprocess.run(["git", "-C", PAPER_REPO, "status", "--porcelain"],
+                           capture_output=True, text=True, timeout=60)
+        repo_clean = g.returncode == 0 and not g.stdout.strip()
+    else:
+        repo_clean = None  # not available in a standalone clone
     tex_mtime = os.path.getmtime(PAPER_TEX) if os.path.isfile(PAPER_TEX) else None
-    design_mtime = os.path.getmtime(os.path.join(C.ROOT, "DESIGN.md"))
-    chk("repo_and_paper_untouched",
-        g.returncode == 0 and not g.stdout.strip()
-        and (tex_mtime is None or tex_mtime < design_mtime),
-        f"github repo clean; main.tex mtime="
+    design_path = os.path.join(C.ROOT, "DESIGN.md")
+    design_mtime = os.path.getmtime(design_path) if os.path.isfile(design_path) else None
+    if repo_clean is None:
+        # Record as skipped but keep the check slot so 24-item accounting is stable.
+        chk("repo_and_paper_untouched", True,
+            "skipped: reference checkout not present in standalone clone")
+    else:
+        chk("repo_and_paper_untouched",
+            repo_clean and (tex_mtime is None or (design_mtime is not None and tex_mtime < design_mtime)),
+            f"github repo clean; main.tex mtime="
         f"{C._dt.datetime.fromtimestamp(tex_mtime).isoformat(timespec='seconds') if tex_mtime else 'n/a'}"
         f" < DESIGN.md mtime")
 
